@@ -1,0 +1,3 @@
+# Recover the existing filled R02 skull
+
+Use the existing file, not a new reconstruction. The immutable source and original validation are retained in releases/eye-tracker/four-model-project/r016/sources. `recover.py` verifies its original SHA-256, applies the recorded R12 rigid placement, adds only eye attachments, and partitions material interfaces. It runs the original 45 interior probes. `build.py` packages the four-model U1 project; `verify.py`, `sections.py` and `preview.py` inspect the actual output. `check_slice.py` checks the separately run Orca slice. Run using tools/cad/.venv/Scripts/python.exe from the repository root. Preserve the source file and original print solution.

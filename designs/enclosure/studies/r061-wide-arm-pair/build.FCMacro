@@ -1,0 +1,375 @@
+"""R061 standard and compact wide camera arms. Dimensions in mm; rail runs along X."""
+from pathlib import Path
+import math, zipfile, json
+import FreeCAD as A, FreeCADGui as G, Part, MeshPart
+V=A.Vector
+root=Path(__file__).resolve().parents[4]
+destination=root/'generated/enclosure/r061-wide-arm-pair'
+
+REACH=100
+shoe_y=10+REACH
+def box(x,y,z,w,d,h):
+    return Part.makeBox(w,d,h,V(x,y,z))
+def rounded(x,y,z,w,d,h,r):
+    s=box(x,y,z,w,d,h)
+    return s.makeFillet(r,[e for e in s.Edges if e.BoundBox.ZLength>h-.01])
+def soft_box(x,y,z,w,d,h,r):
+    block=box(x,y,z,w,d,h)
+    return block.makeFillet(r,block.Edges)
+def cyl(x,y,z,r,length,axis=(0,0,1)):
+    return Part.makeCylinder(r,length,V(x,y,z),V(*axis))
+def profile(points,x,width):
+    pts=[V(x,y,z) for y,z in points]
+    return Part.Face(Part.makePolygon(pts+[pts[0]])).extrude(V(width,0,0))
+def union(parts):
+    return parts[0].multiFuse(parts[1:]).removeSplitter()
+def knuckle(x,w):
+    return cyl(x,-16,-14,4.6,w,(1,0,0))
+def hexagon(x,y,z,af,h):
+    r=af/math.sqrt(3)
+    pts=[V(x+r*math.cos(i*math.pi/3),y+r*math.sin(i*math.pi/3),z) for i in range(6)]
+    return Part.Face(Part.makePolygon(pts+[pts[0]])).extrude(V(0,0,h))
+def plate_track(lift):
+    # Wider entry and a steeper final 6 mm ramp; values are full track widths.
+    stations=[(100,17.8),(106,18.28),(126,18.6)]
+    points=[V(w/2,y,lift-47.3) for y,w in stations]
+    points.extend(V(-w/2,y,lift-47.3) for y,w in reversed(stations))
+    return Part.Face(Part.makePolygon(points+[points[0]])).extrude(V(0,0,1.2))
+def build(compact,out):
+    lift=33 if compact else 0
+    out.mkdir(parents=True,exist_ok=True)
+    # Simplified 80/20 reference with four open slots.
+    rail=box(-75,-10,-10,150,20,20)
+    slot=box(-76,-2.63,8.5,152,5.26,2).fuse(box(-76,-5.995,6.5,152,11.99,2))
+    for i in range(4):
+        c=slot.copy()
+        c.rotate(V(),V(1,0,0),90*i)
+        rail=rail.cut(c)
+    rail=rail.cut(cyl(-76,0,0,2.095,152,(1,0,0))).removeSplitter()
+    fixed=[soft_box(-50,-16,10.5,100,32,5.5,2),soft_box(-50,10.5,-8,100,5.5,20,1.7),soft_box(-50,-16,3,100,5.5,9,1.7)]
+    jaw=[rounded(-50,-16,-20,100,33,9.5,2)]
+    for x in (-45,35):
+        fixed.extend([box(x,-10,10,10,20,1),box(x,10,-7,10,1,17.6),box(x,-11,3,10,1,8)])
+        jaw.append(box(x,-10,-11,10,20,1))
+    # Rib registers in the longitudinal 5.26 mm rail mouth. Chamfer the lead-in.
+    key=profile([(-2.2,10.9),(-2.2,9.35),(-1.65,8.8),(1.65,8.8),(2.2,9.35),(2.2,10.9)],-43,86)
+    fixed.append(key)
+    # A continuous rounded cheek replaces the ledge from the clipped cylinder.
+    def cheek_section(x,r):
+        def point(y,z): return V(x,y,z)
+        def curve(coords):
+            bez=Part.BezierCurve()
+            bez.setPoles([point(*p) for p in coords])
+            return bez.toShape()
+        rear=-16-r
+        edges=[curve([(rear,-14),(rear,-14-.5523*r),(-16-.5523*r,-14-r),(-16,-14-r)]),
+               curve([(-16,-14-r),(-13.35,-14-r),(-11.2,-14-.5523*r),(-11.2,-14)]),
+               Part.makeLine(point(-11.2,-14),point(-11.2,13.4)),
+               curve([(-11.2,13.4),(-11.2,14.063),(-11.737,14.6),(-12.4,14.6)]),
+               curve([(-12.4,14.6),(-16.5,14.6),(rear,8.5),(rear,4)]),
+               Part.makeLine(point(rear,4),point(rear,-14))]
+        return Part.Wire(edges)
+    for side in (-1,1):
+        ear=Part.Face(cheek_section(side*36,7.25)).extrude(V(side*20,0,0))
+        assert abs(ear.BoundBox.XLength-20)<.001
+        fixed.append(ear)
+    # Jaw plate clears fixed knuckles and has its own middle knuckle.
+    for x in (-50,35.5):
+        jaw[0]=jaw[0].cut(box(x,-23,-21,14.5,12.5,12))
+    for x in (-51,35.5):
+        jaw[0]=jaw[0].cut(cyl(x,-16,-14,7.65,15.5,(1,0,0)))
+    jaw.append(knuckle(-34.8,69.6))
+    for x in (-40,40):
+        # A tangent apron runs from the upright into the top of the latch lug.
+        def yz(y,z): return V(x-6,y,z)
+        curve=Part.BezierCurve()
+        curve.setPoles([yz(15.8,12.5),yz(15.8,5.5),yz(17.2,-1),yz(21.5,-1)])
+        edges=[curve.toShape(),Part.makeLine(yz(21.5,-1),yz(21.5,-2.4)),
+               Part.makeLine(yz(21.5,-2.4),yz(14,-2.4)),Part.makeLine(yz(14,-2.4),yz(14,12.5)),
+               Part.makeLine(yz(14,12.5),yz(15.8,12.5))]
+        apron=Part.Face(Part.Wire(edges)).extrude(V(12,0,0))
+        apron=apron.makeFillet(.65,[e for e in apron.Edges if isinstance(e.Curve,Part.BezierCurve)])
+        assert apron.common(cyl(x,24,-1,2.45,25)).Volume<.0001
+        fixed.append(apron)
+        fixed.append(rounded(x-7,13,-8,14,17,7,4))
+        jaw.append(rounded(x-7,13,-20,14,18,7,4))
+    # Rounded rectangular sections join two straight runs with an exact
+    # quarter-circle bend. Only the saddle root and socket change width.
+    def section(y,z,half_width,half_depth,angle=0,shift=0):
+        width,depth=2*half_width,2*half_depth
+        blank=rounded(-half_width,-half_depth,0,width,depth,1,2.5)
+        face=min(blank.Faces,key=lambda f:f.CenterOfMass.z)
+        wire=face.OuterWire.copy()
+        wire.rotate(V(),V(1,0,0),90-angle)
+        wire.translate(V(shift,y,z))
+        return wire
+    def blend(rows):
+        # Use compatible parametric edges so each flat and radius runs the
+        # length of the transition. Cubic control rows prevent overshoot.
+        wires=[section(*row) for row in rows]
+        faces=[]
+        for idx in range(len(wires[0].Edges)):
+            edges=[w.Edges[idx].toNurbs().Edges[0] for w in wires]
+            curves=[e.Curve for e in edges]
+            poles=[c.getPoles() for c in curves]
+            c=curves[0]
+            surf=Part.BSplineSurface()
+            count=len(rows)
+            surf.buildFromPolesMultsKnots(poles,[4]+[1]*(count-4)+[4],c.getMultiplicities(),list(range(count-2)),c.getKnots(),False,False,3,c.Degree, [a.getWeights() for a in curves])
+            faces.append(surf.toShape())
+        faces.extend([Part.Face(wires[0]),Part.Face(wires[-1])])
+        sewn=Part.makeCompound(faces)
+        sewn.sewShape()
+        solid=Part.makeSolid(sewn.Shells[0])
+        if solid.Volume<0:solid.reverse()
+        assert solid.isValid() and solid.isClosed()
+        return solid
+    root_blend=blend([(12,5,46,11),(18,5,46,11),(23,5.5,26,10.5),
+                      (39,6.5,16,9.5),(56,8,13,8),(66,8,13,8)])
+    start=Part.Face(section(66,8,13,8))
+    radius=12 if compact else 20
+    tangent=110-radius
+    straight=start.extrude(V(0,tangent-66,0))
+    elbow=Part.Face(section(tangent,8,13,8)).revolve(V(0,tangent,8-radius),V(-1,0,0),90)
+    if compact:
+        rows=[(-4,13,8,0),(-5,13,8,0),(-7,15.5,14,2),(-9,16.25,15,2.75),
+              (-11,16.25,15,2.75),(-18,16.25,15,2.75)]
+    else:
+        rows=[(-12,13,8,0),(-20,13,8,0),(-28,13,8,0),(-35,15,12,1.5),
+              (-39,16.25,15,2.75),(-42,16.25,15,2.75),(-51,16.25,15,2.75)]
+    tail=blend([(110,z,w,d,90,shift) for z,w,d,shift in rows])
+    span=union([root_blend,straight,elbow,tail])
+    assert span.isValid() and len(span.Solids)==1
+    # Mill each side back to a 9 mm web. Concentric arcs keep the two
+    # flanges the same thickness through the bend.
+    def yz(y,z): return V(5.25,y,z)
+    def arc(a,b,c): return Part.Arc(yz(*a),yz(*b),yz(*c)).toShape()
+    def line(a,b):return Part.makeLine(yz(*a),yz(*b))
+    h=math.sqrt(.5)
+    outer,inner=24,16
+    pocket_wire=Part.Wire([line((17,12),(90,12)),
+        arc((90,12),(90+outer*h,-12+outer*h),(114,-12)),
+        line((114,-12),(114,-28)),arc((114,-28),(110,-32),(106,-28)),
+        line((106,-28),(106,-12)),arc((106,-12),(90+inner*h,-12+inner*h),(90,4)),
+        line((90,4),(17,0)),arc((17,0),(11,6),(17,12))])
+    if compact:
+        pocket_wire=Part.Wire([line((17,12),(94,12)),arc((94,12),(98,8),(94,4)),line((94,4),(17,0)),arc((17,0),(11,6),(17,12))])
+    tool=Part.Face(pocket_wire).extrude(V(44,0,0))
+    lip=[e for e in tool.Edges if e.BoundBox.XMax<5.251]
+    tool=tool.makeFillet(1.6,lip)
+    span=span.cut(tool).cut(tool.mirror(V(),V(1,0,0))).removeSplitter()
+    # Machine the receiver directly into the flared end of the continuous span.
+    span=span.cut(plate_track(lift)).cut(box(-6.75,100,lift-52,13.5,26,4.8))
+    fixed.append(span)
+    body=union(fixed)
+    lower=union(jaw)
+    hardware=[]
+    def place(shape,origin,direction):
+        shape=shape.copy()
+        shape.Placement=A.Placement(V(*origin),A.Rotation(V(0,0,1),V(*direction))).multiply(shape.Placement)
+        return shape
+    def screw_pair(name,origin,direction,seat):
+        # Local z=0 is the underside of the socket head, z=25 is the tip.
+        orient=lambda part:place(part,origin,direction)
+        shank=cyl(0,0,0,1.25,25)
+        cap=cyl(0,0,-2.5,2.25,2.5)
+        cap=cap.cut(hexagon(0,0,-2.6,2,1.3))
+        nut=hexagon(0,0,seat,5,2).cut(cyl(0,0,seat-.1,1.25,2.2))
+        hardware.append((name+'Screw',orient(cap.fuse(shank))))
+        hardware.append((name+'Nut',orient(nut)))
+        return orient(cyl(0,0,-.01,1.45,25.2)),orient(hexagon(0,0,seat,5.4,12))
+    for side in (-1,1):
+        origin=(side*53,-16,-14)
+        axis=(-side,0,0)
+        body=body.cut(cyl(side*56,-16,-14,2.55,3,axis))
+        bore,_=screw_pair('Pivot'+('Left' if side<0 else 'Right'),origin,axis,5)
+        # Nut pushes against fixed outer knuckle. Screw tip serves as jaw pivot.
+        trap=hexagon(0,0,5,5.4,2.4)
+        trap.rotate(V(),V(0,0,1),30)
+        hardware[-1][1].rotate(V(*origin),V(*axis),30)
+        pocket=place(trap,origin,axis)
+        feed=place(box(-2.7,-11,5,5.4,11,2.4),origin,axis)
+        body=body.cut(bore).cut(pocket.fuse(feed))
+        lower=lower.cut(bore)
+    for x in (-40,40):
+        bore,pocket=screw_pair('Latch'+('Left' if x<0 else 'Right'),(x,24,-1),(0,0,-1),15)
+        body=body.cut(bore)
+        # Both nut mouths face +X. The broad underside is the print plane.
+        pocket=hexagon(x,24,-18.2,5.4,2.4)
+        feed=box(x,21.3,-18.2,10,5.4,2.4)
+        lower=lower.cut(bore).cut(pocket.fuse(feed))
+    origin=(-10.4,shoe_y+10.95,lift-46.85)
+    bore,_=screw_pair('ShoeStop',origin,(1,0,0),22.5)
+    bore=cyl(origin[0]-.01,origin[1],origin[2],1.35,25.2,(1,0,0))
+    # Turn a flat toward the floor. Slide the nut in from the shoe mouth.
+    hardware[-1][1].rotate(V(*origin),V(1,0,0),30)
+    trap=hexagon(0,0,22.4,5.4,2.4)
+    trap.rotate(V(),V(0,0,1),30)
+    pocket=place(trap,origin,(1,0,0))
+    feed=box(12,shoe_y+10.95,lift-49.55,2.4,8,5.4)
+    body=body.cut(bore).cut(pocket.fuse(feed)).cut(cyl(-14,shoe_y+10.95,lift-46.85,2.45,3.6,(1,0,0))).removeSplitter()
+    # Check the solid nut envelope at quarter-millimeter insertion increments.
+    envelope=hexagon(0,0,22.5,5,2)
+    envelope.rotate(V(),V(0,0,1),30)
+    envelope=place(envelope,origin,(1,0,0))
+    for i in range(33):
+        assert body.common(envelope.translated(V(0,i*.25,0))).Volume<.0001
+    lower=lower.removeSplitter()
+    for label,metal in hardware:
+        assert max(metal.common(p).Volume for p in (body,lower,rail))<.0001,(label,[metal.common(p).Volume for p in (body,lower,rail)],body.isValid(),len(body.Solids))
+    body=body.cut(rounded(-22,-13,9,44,11,9,5))
+    rim=[e for e in body.Edges if abs(e.BoundBox.ZMin-16)<.001
+         and abs(e.BoundBox.ZMax-16)<.001 and e.BoundBox.XMin>=-22.001
+         and e.BoundBox.XMax<=22.001 and e.BoundBox.YMin>=-13.001
+         and e.BoundBox.YMax<=-1.999]
+    assert len(rim)==8,len(rim)
+    body=body.makeFillet(.9,rim)
+    lower=lower.cut(rounded(-23,-7,-22,46,18,14,6))
+    for x in (-40,40):
+        nut=hexagon(x,24,-18,5,2)
+        for offset in range(12):
+            sample=nut.translated(V(offset,0,0))
+            assert lower.common(sample).Volume<.0001
+    # Front-entry nut slots in the existing seven-millimeter upper lugs.
+    # Axial float accommodates thread phase when engaging the lower jaw nuts.
+    raised=[]
+    for x in (-40,40):
+        trap=hexagon(x,24,-6.1,5.4,3.2)
+        trap.rotate(V(x,24,0),V(0,0,1),30)
+        feed=box(x-2.7,24,-6.1,5.4,9,3.2)
+        body=body.cut(trap.fuse(feed)).removeSplitter()
+        nut=hexagon(x,24,-5.5,5,2)
+        nut.rotate(V(x,24,0),V(0,0,1),30)
+        for step in range(41):
+            assert body.common(nut.translated(V(0,step*.25,0))).Volume<.0001
+        nut=nut.cut(cyl(x,24,-6,1.25,3))
+        suffix='Left' if x<0 else 'Right'
+        hardware.append(('UpperLugNut'+suffix,nut))
+        latch=next(s for label,s in hardware if label=='Latch'+suffix+'Screw')
+        raised.append(latch.translated(V(0,0,16)))
+        assert raised[-1].BoundBox.ZMin < nut.BoundBox.ZMin
+    # Engrave on the Z=16 print face. The seated foot bears against Y=100.
+    rear_stop=shoe_y-10
+    bolt_inner_face=shoe_y+10.95-1.25
+    axis_y=(rear_stop+bolt_inner_face)/2
+    marks=[box(-.45,y,15.45,.9,l,1) for y,l in [(-16,3.8),(-2.8,7),(16,6),(28,6),(40,6),(52,6),(64,6),(76,6),(88,6),(axis_y-5,10)]]
+    marks.append(box(-5,axis_y-.45,15.45,10,.9,1))
+    # V-shaped rim cuts let the centerline be sighted across the window.
+    for y,sign in [(-13,-1),(-2,1)]:
+        points=[V(-1.3,y-sign*.7,14.4),V(1.3,y-sign*.7,14.4),V(0,y+sign*1.7,14.4)]
+        marks.append(Part.Face(Part.makePolygon(points+[points[0]])).extrude(V(0,0,2)))
+    # Offset the rear skin inward and downward to follow its rounded crown.
+    stripe=box(-.45,-25,2,.9,12,15)
+    patch=body.common(box(-1,-22,1,2,11,17))
+    skin=patch.cut(patch.translated(V(0,.55,-.55)))
+    marks.append(skin.common(stripe))
+    # Carry the sight mark across the moving joint, around the hinge barrel
+    # and onto the underside at the same rail station.
+    band=cyl(-.45,-16,-14,5,.9,(1,0,0)).cut(cyl(-.45,-16,-14,4.15,.9,(1,0,0)))
+    lower=lower.cut(band).cut(box(-.45,-17,-20.1,.9,34,.65)).removeSplitter()
+    for mark in marks: body=body.cut(mark)
+    crown=body.common(box(-7,axis_y-7,-5,14,14,22))
+    engraving=crown.cut(crown.translated(V(0,0,-.55)))
+    cross=box(-.45,axis_y-5,-4,.9,10,22).fuse(box(-5,axis_y-.45,-4,10,.9,22))
+    body=body.cut(engraving.common(cross))
+    sight=cyl(0,axis_y,-52,3,70)
+    assert body.common(sight).Volume>50
+    body=body.cut(sight).removeSplitter()
+    assert body.common(sight).Volume<.0001
+    stop=next(s for name,s in hardware if name=="ShoeStopScrew")
+    bolt_clearance=stop.distToShape(sight)[0]
+    assert bolt_clearance>6
+    # Check full-depth lens-foot access and nut bearing walls after fairing.
+    # Locate first sidewall contact using the measured plate and assumed corner radius.
+    foot=rounded(-9,100,lift-47.3,18,18,.9,1)
+    low,high=0.,4.
+    for i in range(15):
+        middle=(low+high)/2
+        if body.common(foot.translated(V(0,middle,0))).Volume>1e-7: low=middle
+        else: high=middle
+    seated=foot.translated(V(0,high,0))
+    gap=seated.distToShape(stop)[0]
+    assert 0<high<2.5 and .02<gap<.5,(high,gap)
+    assert seated.common(stop).Volume<.00001
+    for x in (-9,9,15):
+        assert body.isInside(V(x,113,lift-50.95),.001,False)
+    assert body.isInside(V(15.1,120.95,lift-44.85),.001,False)
+    body.exportStep(str(out/'after.step'))
+    # Provide running clearance around the swept shoulder at maximum opening.
+    for angle in range(108,93,-1):
+        obstacle=body.copy()
+        obstacle.rotate(V(0,-16,-14),V(1,0,0),angle)
+        clash=lower.common(obstacle)
+        if clash.Volume>.000001:
+            for fragment in clash.Solids:
+                bb=fragment.BoundBox
+                lower=lower.cut(box(bb.XMin-.35,bb.YMin-.35,bb.ZMin-.35,bb.XLength+.7,bb.YLength+.7,bb.ZLength+.7))
+    lower=lower.removeSplitter()
+    for index,s in enumerate((body,lower,rail)):
+        assert s.isValid() and len(s.Solids)==1,(index,s.isValid(),len(s.Solids))
+    assert rail.common(body).Volume<.0001
+    for angle in range(0,106,5):
+        sample=lower.copy()
+        sample.rotate(V(0,-16,-14),V(1,0,0),-angle)
+        assert all(sample.common(bolt).Volume<.0001 for bolt in raised)
+        assert max(sample.common(rail).Volume,sample.common(body).Volume)<.0001,angle
+    for existing in list(A.listDocuments().values()):
+        if existing.FileName==str(out/'hinged-saddle.FCStd').replace(chr(92),'/'):A.closeDocument(existing.Name)
+    doc=A.newDocument('HingedSaddle')
+    def add(name,s,color):
+        o=doc.addObject('Part::Feature',name)
+        o.Shape=s
+        o.ViewObject.ShapeColor=color
+        o.ViewObject.DisplayMode='Flat Lines'
+        return o
+    add('Rail2020_reference',rail,(.72,.75,.78))
+    arm=add('SaddleAndArm',body,(.88,.54,.20))
+    arm.addProperty('App::PropertyLength','NominalReach').NominalReach=REACH
+    add('SwingJaw',lower,(.24,.56,.68))
+    opened=lower.copy()
+    opened.rotate(V(0,-16,-14),V(1,0,0),-100)
+    add('OpenJaw100deg_reference',opened,(.24,.56,.68)).Visibility=False
+    for label,metal in hardware:
+        add(label,metal,(.32,.34,.36))
+    doc.recompute()
+    view=G.activeDocument().activeView()
+    view.setCameraOrientation(A.Rotation(V(),V(0,0,1),V(1,.6,-.35),'ZYX').Q)
+    view.fitAll()
+    path=out/'hinged-saddle.FCStd'
+    doc.saveAs(str(path))
+    with zipfile.ZipFile(path) as f:assert 'Document.xml' in f.namelist() and f.testzip() is None
+    for name,s in [('saddle-arm',body),('swing-jaw',lower)]:
+        s=s.copy()
+        if name=='saddle-arm':
+            s.rotate(V(),V(1,0,0),180)
+        s.translate(V(0,0,-s.BoundBox.ZMin))
+        mesh=MeshPart.meshFromShape(Shape=s,LinearDeflection=.05,AngularDeflection=.15,Relative=False)
+        # Independent mesh validation follows export.
+        mesh.write(str(out/(name+'.stl')))
+    G.updateGui()
+    view.saveImage(str(out/'assembly.png'),1200,850,'White')
+    (out/'verification.json').write_text(json.dumps(dict(hinge_ear_width_mm=20,pivot_engagement_mm=6.8,entry_mm=18.584,rear_mm=17.8,flange_mm=18,plate_thickness_mm=.9,channel_height_mm=1.2,seating_offset_mm=high,stop_gap_mm=gap,sight_diameter_mm=6,bolt_clearance_mm=bolt_clearance,width_mm=100, contact_spacing_mm=80, nut_entries="+X",jaw_print_entries="+X", final_cm3=(body.Volume+lower.Volume)/1000, reach_mm=REACH,closed_interference=False,swing_checked_deg=list(range(0,106,5)),mesh_solids=2,native=str(path))))
+    (out/'error.txt').unlink(missing_ok=True)
+    # Capture paired views at the same orientation.
+    view.viewTop()
+    view.fitAll()
+    G.updateGui()
+    view.saveImage(str(out/'assembly.png'),1200,850,'White')
+    view.setCameraOrientation(A.Rotation(V(),V(0,0,1),V(.95,.55,-.32),'ZYX').Q)
+    view.fitAll()
+    G.updateGui()
+    view.saveImage(str(out/'tab-view.png'),1300,900,'White')
+    # Show the registration feature on the actual part, clear of the rail.
+    visible=[obj for obj in doc.Objects if obj.ViewObject.Visibility and obj!=arm]
+    for obj in visible:obj.ViewObject.Visibility=False
+    view.setCameraOrientation(A.Rotation(V(),V(0,0,1),V(.4,-.65,-1),'ZYX').Q)
+    view.fitAll()
+    G.updateGui()
+    view.saveImage(str(out/'underside.png'),1200,800,'White')
+    for obj in visible:obj.ViewObject.Visibility=True
+    view.setCameraOrientation(A.Rotation(V(),V(0,0,1),V(.95,.55,-.32),'ZYX').Q)
+    view.fitAll()
+    A.closeDocument(doc.Name)
+
+for compact,name in [(False,"standard"),(True,"compact")]:
+    build(compact,destination/name)

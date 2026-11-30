@@ -1,0 +1,64 @@
+{
+  "species": "rat",
+  "source_sha256": "04145460e3d9fb4a70b9f03d57849eb10f2ae52d3027e29e6c012a6c8dd2515e",
+  "body_source": "C:\\Users\\jonma\\Downloads\\Street+rat(1)\\rat.stl",
+  "target_chord_mm": 231,
+  "original_side_chord_mm": 157.7732508696342,
+  "fitted_side_chord_mm": 231.077963542754,
+  "target_nose_root_world_mm": [
+    [
+      35.02973868209793,
+      0.20519827155449422,
+      -8.303269727952774
+    ],
+    [
+      -172.41409885890835,
+      -1.5172853388946614,
+      -109.9157065478242
+    ]
+  ],
+  "measured_nose_root_world_mm": [
+    [
+      35.19827608481361,
+      0.20660693411760628,
+      -8.228903516176521
+    ],
+    [
+      -172.13303000196493,
+      -1.5094922415285983,
+      -110.24757730568633
+    ]
+  ],
+  "voxel_pitch_mm": 0.44,
+  "designed_bone_padding_mm": 1.9,
+  "skull_vertices_tested": 51835,
+  "skull_vertices_outside": 0,
+  "minimum_grid_distance_at_skull_vertices_mm": 1.1678664131656133,
+  "muzzle_ahead_of_anterior_skull_proxy_mm": 4.732237063003712,
+  "mesh_closed": true,
+  "mesh_bodies": 1,
+  "corneal_axis_body_hits": [
+    0,
+    0
+  ],
+  "lengthwise_torso_displacement_mm": 73.31729896252529,
+  "mesh_sha256": "092485d7c6affabb183b366741b036c948d4d4e6a463220c95ed6d0f87de14c3",
+  "plate": {
+    "AP_extent_from_bregma_mm": [
+      -2.4774372577667236,
+      9.174995422363281
+    ],
+    "ML_extent_from_midline_mm": [
+      -5.043000221252441,
+      5.043000221252441
+    ],
+    "sample_pitch_mm": 0.2,
+    "paired_points": 2111,
+    "sampled_upper_plate_minus_skin_mm": [
+      0.6401315104714769,
+      5.327103793587106,
+      6.554657146625409
+    ],
+    "fraction_above": 1.0
+  }
+}

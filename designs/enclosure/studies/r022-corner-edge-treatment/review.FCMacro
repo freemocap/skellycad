@@ -1,0 +1,14 @@
+import FreeCAD as App,FreeCADGui as Gui
+from pathlib import Path
+import json,traceback
+out=Path(r'C:/Users/jonma/code-stuff/github/freemocap/other/skellycad/generated/enclosure/r022-corner-edge-treatment')
+try:
+    path=out/'four-tongue-corner-r022.FCStd'
+    matches=[d for d in App.listDocuments().values() if Path(d.FileName)==path]
+    doc=matches[0] if matches else App.openDocument(str(path))
+    App.setActiveDocument(doc.Name);Gui.activateWorkbench('PartWorkbench');Gui.updateGui()
+    view=Gui.activeDocument().activeView();view.viewAxonometric();view.fitAll();Gui.updateGui()
+    view.saveImage(str(out/'review.png'),1400,1000,'White');doc.save()
+    (out/'review-result.json').write_text(json.dumps(dict(path=doc.FileName,objects=[o.Name for o in doc.Objects])))
+except Exception:(out/'review-error.txt').write_text(traceback.format_exc())
+

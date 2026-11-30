@@ -1,0 +1,19 @@
+from pathlib import Path
+import FreeCAD as A, FreeCADGui as G, time
+root=Path(__file__).resolve().parents[4]/'generated/enclosure'
+folder=root/'r051-wide-end-bands'
+doc=A.ActiveDocument
+assert Path(doc.FileName).resolve()==folder/'hinged-saddle.FCStd'
+view=G.activeDocument().activeView()
+doc.SaddleAndArm.ViewObject.DisplayMode='Shaded'
+def capture(direction,name):
+    view.setCameraOrientation(A.Rotation(A.Vector(),A.Vector(0,0,1),A.Vector(*direction),'ZYX').Q)
+    for i in range(35):
+        G.updateGui()
+        time.sleep(.025)
+    view.fitAll()
+    G.updateGui()
+    view.saveImage(str(folder/name),1200,760,'White')
+capture((0,-1,.16),'ears.png')
+capture((1,.42,-.26),'arm.png')
+doc.save()

@@ -1,0 +1,39 @@
+{
+  "filename": "Mouse-and-rat-four-models-U1.3mf",
+  "sha256": "e0abca480d6755c08b6a6dd4a7eaae11336d296d011ff207f6eea972b38941e0",
+  "parent_sha256": "134db05d7d4e0caa6e0db0ba562fb0db0eac4954641687a479785bddd56bf6a1",
+  "units": "millimeter",
+  "scale": 1,
+  "plate_translation_mm": [
+    9.0,
+    0.0,
+    -0.7201341071587359
+  ],
+  "old_seat_source_sha256": "12429e5d683ceba5eb8550ccb70c1abd8108ef05a1da103d1604c326fcb15e6d",
+  "world_to_project_translation_mm": [
+    110.98377275736938,
+    26.774703029999998,
+    24.53433609008789
+  ],
+  "restored_old_seat_mm3": 35.33306426066998,
+  "changes_outside_old_and_new_plate_mm3": -7.359158141394982e-14,
+  "beam_change_volume_mm3": -2.992972236990442e-16,
+  "yellow_core_and_black_pupils_byte_identical": true,
+  "other_three_models_byte_identical": true,
+  "filament_metadata_byte_identical": true,
+  "slot_mapping": {
+    "1": "red baseplate",
+    "2": "black pupil",
+    "3": "white body/skull/outerbeam",
+    "4": "yellow sclera/core"
+  },
+  "watertight": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "yellow_core_components": 1,
+  "sliced": true,
+  "physical_print_verified": false
+}

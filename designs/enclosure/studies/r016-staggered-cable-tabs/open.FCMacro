@@ -1,0 +1,28 @@
+from pathlib import Path
+import json, os, sys, zipfile
+import FreeCAD as App
+import FreeCADGui as Gui
+root=Path(__file__).resolve().parents[4]
+sys.path.insert(0,str(root/'tools/cad'))
+from review_document import find_open_document
+out=root/'generated/enclosure/r016-staggered-cable-tabs'
+oldpath=root/'generated/enclosure/r015-recessed-cable-channel/short-shoe-hanger-r015.FCStd'
+old=find_open_document(App,oldpath)
+if old is not None:
+    preserved=out/'r015-desktop-preserved.FCStd'
+    old.saveAs(str(preserved))
+    with zipfile.ZipFile(preserved) as z:assert z.testzip() is None and 'Document.xml' in z.namelist()
+    App.closeDocument(old.Name)
+path=out/'short-shoe-hanger-r016.FCStd' 
+doc=find_open_document(App,path)
+if doc is None:doc=App.openDocument(str(path))
+App.setActiveDocument(doc.Name)
+Gui.activateWorkbench('PartWorkbench')
+v=App.Vector
+view=Gui.activeDocument().activeView()
+view.setCameraOrientation(App.Rotation(v(),v(0,0,1),v(.45,1,.15),'ZYX').Q)
+view.fitAll()
+Gui.getMainWindow().showMaximized();Gui.getMainWindow().raise_();Gui.updateGui()
+view.saveImage(str(out/'desktop-review.png'),1400,1000,'White')
+doc.save()
+(out/'desktop-review.json').write_text(json.dumps(dict(pid=os.getpid(),active=doc.FileName),indent=2))

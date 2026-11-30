@@ -1,0 +1,42 @@
+{
+  "source_3mf_sha256": "c48687369d3a995c69e2ba916a5259fef4ef82e34a84e85f73d47d64a111652f",
+  "units": "millimeter",
+  "scale": 1,
+  "tail_bend_start_local_y_mm": 155.0,
+  "tail_centerline_radius_mm": 34.0,
+  "bend_angle_deg": 230.34556861099676,
+  "tail_torso_overlap_mm3": 0.0,
+  "preserved_before_bend_vertex_count": 428086,
+  "watertight": true,
+  "joined_components": 1,
+  "dimensions_mm": [
+    208.80890225929613,
+    208.71416687351717,
+    75.229489971906
+  ],
+  "filename": "rat-four-material-U1.3mf",
+  "sha256": "f22bdda121a0e356e318d38cb70f027cfd346b62b1ab4c93642825006377a0df",
+  "body_sha256": "042ea10f3298e3ed383b25b1aee5af902530bb8d1d19eedd0698d27039fa429c",
+  "local_to_bed_rotation": [
+    [
+      0.7986355100472928,
+      0.6018150231520483,
+      0.0
+    ],
+    [
+      -0.6018150231520483,
+      0.7986355100472928,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "bed_shift": [
+    83.35136926305859,
+    99.30983814910297,
+    0.34949136509855805
+  ]
+}

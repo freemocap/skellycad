@@ -53,3 +53,16 @@ For new Pupil Labs eye-camera geometry or camera mock-ups, read
 `active-model.json` selection through `shared.camera.add_camera`. Verify asset
 hashes and preserve the optical datum with the complete module. Existing species
 checkpoints retain their selected geometry; adaptations require a new revision.
+
+## Print optimization after initial geometry
+
+Once the mounting interfaces and motion clearances are established, use a static
+load comparison for load-bearing prints when stiffness or material use matters.
+Follow the [worked saddle study](designs/enclosure/studies/r028-wide-saddle/README.md)
+and use `tools/cad/solid_load_case.py` for a single solid under a vertical load.
+Preserve the baseline, verify the fixture and force selections, compare deflection
+and volume, and repeat the preferred design at a finer mesh size. Show the user
+matched geometry snapshots and strain maps with a shared scale. Record the load
+cases and physical behavior that still need a bench test.
+
+When presenting CAD changes or quantitative engineering analysis, embed the actual geometry snapshots and computed plots in the chat. Show the revised part from an angle that reveals the requested interface. For stress comparisons use labeled units, loads and shared color scales. Include key assumptions beside the figures.

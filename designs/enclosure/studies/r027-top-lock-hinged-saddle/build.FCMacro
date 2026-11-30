@@ -1,0 +1,140 @@
+"""R027 hinged saddle. Dimensions in mm; rail runs along X."""
+from pathlib import Path
+import math, zipfile, json
+import FreeCAD as A, FreeCADGui as G, Part, MeshPart
+V=A.Vector
+root=Path(__file__).resolve().parents[4]
+out=root/'generated/enclosure/r027-top-lock-hinged-saddle'
+out.mkdir(parents=True,exist_ok=True)
+REACH=100
+shoe_y=10+REACH
+def box(x,y,z,w,d,h):
+    return Part.makeBox(w,d,h,V(x,y,z))
+def rounded(x,y,z,w,d,h,r):
+    s=box(x,y,z,w,d,h)
+    return s.makeFillet(r,[e for e in s.Edges if e.BoundBox.ZLength>h-.01])
+def cyl(x,y,z,r,length,axis=(0,0,1)):
+    return Part.makeCylinder(r,length,V(x,y,z),V(*axis))
+def profile(points,x,width):
+    pts=[V(x,y,z) for y,z in points]
+    return Part.Face(Part.makePolygon(pts+[pts[0]])).extrude(V(width,0,0))
+def union(parts):
+    return parts[0].multiFuse(parts[1:]).removeSplitter()
+def knuckle(x,w):
+    return cyl(x,-16,-14,4.6,w,(1,0,0))
+def hexagon(x,y,z,af,h):
+    r=af/math.sqrt(3)
+    pts=[V(x+r*math.cos(i*math.pi/3),y+r*math.sin(i*math.pi/3),z) for i in range(6)]
+    return Part.Face(Part.makePolygon(pts+[pts[0]])).extrude(V(0,0,h))
+def build():
+    # Simplified 80/20 reference with four open slots.
+    rail=box(-75,-10,-10,150,20,20)
+    slot=box(-76,-2.63,8.5,152,5.26,2).fuse(box(-76,-5.995,6.5,152,11.99,2))
+    for i in range(4):
+        c=slot.copy()
+        c.rotate(V(),V(1,0,0),90*i)
+        rail=rail.cut(c)
+    rail=rail.cut(cyl(-76,0,0,2.095,152,(1,0,0))).removeSplitter()
+    fixed=[rounded(-30,-16,10.5,60,32,5.5,2),box(-30,10.5,-8,60,5.5,20),box(-30,-16,3,60,5.5,9)]
+    jaw=[rounded(-30,-16,-19,60,33,8.5,2)]
+    for x in (-25,15):
+        fixed.extend([box(x,-10,10,10,20,1),box(x,10,-7,10,1,17),box(x,-11,3,10,1,8)])
+        jaw.append(box(x,-10,-11,10,20,1))
+    for x in (-29,19):
+        fixed.extend([box(x,-19,-14,10,7,19),knuckle(x,10)])
+    # Jaw plate clears fixed knuckles and has its own middle knuckle.
+    for x in (-30,18.5):
+        jaw[0]=jaw[0].cut(box(x,-23,-21,11.5,12.5,12))
+    jaw.append(knuckle(-17.8,35.6))
+    for x in (-20,20):
+        fixed.append(rounded(x-7,13,-8,14,17,7,2))
+        jaw.append(rounded(x-7,13,-19,14,17,6,2))
+    # Horizontal deck and tapered web. Shoe opens outward and faces down.
+    fixed.extend([rounded(-12,13,9,24,shoe_y-13+12,7,3),
+                  profile([(14,-6),(14,12),(shoe_y+3,12),(shoe_y+3,9)],-5,10)])
+    shoe=rounded(-13.5,shoe_y-15,1.2,27,30,8,2.5)
+    shoe=shoe.cut(box(-9.5,shoe_y-10,2.7,19,26,2.4)).cut(box(-6.75,shoe_y-10,1,13.5,26,1.7))
+    fixed.append(shoe)
+    body=union(fixed)
+    lower=union(jaw)
+    hardware=[]
+    def place(shape,origin,direction):
+        shape=shape.copy()
+        shape.Placement=A.Placement(V(*origin),A.Rotation(V(0,0,1),V(*direction))).multiply(shape.Placement)
+        return shape
+    def screw_pair(name,origin,direction,seat):
+        # Local z=0 is the underside of the socket head, z=25 is the tip.
+        orient=lambda part:place(part,origin,direction)
+        shank=cyl(0,0,0,1.25,25)
+        cap=cyl(0,0,-2.5,2.25,2.5)
+        cap=cap.cut(hexagon(0,0,-2.6,2,1.3))
+        nut=hexagon(0,0,seat,5,2).cut(cyl(0,0,seat-.1,1.25,2.2))
+        hardware.append((name+'Screw',orient(cap.fuse(shank))))
+        hardware.append((name+'Nut',orient(nut)))
+        return orient(cyl(0,0,-.01,1.45,25.2)),orient(hexagon(0,0,seat,5.4,12))
+    for side in (-1,1):
+        origin=(side*29,-16,-14)
+        axis=(-side,0,0)
+        bore,_=screw_pair('Pivot'+('Left' if side<0 else 'Right'),origin,axis,5)
+        # Nut pushes against fixed outer knuckle. Screw tip serves as jaw pivot.
+        pocket=place(hexagon(0,0,5,5.4,2.4),origin,axis)
+        feed=place(box(-3.2,-11,5,6.4,11,2.4),origin,axis)
+        body=body.cut(bore).cut(pocket.fuse(feed))
+        lower=lower.cut(bore)
+    for x in (-20,20):
+        bore,pocket=screw_pair('Latch'+('Left' if x<0 else 'Right'),(x,24,-1),(0,0,-1),15)
+        body=body.cut(bore)
+        lower=lower.cut(bore).cut(pocket)
+    bore,pocket=screw_pair('ShoeStop',(-10.4,shoe_y+12,3.9),(1,0,0),21.5)
+    body=body.cut(bore).cut(pocket).cut(cyl(-14,shoe_y+12,3.9,2.45,3.6,(1,0,0))).removeSplitter()
+    lower=lower.removeSplitter()
+    for label,metal in hardware:
+        assert max(metal.common(p).Volume for p in (body,lower,rail))<.0001,label
+    for index,s in enumerate((body,lower,rail)):
+        assert s.isValid() and len(s.Solids)==1,(index,s.isValid(),len(s.Solids))
+    assert rail.common(body).Volume<.0001
+    for angle in range(0,106,5):
+        sample=lower.copy()
+        sample.rotate(V(0,-16,-14),V(1,0,0),-angle)
+        assert max(sample.common(rail).Volume,sample.common(body).Volume)<.0001,angle
+    for existing in list(A.listDocuments().values()):
+        if existing.FileName==str(out/'hinged-saddle.FCStd').replace(chr(92),'/'):A.closeDocument(existing.Name)
+    doc=A.newDocument('HingedSaddle')
+    def add(name,s,color):
+        o=doc.addObject('Part::Feature',name)
+        o.Shape=s
+        o.ViewObject.ShapeColor=color
+        o.ViewObject.DisplayMode='Flat Lines'
+        return o
+    add('Rail2020_reference',rail,(.72,.75,.78))
+    arm=add('SaddleAndArm',body,(.88,.54,.20))
+    arm.addProperty('App::PropertyLength','NominalReach').NominalReach=REACH
+    add('SwingJaw',lower,(.24,.56,.68))
+    opened=lower.copy()
+    opened.rotate(V(0,-16,-14),V(1,0,0),-100)
+    add('OpenJaw100deg_reference',opened,(.24,.56,.68)).Visibility=False
+    for label,metal in hardware:
+        add(label,metal,(.32,.34,.36))
+    doc.recompute()
+    view=G.activeDocument().activeView()
+    view.setCameraOrientation(A.Rotation(V(),V(0,0,1),V(1,.6,-.35),'ZYX').Q)
+    view.fitAll()
+    path=out/'hinged-saddle.FCStd'
+    doc.saveAs(str(path))
+    with zipfile.ZipFile(path) as f:assert 'Document.xml' in f.namelist() and f.testzip() is None
+    for name,s in [('saddle-arm',body),('swing-jaw',lower)]:
+        mesh=MeshPart.meshFromShape(Shape=s,LinearDeflection=.05,AngularDeflection=.15,Relative=False)
+        # Independent mesh validation follows export.
+        mesh.write(str(out/(name+'.stl')))
+    G.updateGui()
+    view.saveImage(str(out/'assembly.png'),1200,850,'White')
+    (out/'verification.json').write_text(json.dumps(dict(reach_mm=REACH,closed_interference=False,swing_checked_deg=list(range(0,106,5)),mesh_solids=2,native=str(path))))
+    A.closeDocument(doc.Name)
+import traceback
+try:build()
+except Exception:(out/'error.txt').write_text(traceback.format_exc())
+
+
+
+
+

@@ -1,0 +1,14 @@
+{
+  "project_object_infill": "100%",
+  "feature_counts": {
+    ";TYPE:Support": 581,
+    ";TYPE:Support interface": 498,
+    ";TYPE:Outer wall": 1332,
+    ";TYPE:Gap infill": 730,
+    ";TYPE:Inner wall": 626,
+    ";TYPE:Overhang wall": 533,
+    ";TYPE:Internal solid infill": 429,
+    ";TYPE:Top surface": 67,
+    ";TYPE:Bridge": 51
+  }
+}

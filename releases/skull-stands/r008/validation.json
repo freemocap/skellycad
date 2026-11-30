@@ -1,0 +1,198 @@
+{
+  "mouse": {
+    "nut_bearing_area_approx_mm2": 14.102982355767399,
+    "head_bearing_area_approx_mm2": 8.829422446069152,
+    "hardware_lowest_z_mm": 0.5,
+    "baseline_part_sha256": {
+      "base": "af05fc10082ab0526364e64d34d970593bdcdf6ed65897249b4243c17c661016",
+      "stem": "4e5159c21df9b2341b02bcb841fc6eb4798b1c86253fb4c846609c6a6194ebc9",
+      "cradle": "3d26137348941300f5c6b3d0194d767177392eb14fed4ae7e8ff95ec404374d8"
+    },
+    "units": "millimeter",
+    "parent_revision": "r003",
+    "files": {
+      "base": {
+        "sha256": "69100fd26e3f2e685d0814572e843caf59188c02b5309e7759f267cf8d3da145",
+        "volume_mm3": 26730.915361747437,
+        "components": 1
+      },
+      "stem": {
+        "sha256": "db82255252233165c2f17edfbae43289da32698207c6421cb819cea98a5cc8dc",
+        "volume_mm3": 5075.123694779327,
+        "components": 1
+      }
+    },
+    "stem_print_rotation_about_x_deg": 90,
+    "nut_opening_print_direction": [
+      0,
+      0,
+      1
+    ],
+    "screw": "M2.5 x 12 mm socket cap; 12 mm measured under head",
+    "screw_axis": [
+      -0.0,
+      0.0,
+      1.0
+    ],
+    "screw_bearing_origin_mm": [
+      -8.0,
+      0.0,
+      3.0
+    ],
+    "screw_angle_from_vertical_deg": 0,
+    "screw_clearance_diameter_mm": 3,
+    "head_recess_diameter_mm": 5.4,
+    "nut_nominal_af_mm": 5,
+    "nut_nominal_thickness_mm": 2,
+    "nut_loading_direction": "side (+Y), upward in exported print orientation",
+    "nut_slot_width_mm": 5.3,
+    "nut_slot_height_mm": 2.3,
+    "nut_bottom_above_table_mm": 11.5,
+    "nut_bottom_above_base_mm": -0.5,
+    "nominal_thread_engagement_mm": 2,
+    "nominal_tip_beyond_nut_mm": 1.5,
+    "base_height_mm": 12,
+    "foot_insertion_depth_mm": 4,
+    "pocket_floor_z_mm": 8,
+    "pocket_side_clearance_mm": 0.25,
+    "foot_size_mm": [
+      23.288701288756943,
+      11.95624852747149
+    ],
+    "nickel_roof_below_socket_mm": 2.4,
+    "hardware_and_ballast_overlap_mm3": {
+      "screw": 3.6900820940544143e-16,
+      "nut": -5.551115123125783e-17,
+      "caps": 0.0,
+      "coins": 0.0
+    },
+    "stem_lift_overlap_mm3": [
+      -6.593718266138965e-14,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "nut_slide_overlap_mm3": [
+      1.8871205850556167e-16,
+      3.143779724393281e-16,
+      -1.0272815584300155e-15,
+      -7.951125804446903e-16,
+      -2.8924063919113325e-15,
+      4.370554482560629e-16,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "physical_fit_verified": false,
+    "analysis_scope": "R003 clamped-stem FEA does not validate this detachable joint",
+    "contact_review": {
+      "min_gap_mm": 0.17999764607871685,
+      "near_support_sample_count": 466,
+      "support_projection_margin_mm": 4.0,
+      "gap_threshold_mm": 0.6,
+      "static_seating_verified": false
+    }
+  },
+  "rat": {
+    "nut_bearing_area_approx_mm2": 14.102982355767418,
+    "head_bearing_area_approx_mm2": 8.829422446069165,
+    "hardware_lowest_z_mm": 0.5,
+    "baseline_part_sha256": {
+      "base": "ecd4821574f8db1a1a4e90fda59ed65197de396883fc311f1aa2d9b99a12097f",
+      "stem": "8a745d8a821489fdb23f0a15932afed706281dd96cbde2e8aff54b50c0a4ab17",
+      "cradle": "8126a429f8b23e60bf011a750e059323eee2c775d9f64284798b50f8320234b2"
+    },
+    "units": "millimeter",
+    "parent_revision": "r003",
+    "files": {
+      "base": {
+        "sha256": "c21f148e47f46d40c3082cffc790d388e8d05b516b5a5ad8c10c46c25290a782",
+        "volume_mm3": 45728.95653483153,
+        "components": 1
+      },
+      "stem": {
+        "sha256": "b2dc937ec0fddf63a0f9e6d5524559a41091c0602db69467ab1a4007de5dd2c3",
+        "volume_mm3": 10903.064729133119,
+        "components": 1
+      }
+    },
+    "stem_print_rotation_about_x_deg": 90,
+    "nut_opening_print_direction": [
+      0,
+      0,
+      1
+    ],
+    "screw": "M2.5 x 12 mm socket cap; 12 mm measured under head",
+    "screw_axis": [
+      -0.0,
+      0.0,
+      1.0
+    ],
+    "screw_bearing_origin_mm": [
+      -8.0,
+      0.0,
+      3.0
+    ],
+    "screw_angle_from_vertical_deg": 0,
+    "screw_clearance_diameter_mm": 3,
+    "head_recess_diameter_mm": 5.4,
+    "nut_nominal_af_mm": 5,
+    "nut_nominal_thickness_mm": 2,
+    "nut_loading_direction": "side (+Y), upward in exported print orientation",
+    "nut_slot_width_mm": 5.3,
+    "nut_slot_height_mm": 2.3,
+    "nut_bottom_above_table_mm": 11.5,
+    "nut_bottom_above_base_mm": -0.5,
+    "nominal_thread_engagement_mm": 2,
+    "nominal_tip_beyond_nut_mm": 1.5,
+    "base_height_mm": 12,
+    "foot_insertion_depth_mm": 4,
+    "pocket_floor_z_mm": 8,
+    "pocket_side_clearance_mm": 0.25,
+    "foot_size_mm": [
+      30.98163608284883,
+      15.778091634815532
+    ],
+    "nickel_roof_below_socket_mm": 2.4,
+    "hardware_and_ballast_overlap_mm3": {
+      "screw": 3.8821214038559093e-16,
+      "nut": 2.688821387764051e-16,
+      "caps": 0.0,
+      "coins": 0.0
+    },
+    "stem_lift_overlap_mm3": [
+      -3.4545283300602136e-14,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "nut_slide_overlap_mm3": [
+      5.948101466053744e-16,
+      3.0428297818741416e-15,
+      1.2197274440461925e-15,
+      1.7006091975563605e-15,
+      1.153273163149446e-15,
+      -2.6648532140929513e-15,
+      1.3877787807814457e-17,
+      0.0,
+      0.0
+    ],
+    "physical_fit_verified": false,
+    "analysis_scope": "R003 clamped-stem FEA does not validate this detachable joint",
+    "contact_review": {
+      "min_gap_mm": 0.1799983552631218,
+      "near_support_sample_count": 667,
+      "support_projection_margin_mm": 3.07001628660175,
+      "gap_threshold_mm": 0.6,
+      "static_seating_verified": false
+    }
+  }
+}

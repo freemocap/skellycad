@@ -1,0 +1,41 @@
+from pathlib import Path
+import json, os, sys, zipfile
+import FreeCAD as App
+import FreeCADGui as Gui
+root=Path(__file__).resolve().parents[4]
+sys.path.insert(0,str(root/'tools/cad'))
+from review_document import find_open_document
+out=root/'generated/enclosure/r019-twist-in-shoe-hanger'
+oldpath=root/'generated/enclosure/r018-rounded-cable-capture/short-shoe-hanger-r018.FCStd'
+old=find_open_document(App,oldpath)
+if old is not None:
+    preserved=out/'r018-desktop-preserved.FCStd'
+    old.saveAs(str(preserved))
+    with zipfile.ZipFile(preserved) as z:assert z.testzip() is None and 'Document.xml' in z.namelist()
+    App.closeDocument(old.Name)
+path=out/'short-shoe-hanger-r019.FCStd' 
+doc=find_open_document(App,path)
+if doc is None:doc=App.openDocument(str(path))
+App.setActiveDocument(doc.Name)
+Gui.activateWorkbench('PartWorkbench')
+doc.getObject('TwistInHanger').Visibility=True
+doc.recompute()
+doc.getObject('TwistInHanger').ViewObject.DisplayMode='Shaded'
+v=App.Vector
+view=Gui.activeDocument().activeView()
+view.setCameraOrientation(App.Rotation(v(),v(0,0,1),v(.6,1,.8),'ZYX').Q)
+view.fitAll()
+Gui.getMainWindow().showMaximized();Gui.getMainWindow().raise_();Gui.updateGui()
+view.saveImage(str(out/'desktop-review.png'),1400,1000,'White')
+doc.save()
+(out/'desktop-review.json').write_text(json.dumps(dict(pid=os.getpid(),active=doc.FileName),indent=2))
+
+from PySide import QtCore
+def capture_ready():
+    doc.getObject('TwistInHanger').Visibility=True
+    Gui.activeDocument().activeView().fitAll()
+    Gui.updateGui()
+    Gui.activeDocument().activeView().saveImage(str(out/'desktop-review.png'),1400,1000,'White')
+    (out/'view-state.json').write_text(json.dumps([dict(name=o.Name,visible=o.Visibility,faces=len(o.Shape.Faces),bounds=str(o.Shape.BoundBox)) for o in doc.Objects if hasattr(o,'Shape')],indent=2))
+    doc.save()
+QtCore.QTimer.singleShot(2000,capture_ready)

@@ -16,3 +16,5 @@ Geometry checks do not demonstrate physical fit. Read the variant README before
 opening or exporting matched parts.
 
 [Working guide](../../docs/organization-guide.md) · [Targeting workflow](../../docs/eye-tracker-targeting.md)
+
+[Full-body registration review](studies/r001-body-registration/README.md) compares six supplied sculpts against mouse and rat anatomy.

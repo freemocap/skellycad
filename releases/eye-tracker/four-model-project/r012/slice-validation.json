@@ -1,0 +1,32 @@
+{
+  "slicer": "Snapmaker Orca 2.4.1",
+  "arrange": false,
+  "orient": false,
+  "layers": 414,
+  "filament_g_by_tool": "152.77, 5.82, 3.57, 0.16",
+  "estimated_time": "9h 17m 16s",
+  "objects": [
+    "; printing object Full mouse with base plate",
+    "; printing object Full rat with base plate",
+    "; printing object Mouse skull with jaw, eyes and base plate",
+    "; printing object Rat skull with jaw, eyes and base plate"
+  ],
+  "extruding_moves_by_tool": [
+    1238388,
+    178464,
+    119364,
+    2316
+  ],
+  "deposited_endpoint_xy_bounds_mm": [
+    [
+      8.211,
+      9.445
+    ],
+    [
+      261.394,
+      266.494
+    ]
+  ],
+  "physical_print_verified": false,
+  "log_note": "Slicer emitted calc_exclude_triangles and non-finite Voronoi vertex diagnostics; exit 0, all four objects sliced and deposited endpoints independently checked. Physical print pending."
+}

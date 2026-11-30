@@ -1,0 +1,83 @@
+"""50 mm right-angle shoe extender. Coordinates in mm in the R031 assembly."""
+from pathlib import Path
+import json, traceback
+import FreeCAD as A, FreeCADGui as G, Part, MeshPart
+V=A.Vector
+root=Path(__file__).resolve().parents[4]
+out=root/'generated/enclosure/r035-longitudinal-window'
+out.mkdir(parents=True,exist_ok=True)
+def rounded(x,y,z,w,l,h,r):
+    block=Part.makeBox(w,l,h,V(x,y,z))
+    return block.makeFillet(r,[e for e in block.Edges if e.BoundBox.ZLength>h-.01])
+
+def build():
+    source=root/'generated/enclosure/r031-front-load-shoe/hinged-saddle.FCStd'
+    parent=next((d for d in A.listDocuments().values() if d.FileName and Path(d.FileName).resolve()==source),None)
+    owned=parent is None
+    if owned: parent=A.openDocument(str(source))
+    arm=parent.SaddleAndArm.Shape.copy()
+    doc=A.newDocument('ParallelDrop50')
+    def show(name,shape,color):
+        obj=doc.addObject('Part::Feature',name)
+        obj.Shape=shape
+        obj.ViewObject.ShapeColor=color
+        return obj
+    for obj in parent.Objects:
+        if obj.Name!='OpenJaw100deg_reference' and hasattr(obj,'Shape'):
+            show(obj.Name,obj.Shape.copy(),obj.ViewObject.ShapeColor)
+    # Preserve the validated socket, front-loaded nut trap and cross-bolt bores.
+    receiver=arm.common(Part.makeBox(40,30,20,V(-17,95,-2)))
+    offset=V(0,50,-11.2)
+    straight_receiver=receiver.translated(offset)
+    pivot=V(0,110,3.9)
+    def turn(shape):
+        shape=shape.copy()
+        
+        shape.translate(V(0,0,-50))
+        return shape
+    receiver=turn(receiver)
+    foot=rounded(-9.2,100.35,2.9,18.4,20.05,1.9,1)
+    neck=rounded(-6.4,100.7,-3.8,12.8,19.3,7,1)
+    beam=rounded(-6.4,100.7,-9.4,12.8,48.8,8.3,1.8)
+    beam=beam.makeFillet(.8,[e for e in beam.Edges if e.BoundBox.ZLength<.001])
+    foot.multiFuse([neck,beam,straight_receiver]).removeSplitter().exportStep(str(out/'straight.step'))
+    # Keep the spine behind the female socket so its sliding track remains clear.
+    spine=rounded(-6.4,100.7,-36,12.8,19.3,38,2)
+    solid=foot.multiFuse([neck,spine,receiver]).removeSplitter()
+    solid.exportStep(str(out/'solid.step'))
+    window=Part.makeBox(8.7,26,19,V(-4.35,97.35,-28))
+    window=window.makeFillet(3.5,[e for e in window.Edges if e.BoundBox.YLength>25.9])
+    part=solid.cut(window).removeSplitter()
+    assert part.common(Part.makeCylinder(2,26,V(0,97.35,-18.5),V(0,1,0))).Volume<.0001
+    part.exportStep(str(out/'relieved.step'))
+    assert part.isValid() and len(part.Solids)==1
+    # Slide from the open end with the upstream screw removed.
+    for i in range(31):
+        assert part.translated(V(0,i,0)).common(arm).Volume<.0001,i
+    stop=parent.ShoeStopScrew.Shape.copy()
+    assert part.common(stop).Volume<.0001
+    assert part.translated(V(0,1,0)).common(stop).Volume>.01
+    for name in ('ShoeStopScrew','ShoeStopNut'):
+        metal=turn(parent.getObject(name).Shape)
+        assert part.common(metal).Volume<.0001
+        show('Extender'+name,metal,(.34,.35,.38))
+    view=G.activeDocument().activeView()
+    item=show('PrintableExtender',part,(.21,.66,.58))
+    item.addProperty('App::PropertyLength','CenterSpacing').CenterSpacing=50
+    doc.recompute()
+    view=G.activeDocument().activeView()
+    view.setCameraOrientation(A.Rotation(V(),V(0,0,1),V(.26,1,-.14),'ZYX').Q)
+    view.fitAll()
+    doc.saveAs(str(out/'extender-assembly.FCStd'))
+    G.updateGui()
+    view.saveImage(str(out/'installed.png'),1200,800,'White')
+    printable=part.copy()
+    printable.rotate(V(),V(0,1,0),90)
+    printable.translate(V(0,0,-printable.BoundBox.ZMin))
+    mesh=MeshPart.meshFromShape(Shape=printable,LinearDeflection=.045,AngularDeflection=.15,Relative=False)
+    mesh.write(str(out/'extender-50mm.stl'))
+    if owned:A.closeDocument(parent.Name)
+    (out/'verification.json').write_text(json.dumps(dict(receiver_rotation_deg=0,drop_mm=50,solid_cm3=solid.Volume/1000,volume_cm3=part.Volume/1000,withdrawal_blocked=True)))
+try: build()
+except Exception: (out/'error.txt').write_text(traceback.format_exc())
+

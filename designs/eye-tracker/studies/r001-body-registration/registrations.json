@@ -1,0 +1,802 @@
+[
+  {
+    "name": "Rybson88 house mouse",
+    "path": "C:\\Users\\jonma\\Downloads\\house-mouse20240110-90196-ky8jyt\\Rybson88\\house-mouse\\Mouse.stl",
+    "sha256": "89d0e474bc912224e5f1baa3367d656a9af7150fe7fc4e6a17e04570b8add30b",
+    "triangles": 224416,
+    "bounds": [
+      [
+        -1.765835165977478,
+        -5.311580657958984,
+        4.55207633972168
+      ],
+      [
+        1.295740008354187,
+        5.703962326049805,
+        8.927528381347656
+      ]
+    ],
+    "fit": {
+      "species": "mouse",
+      "source": "C:\\Users\\jonma\\Downloads\\house-mouse20240110-90196-ky8jyt\\Rybson88\\house-mouse\\Mouse.stl",
+      "sha256": "89d0e474bc912224e5f1baa3367d656a9af7150fe7fc4e6a17e04570b8add30b",
+      "left_right_source": [
+        [
+          0.8247824473888354,
+          -4.113640358448029,
+          7.247732965946198
+        ],
+        [
+          -0.8172654015383585,
+          -4.130163672924042,
+          7.247732965946198
+        ]
+      ],
+      "side_view_pixels": [
+        [
+          225,
+          165
+        ],
+        [
+          177,
+          165
+        ]
+      ],
+      "source_nose": [
+        0.08965633809566498,
+        -5.311580657958984,
+        6.721803665161133
+      ],
+      "left_right_apex_mm": [
+        [
+          8.19019603729248,
+          -3.8173935413360596,
+          -5.476743698120117
+        ],
+        [
+          7.8834052085876465,
+          -3.643639326095581,
+          5.673541069030762
+        ]
+      ],
+      "anterior_skull_proxy_mm": [
+        18.28252198230261,
+        -5.220617595760301,
+        0.8127308996586964
+      ],
+      "mm_per_source_unit": 6.793524909484893,
+      "scale_pick_range": [
+        6.7426657806945585,
+        6.858768477831879
+      ],
+      "eye_span_mm": 11.155857722669655,
+      "matrix_source_to_checkpoint_mm": [
+        [
+          0.25265772092765026,
+          -6.5413775557056715,
+          -1.8161840340553292,
+          -5.763849433274922
+        ],
+        [
+          -0.08749727325718511,
+          -1.8204280954156318,
+          6.544491307381017,
+          -58.6665392029673
+        ],
+        [
+          -6.788261117474778,
+          -0.22000436114599542,
+          -0.151953209405196,
+          0.31839238590782387
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_det": 1.0000000000000002,
+      "nose_AP_beyond_bone_mm": -1.4753798355529397,
+      "plate_center_ray_body_above_skull_mm": 2.8289157702323635,
+      "plate_center_ray_plate_above_body_mm": 1.4401018221457205,
+      "body_watertight": true,
+      "skull_sample_count": 2600,
+      "skull_samples_outside": 616,
+      "largest_sample_protrusion_mm": 3.0406864930272426,
+      "lateral_ray_pairs": 798,
+      "lateral_protrusion_p95_mm": 0.7394262738484529,
+      "largest_lateral_protrusion_mm": 1.634393678288189,
+      "rays_bone_over_body_by_0p1mm": 119,
+      "whole_body_longest_span_mm": 69.60365867614746,
+      "eye_patch_checks_left_right": [
+        [
+          {
+            "radius_mm": 0.4,
+            "faces": 36,
+            "normal": [
+              0.3008237033438827,
+              0.33190025313272575,
+              -0.8940622581660095
+            ],
+            "angle_to_axis_deg": 16.222808908022216,
+            "azimuth_from_anterior_deg": 70.77405121701639
+          },
+          {
+            "radius_mm": 0.7,
+            "faces": 114,
+            "normal": [
+              0.30339180260290655,
+              0.31621775002455627,
+              -0.8988658123895725
+            ],
+            "angle_to_axis_deg": 17.07530578118871,
+            "azimuth_from_anterior_deg": 70.83975753474613
+          },
+          {
+            "radius_mm": 1.0,
+            "faces": 223,
+            "normal": [
+              0.3339353739412764,
+              0.2711538765644557,
+              -0.9027528683171092
+            ],
+            "angle_to_axis_deg": 20.20151782703447,
+            "azimuth_from_anterior_deg": 69.55382397020239
+          }
+        ],
+        [
+          {
+            "radius_mm": 0.4,
+            "faces": 34,
+            "normal": [
+              0.3094795013510402,
+              0.37839886886477553,
+              0.8723741939588596
+            ],
+            "angle_to_axis_deg": 15.870489236027034,
+            "azimuth_from_anterior_deg": 66.38927776461779
+          },
+          {
+            "radius_mm": 0.7,
+            "faces": 115,
+            "normal": [
+              0.3114725108926266,
+              0.37235713464629755,
+              0.8742625688179962
+            ],
+            "angle_to_axis_deg": 16.179997883516616,
+            "azimuth_from_anterior_deg": 66.36297350133552
+          },
+          {
+            "radius_mm": 1.0,
+            "faces": 227,
+            "normal": [
+              0.32903694821985907,
+              0.32581979384515236,
+              0.8863273371869246
+            ],
+            "angle_to_axis_deg": 18.734968583646086,
+            "azimuth_from_anterior_deg": 65.98673447956496
+          }
+        ]
+      ],
+      "approx_nose_to_tail_root_side_chord_mm": 45.10618698736582,
+      "approx_tail_root_source_yz": [
+        1.2760559497908082,
+        5.892867806325326
+      ],
+      "landmark_view": "opposed lateral views",
+      "body_geometry": "original triangles"
+    }
+  },
+  {
+    "name": "Regular house mouse",
+    "path": "C:\\Users\\jonma\\Downloads\\Regular+House+Mouse+or+Laboratory+Mouse\\regular house mouse.stl",
+    "sha256": "c465fb7ab24a9a828f80f6b4fb0d8c424670601c3ae156b1f8f72f9cd64cc458",
+    "triangles": 9926,
+    "bounds": [
+      [
+        -3.1704630851745605,
+        -15.239998817443848,
+        -4.692148208618164
+      ],
+      [
+        33.60690689086914,
+        161.5439910888672,
+        49.73677062988281
+      ]
+    ],
+    "fit": {
+      "species": "mouse",
+      "source": "C:\\Users\\jonma\\Downloads\\Regular+House+Mouse+or+Laboratory+Mouse\\regular house mouse.stl",
+      "sha256": "c465fb7ab24a9a828f80f6b4fb0d8c424670601c3ae156b1f8f72f9cd64cc458",
+      "left_right_source": [
+        [
+          24.646701364517213,
+          2.536732448691353,
+          30.743703505198162
+        ],
+        [
+          5.946883765538534,
+          3.7427968294263003,
+          30.743703505198162
+        ]
+      ],
+      "side_view_pixels": [
+        [
+          260,
+          165
+        ],
+        [
+          141,
+          165
+        ]
+      ],
+      "source_nose": [
+        14.610820770263672,
+        -15.239998817443848,
+        27.268423080444336
+      ],
+      "left_right_apex_mm": [
+        [
+          8.19019603729248,
+          -3.8173935413360596,
+          -5.476743698120117
+        ],
+        [
+          7.8834052085876465,
+          -3.643639326095581,
+          5.673541069030762
+        ]
+      ],
+      "anterior_skull_proxy_mm": [
+        18.28252198230261,
+        -5.220617595760301,
+        0.8127308996586964
+      ],
+      "mm_per_source_unit": 0.5953388082514081,
+      "scale_pick_range": [
+        0.5761807186677513,
+        0.6144105660312713
+      ],
+      "eye_span_mm": 11.155857722669655,
+      "matrix_source_to_checkpoint_mm": [
+        [
+          -0.021931703656591802,
+          -0.5944207441737783,
+          -0.024723994030454475,
+          10.998733719589055
+        ],
+        [
+          -0.01086137551149289,
+          -0.024336615994385098,
+          0.594742008146513,
+          -21.77253293975466
+        ],
+        [
+          -0.5948355466067278,
+          0.02236078326088666,
+          -0.009948089024625285,
+          9.433108155035612
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_det": 1.0,
+      "nose_AP_beyond_bone_mm": 0.7411775676179277,
+      "plate_center_ray_body_above_skull_mm": 4.1134091004060505,
+      "plate_center_ray_plate_above_body_mm": 0.15560849197203397,
+      "body_watertight": false,
+      "skull_sample_count": 2600,
+      "skull_samples_outside": null,
+      "largest_sample_protrusion_mm": null,
+      "lateral_ray_pairs": 824,
+      "lateral_protrusion_p95_mm": 0.9253480152190043,
+      "largest_lateral_protrusion_mm": 5.697373878939774,
+      "rays_bone_over_body_by_0p1mm": 127,
+      "whole_body_longest_span_mm": 104.37866973876953,
+      "eye_patch_checks_left_right": [
+        [
+          {
+            "radius_mm": 0.4,
+            "faces": 1,
+            "normal": [
+              0.424784001643019,
+              0.3812446334473528,
+              -0.8211035753275815
+            ],
+            "angle_to_axis_deg": 19.448753969958954,
+            "azimuth_from_anterior_deg": 61.862338605172795
+          },
+          {
+            "radius_mm": 0.7,
+            "faces": 1,
+            "normal": [
+              0.424784001643019,
+              0.3812446334473528,
+              -0.8211035753275815
+            ],
+            "angle_to_axis_deg": 19.448753969958954,
+            "azimuth_from_anterior_deg": 61.862338605172795
+          },
+          {
+            "radius_mm": 1.0,
+            "faces": 7,
+            "normal": [
+              0.27586522818308945,
+              0.24574697702587836,
+              -0.929250665408497
+            ],
+            "angle_to_axis_deg": 20.12307606836353,
+            "azimuth_from_anterior_deg": 73.4365377419045
+          }
+        ],
+        [
+          {
+            "radius_mm": 0.4,
+            "faces": 1,
+            "normal": [
+              0.6286401756977443,
+              0.1569008254491084,
+              0.7617044443037586
+            ],
+            "angle_to_axis_deg": 38.96376532159384,
+            "azimuth_from_anterior_deg": 48.28198793837078
+          },
+          {
+            "radius_mm": 0.7,
+            "faces": 5,
+            "normal": [
+              0.4653117814465525,
+              0.10514972229888415,
+              0.8788791054220729
+            ],
+            "angle_to_axis_deg": 33.49623175187397,
+            "azimuth_from_anterior_deg": 60.08691446629876
+          },
+          {
+            "radius_mm": 1.0,
+            "faces": 11,
+            "normal": [
+              0.4506215212667394,
+              0.088409405305126,
+              0.888326528718378
+            ],
+            "angle_to_axis_deg": 33.73847030860524,
+            "azimuth_from_anterior_deg": 61.18406658164165
+          }
+        ]
+      ],
+      "approx_nose_to_tail_root_side_chord_mm": 57.53628270077387,
+      "approx_tail_root_source_yz": [
+        78.35152525060317,
+        3.168508394091738
+      ],
+      "landmark_view": "front XZ",
+      "body_geometry": "original triangles"
+    }
+  },
+  {
+    "name": "Street rat",
+    "path": "C:\\Users\\jonma\\Downloads\\Street+rat(1)\\rat.stl",
+    "sha256": "04145460e3d9fb4a70b9f03d57849eb10f2ae52d3027e29e6c012a6c8dd2515e",
+    "triangles": 57216,
+    "bounds": [
+      [
+        -0.01598476432263851,
+        -0.04095526039600372,
+        -2.6982656891050283e-06
+      ],
+      [
+        0.01598476432263851,
+        0.10739462822675705,
+        0.033862680196762085
+      ]
+    ],
+    "fit": {
+      "species": "rat",
+      "source": "C:\\Users\\jonma\\Downloads\\Street+rat(1)\\rat.stl",
+      "sha256": "04145460e3d9fb4a70b9f03d57849eb10f2ae52d3027e29e6c012a6c8dd2515e",
+      "left_right_source": [
+        [
+          0.00550284360170572,
+          -0.02999385195887751,
+          0.01796392705033567
+        ],
+        [
+          -0.0055403100835198504,
+          -0.02991143535408709,
+          0.01796392705033567
+        ]
+      ],
+      "side_view_pixels": [
+        [
+          171,
+          208
+        ],
+        [
+          228,
+          208
+        ]
+      ],
+      "source_nose": [
+        0.0,
+        -0.04095526039600372,
+        0.011617492884397507
+      ],
+      "left_right_apex_mm": [
+        [
+          9.337822339398985,
+          11.235610552388627,
+          -5.496785190641624
+        ],
+        [
+          9.337822339398985,
+          -11.235610552388627,
+          -5.496785190641624
+        ]
+      ],
+      "anterior_skull_proxy_mm": [
+        30.466039021809895,
+        0.0,
+        -7.804749011993408
+      ],
+      "mm_per_source_unit": 2034.7987508993049,
+      "scale_pick_range": [
+        2014.3986407050577,
+        2062.815462283917
+      ],
+      "eye_span_mm": 22.471221104777253,
+      "matrix_source_to_checkpoint_mm": [
+        [
+          -13.900185026841497,
+          -1862.511564202691,
+          -819.3066670843326,
+          -31.731618045399827
+        ],
+        [
+          2034.7420856855192,
+          -15.185565564548682,
+          0.0,
+          -0.4167305204021843
+        ],
+        [
+          -6.114430287015979,
+          -819.2838509766337,
+          1862.5634329956488,
+          -63.495570612507464
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_det": 1.0000000000000007,
+      "nose_AP_beyond_bone_mm": 4.563699660288034,
+      "plate_center_ray_body_above_skull_mm": 0.6893510868091681,
+      "plate_center_ray_plate_above_body_mm": 3.2154024943096715,
+      "body_watertight": false,
+      "skull_sample_count": 2600,
+      "skull_samples_outside": null,
+      "largest_sample_protrusion_mm": null,
+      "lateral_ray_pairs": 870,
+      "lateral_protrusion_p95_mm": -1.5388073506806834,
+      "largest_lateral_protrusion_mm": 1.0578826529677627,
+      "rays_bone_over_body_by_0p1mm": 5,
+      "whole_body_longest_span_mm": 267.2035026550293,
+      "eye_patch_checks_left_right": [
+        [
+          {
+            "radius_mm": 0.8,
+            "faces": 9,
+            "normal": [
+              0.29585496569503655,
+              0.9243013687283969,
+              0.24111577932686362
+            ],
+            "angle_to_axis_deg": 2.4181113108197825,
+            "azimuth_from_anterior_deg": 72.25091285339032
+          },
+          {
+            "radius_mm": 1.4,
+            "faces": 28,
+            "normal": [
+              0.2953687335829438,
+              0.9301477301871581,
+              0.2181341588318659
+            ],
+            "angle_to_axis_deg": 3.3340665120120816,
+            "azimuth_from_anterior_deg": 72.38273628125032
+          },
+          {
+            "radius_mm": 2.0,
+            "faces": 72,
+            "normal": [
+              0.31034051034622373,
+              0.9050797576680778,
+              0.29072220399814525
+            ],
+            "angle_to_axis_deg": 2.1634233756757504,
+            "azimuth_from_anterior_deg": 71.0738006361461
+          }
+        ],
+        [
+          {
+            "radius_mm": 0.8,
+            "faces": 9,
+            "normal": [
+              0.27820336345429664,
+              -0.9351570708770467,
+              0.21928096440726177
+            ],
+            "angle_to_axis_deg": 4.068275284818729,
+            "azimuth_from_anterior_deg": 73.43258848752596
+          },
+          {
+            "radius_mm": 1.4,
+            "faces": 30,
+            "normal": [
+              0.2685275772902456,
+              -0.9381447136948913,
+              0.21858050324985911
+            ],
+            "angle_to_axis_deg": 4.57471211304398,
+            "azimuth_from_anterior_deg": 74.02715325292465
+          },
+          {
+            "radius_mm": 2.0,
+            "faces": 79,
+            "normal": [
+              0.3091359375781227,
+              -0.8979212312233505,
+              0.3133248068953962
+            ],
+            "angle_to_axis_deg": 3.3982400400746804,
+            "azimuth_from_anterior_deg": 71.00246081965744
+          }
+        ]
+      ],
+      "approx_nose_to_tail_root_side_chord_mm": 158.99632991064496,
+      "approx_tail_root_source_yz": [
+        0.037098103042041246,
+        0.007968713482937354
+      ],
+      "landmark_view": "opposed lateral views",
+      "body_geometry": "original triangles"
+    }
+  },
+  {
+    "name": "Topo di Strada",
+    "path": "C:\\Users\\jonma\\Downloads\\Topolino+Realistico+\u2013+Statuetta+Decorativa+di+Topo\\Topo di Strada.stl",
+    "sha256": "40b66eb653d17d84b73a3fb2117e91d22729503c232aa5fb8c667a4d0e92a123",
+    "triangles": 1901698,
+    "bounds": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        48.14801025390625,
+        99.43401336669922,
+        48.820098876953125
+      ]
+    ],
+    "fit": {
+      "species": "mouse",
+      "source": "C:\\Users\\jonma\\Downloads\\Topolino+Realistico+\u2013+Statuetta+Decorativa+di+Topo\\Topo di Strada.stl",
+      "sha256": "40b66eb653d17d84b73a3fb2117e91d22729503c232aa5fb8c667a4d0e92a123",
+      "left_right_source": [
+        [
+          26.849819696503747,
+          14.78252332051595,
+          37.192191772460944
+        ],
+        [
+          10.313561604499634,
+          14.959294899834525,
+          37.192191772460944
+        ]
+      ],
+      "side_view_pixels": [
+        [
+          266,
+          83
+        ],
+        [
+          132,
+          83
+        ]
+      ],
+      "source_nose": [
+        18.737939834594727,
+        -0.01260253507643938,
+        33.18209457397461
+      ],
+      "left_right_apex_mm": [
+        [
+          8.19019603729248,
+          -3.8173935413360596,
+          -5.476743698120117
+        ],
+        [
+          7.8834052085876465,
+          -3.643639326095581,
+          5.673541069030762
+        ]
+      ],
+      "anterior_skull_proxy_mm": [
+        18.28252198230261,
+        -5.220617595760301,
+        0.8127308996586964
+      ],
+      "mm_per_source_unit": 0.6745915731737571,
+      "scale_pick_range": [
+        0.6687326715402833,
+        0.6818423702497507
+      ],
+      "eye_span_mm": 11.155857722669655,
+      "matrix_source_to_checkpoint_mm": [
+        [
+          0.011392388746689875,
+          -0.6698098674094085,
+          -0.0793646369403859,
+          20.737537235861225
+        ],
+        [
+          -0.01135790901651215,
+          -0.07955520732618805,
+          0.6697878451324003,
+          -27.247287007573163
+        ],
+        [
+          -0.674399734562864,
+          -0.009975024076272246,
+          -0.012620915706115116,
+          13.247623121578865
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rotation_det": 0.9999999999999998,
+      "nose_AP_beyond_bone_mm": 0.024801834251620032,
+      "plate_center_ray_body_above_skull_mm": 1.1223802325583943,
+      "plate_center_ray_plate_above_body_mm": 3.1466373598196897,
+      "body_watertight": false,
+      "skull_sample_count": 2600,
+      "skull_samples_outside": null,
+      "largest_sample_protrusion_mm": null,
+      "lateral_ray_pairs": 900,
+      "lateral_protrusion_p95_mm": -0.30017123780355054,
+      "largest_lateral_protrusion_mm": 1.0962347405504742,
+      "rays_bone_over_body_by_0p1mm": 14,
+      "whole_body_longest_span_mm": 63.93914222717285,
+      "eye_patch_checks_left_right": [
+        [
+          {
+            "radius_mm": 0.4,
+            "faces": 7,
+            "normal": [
+              0.13827845337570704,
+              0.3941896064260259,
+              -0.9085667963984362
+            ],
+            "angle_to_axis_deg": 9.917634241711053,
+            "azimuth_from_anterior_deg": 80.00743408573216
+          },
+          {
+            "radius_mm": 0.7,
+            "faces": 21,
+            "normal": [
+              0.07503563313443536,
+              0.36736054597223117,
+              -0.9270468612875503
+            ],
+            "angle_to_axis_deg": 12.1921864475593,
+            "azimuth_from_anterior_deg": 84.20080730590117
+          },
+          {
+            "radius_mm": 1.0,
+            "faces": 50,
+            "normal": [
+              0.12325266401320145,
+              0.4026262836445062,
+              -0.9070285863919958
+            ],
+            "angle_to_axis_deg": 9.446943786090278,
+            "azimuth_from_anterior_deg": 80.83203295943679
+          }
+        ],
+        [
+          {
+            "radius_mm": 0.4,
+            "faces": 8,
+            "normal": [
+              0.012537474559278785,
+              0.4114321075561291,
+              0.9113541751720883
+            ],
+            "angle_to_axis_deg": 9.353280220592195,
+            "azimuth_from_anterior_deg": 84.51678256409524
+          },
+          {
+            "radius_mm": 0.7,
+            "faces": 25,
+            "normal": [
+              -0.013932241359602896,
+              0.40518552073199887,
+              0.9141283205545251
+            ],
+            "angle_to_axis_deg": 10.457462290550163,
+            "azimuth_from_anterior_deg": 86.21986042251895
+          },
+          {
+            "radius_mm": 1.0,
+            "faces": 56,
+            "normal": [
+              -0.012029337418124854,
+              0.3862029407590145,
+              0.9223353964748237
+            ],
+            "angle_to_axis_deg": 11.410252963171569,
+            "azimuth_from_anterior_deg": 86.26695147325792
+          }
+        ]
+      ],
+      "approx_nose_to_tail_root_side_chord_mm": 53.46706018136861,
+      "approx_tail_root_source_yz": [
+        74.09437584020635,
+        5.074223533999259
+      ],
+      "landmark_view": "opposed lateral views",
+      "body_geometry": "42,000-triangle review derivative"
+    }
+  },
+  {
+    "name": "Origami mouse",
+    "path": "C:\\Users\\jonma\\Downloads\\Mouse+realistic+version+origami\\mouse.stl",
+    "sha256": "fd0ed88a7e4442753f062dfa3846b80c7f973247eae0058d6f09e7555cc79565",
+    "triangles": 482084,
+    "bounds": [
+      [
+        60.20497512817383,
+        60.04878234863281,
+        0.0
+      ],
+      [
+        133.55088806152344,
+        140.0487823486328,
+        68.00472259521484
+      ]
+    ]
+  },
+  {
+    "name": "Low poly rat",
+    "path": "C:\\Users\\jonma\\Downloads\\Geometric+Low+Poly+Rat+Figurine(1)\\low poly rat.stl",
+    "sha256": "148630a9ad67d4c2041a586b37e3e1c95c459d902b0cf10e23d40b60ca79777d",
+    "triangles": 483152,
+    "bounds": [
+      [
+        109.1668930053711,
+        78.01728820800781,
+        0.0
+      ],
+      [
+        146.84226989746094,
+        178.0172882080078,
+        40.36175537109375
+      ]
+    ]
+  }
+]

@@ -1,0 +1,170 @@
+{
+  "units": "millimeter",
+  "scale": 1,
+  "printer": "Snapmaker U1 0.4mm",
+  "plates": 1,
+  "models": [
+    {
+      "name": "Full mouse with base plate",
+      "bounds_mm": [
+        [
+          220.0,
+          140.0,
+          0.0
+        ],
+        [
+          257.394691282066,
+          240.754555599734,
+          37.586222985769
+        ]
+      ],
+      "dimensions_mm": [
+        37.39469128206599,
+        100.754555599734,
+        37.586222985769
+      ],
+      "common_translation_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangles_unchanged": true,
+      "per_part_watertight": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Full rat with base plate",
+      "bounds_mm": [
+        [
+          8.0,
+          70.0,
+          0.0
+        ],
+        [
+          200.548973336602,
+          263.673751242906,
+          82.984621382274
+        ]
+      ],
+      "dimensions_mm": [
+        192.548973336602,
+        193.673751242906,
+        82.984621382274
+      ],
+      "common_translation_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangles_unchanged": true,
+      "per_part_watertight": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Mouse skull with jaw, eyes and base plate",
+      "bounds_mm": [
+        [
+          35.0,
+          15.0,
+          0.0
+        ],
+        [
+          59.3334361,
+          28.191860388,
+          22.54905642
+        ]
+      ],
+      "dimensions_mm": [
+        24.3334361,
+        13.191860387999998,
+        22.54905642
+      ],
+      "common_translation_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangles_unchanged": true,
+      "per_part_watertight": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Rat skull with jaw, eyes and base plate",
+      "bounds_mm": [
+        [
+          95.0,
+          14.999999999999998,
+          0.0
+        ],
+        [
+          141.51827622,
+          38.549406059999995,
+          33.8311882
+        ]
+      ],
+      "dimensions_mm": [
+        46.51827621999999,
+        23.549406059999995,
+        33.8311882
+      ],
+      "common_translation_mm": [
+        118.25913811,
+        26.774703029999998,
+        0.0
+      ],
+      "triangles_unchanged": true,
+      "per_part_watertight": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "sources": {
+    "parent_project_sha256": "cedf02602c2fa47dee6318cb1fe5ec9dbef61420d858ed8521dad6b6298e587d",
+    "rat_complete_matched_project": "C:\\Users\\jonma\\code-stuff\\github\\freemocap\\other\\skellycad\\generated\\eye-tracker\\collections\\2026-11-09\\rat-anatomy-prints\\RAT-R32-EB02-Snapmaker-U1.3mf",
+    "rat_project_sha256": "a38e24c9355e60872f8e55cff0a8825a677384e99b2625bab1a34e476eaa419b",
+    "rat_source_order": [
+      "Skull-and-bridge",
+      "Sclera",
+      "Cornea",
+      "Baseplate"
+    ],
+    "rat_output_order": [
+      0,
+      3,
+      1,
+      2
+    ],
+    "all_rat_triangles_preserved": true,
+    "rat_changed_only_by_common_translation": true,
+    "white_eye_core_connected": true,
+    "beam_diameter_mm": 3.375,
+    "white_core_diameter_mm": 2.4,
+    "other_three_assemblies_unchanged": true,
+    "new_geometry_generated": false
+  },
+  "colors": [
+    "#909399",
+    "#D53532",
+    "#FFFFFF",
+    "#111111"
+  ],
+  "filename": "Mouse-and-rat-four-models-U1.3mf",
+  "sha256": "68535cfbb852b577311e923509c5a0287f1f4ae9fa9c189d69ad5a6045c165d2",
+  "sliced": true,
+  "physical_print_verified": false
+}

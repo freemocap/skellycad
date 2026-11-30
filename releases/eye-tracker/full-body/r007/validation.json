@@ -1,0 +1,18 @@
+{
+  "units": "millimeter",
+  "parent_sha256": "48434790ee06b21f9ea7d0ae0d6ef2770615d78c38ca581c44db90e314790bc5",
+  "body_length_mm": 225,
+  "plate_vertical_clearance_bound_mm": 2.4044775861553394,
+  "plate_distance_bound_mm": 2.3,
+  "animal_envelope_volume_cm3": 367.00000000000034,
+  "skull_vertices_outside": 0,
+  "skull_vertex_count": 51835,
+  "fixed_eye_and_plate_meshes": true,
+  "torso_lateral_correction": 1.004183918629385,
+  "face_edit_volume_mm3": -1090.8407623979147,
+  "scope": "Aesthetic face revision, not specimen-validated anatomy; fixed skull and eye references",
+  "material_overlap_below_mm3": 1e-05,
+  "joined_components": 1,
+  "filename": "rat-four-material-U1.3mf",
+  "sha256": "c08a3610b2861e0056d989392a3d95856946799cc2457460524ab2350122859b"
+}

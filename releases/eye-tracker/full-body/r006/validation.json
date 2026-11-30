@@ -1,0 +1,40 @@
+{
+  "units": "millimeter",
+  "print_scale": 1,
+  "body_length_mm": 224.99999999999997,
+  "animal_envelope_volume_cm3": 366.9999999999997,
+  "previous_straight_envelope_volume_cm3": 499.80699654454645,
+  "torso_transverse_factor": 0.8203751688628235,
+  "dimensions_mm": [
+    203.3263189969451,
+    204.47104475433935,
+    62.905837724379985
+  ],
+  "filename": "rat-four-material-U1.3mf",
+  "sha256": "48434790ee06b21f9ea7d0ae0d6ef2770615d78c38ca581c44db90e314790bc5",
+  "local_to_bed_rotation": [
+    [
+      0.8038568606172173,
+      0.5948227867513413,
+      0.0
+    ],
+    [
+      -0.5948227867513413,
+      0.8038568606172173,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "bed_shift": [
+    85.58963504502752,
+    101.84670557954206,
+    0.3494913650985504
+  ],
+  "source_sha256": "c48687369d3a995c69e2ba916a5259fef4ef82e34a84e85f73d47d64a111652f",
+  "volume_scope": "Closed skin plus eyes, including limbs and tail, excluding baseplate and slicer infill",
+  "reference_scope": "367 ml sample median of five male Wistar rats; 225 mm chosen midpoint of 219 and 231 mm adult Long-Evans means"
+}

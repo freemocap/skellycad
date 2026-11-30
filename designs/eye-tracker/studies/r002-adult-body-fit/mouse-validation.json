@@ -1,0 +1,64 @@
+{
+  "species": "mouse",
+  "source_sha256": "40b66eb653d17d84b73a3fb2117e91d22729503c232aa5fb8c667a4d0e92a123",
+  "body_source": "C:\\Users\\jonma\\Downloads\\Topolino+Realistico+\u2013+Statuetta+Decorativa+di+Topo\\Topo di Strada.stl",
+  "target_chord_mm": 86,
+  "original_side_chord_mm": 53.9234977439911,
+  "fitted_side_chord_mm": 86.09437204640598,
+  "target_nose_root_world_mm": [
+    [
+      20.51036928982374,
+      -4.974696572318663,
+      0.2246296361515565
+    ],
+    [
+      -60.26672508075643,
+      -34.462210805400495,
+      -1.100775967851213
+    ]
+  ],
+  "measured_nose_root_world_mm": [
+    [
+      20.556050016318153,
+      -4.969265987074672,
+      0.22527982143528455
+    ],
+    [
+      -60.28316617319235,
+      -34.561253771654194,
+      -1.1170733557864658
+    ]
+  ],
+  "voxel_pitch_mm": 0.22,
+  "designed_bone_padding_mm": 1.05,
+  "skull_vertices_tested": 42268,
+  "skull_vertices_outside": 0,
+  "minimum_grid_distance_at_skull_vertices_mm": 0.9668142409688517,
+  "muzzle_ahead_of_anterior_skull_proxy_mm": 2.2706235924250593,
+  "mesh_closed": true,
+  "mesh_bodies": 1,
+  "corneal_axis_body_hits": [
+    0,
+    0
+  ],
+  "lengthwise_torso_displacement_mm": 31.324890679851094,
+  "mesh_sha256": "15241998a70224df2c16660beff8fd19c6f0d860f2d41e7c8fee2fd4a6875731",
+  "plate": {
+    "AP_extent_from_bregma_mm": [
+      -6.265838200018947,
+      5.792489368838972
+    ],
+    "ML_extent_from_midline_mm": [
+      -5.0367112232440165,
+      5.082328907062885
+    ],
+    "sample_pitch_mm": 0.2,
+    "paired_points": 2135,
+    "sampled_upper_plate_minus_skin_mm": [
+      1.2801566384457599,
+      6.191901530262539,
+      8.974994747579732
+    ],
+    "fraction_above": 1.0
+  }
+}

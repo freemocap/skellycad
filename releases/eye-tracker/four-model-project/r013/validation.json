@@ -1,0 +1,201 @@
+{
+  "units": "millimeter",
+  "scale": 1,
+  "printer": "Snapmaker U1 0.4mm",
+  "plates": 1,
+  "models": [
+    {
+      "name": "Full mouse with base plate",
+      "bounds_mm": [
+        [
+          220.0,
+          140.0,
+          0.0
+        ],
+        [
+          257.394691282066,
+          240.754555599734,
+          37.586222985769
+        ]
+      ],
+      "dimensions_mm": [
+        37.39469128206599,
+        100.754555599734,
+        37.586222985769
+      ],
+      "common_translation_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangles_unchanged": true,
+      "per_part_watertight": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Full rat with base plate",
+      "bounds_mm": [
+        [
+          8.0,
+          70.0,
+          0.0
+        ],
+        [
+          200.548973336602,
+          263.673751242906,
+          82.984621382274
+        ]
+      ],
+      "dimensions_mm": [
+        192.548973336602,
+        193.673751242906,
+        82.984621382274
+      ],
+      "common_translation_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "triangles_unchanged": true,
+      "per_part_watertight": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Mouse skull with jaw, eyes and base plate",
+      "bounds_mm": [
+        [
+          35.0,
+          15.0,
+          0.0
+        ],
+        [
+          59.3334361,
+          28.191860388000002,
+          22.54905642
+        ]
+      ],
+      "dimensions_mm": [
+        24.3334361,
+        13.191860388000002,
+        22.54905642
+      ],
+      "common_translation_mm": [
+        47.16671805,
+        21.595930194,
+        0.0
+      ],
+      "triangles_unchanged": true,
+      "per_part_watertight": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Rat skull with jaw, eyes and base plate",
+      "bounds_mm": [
+        [
+          95.0,
+          15.0,
+          0.0
+        ],
+        [
+          141.55246257781982,
+          38.30633354187012,
+          32.98923873901367
+        ]
+      ],
+      "dimensions_mm": [
+        46.552462577819824,
+        23.306333541870117,
+        32.98923873901367
+      ],
+      "common_translation_mm": [
+        110.97382831573486,
+        26.70043659210205,
+        24.412521362304688
+      ],
+      "triangles_unchanged": true,
+      "per_part_watertight": [
+        false,
+        false,
+        true,
+        true
+      ]
+    }
+  ],
+  "sources": {
+    "parent_project_sha256": "fd116ccf81c5159ca1f1663f41e323723c418b141f2b0505d6e5ae0d196a934e",
+    "mouse_skull_project": "C:\\Users\\jonma\\code-stuff\\github\\freemocap\\other\\skellycad\\releases\\eye-tracker\\mouse\\monocular\\r023\\anatomy\\MOUSE-R23-Snapmaker-U1.3mf",
+    "mouse_skull_sha256": "be987bcc9baabaa99990e53dcb866e73e08d2662c0fa9177ffa5ce7a7bba4b40",
+    "rat_registered_checkpoint": {
+      "checkpoint": "C:\\Users\\jonma\\code-stuff\\github\\freemocap\\other\\skellycad\\designs\\eye-tracker\\rat\\anatomy\\history\\r014-registered-eyes\\checkpoints\\ET-RAT-REGISTERED-EYES-R14.FCStd",
+      "checkpoint_sha256": "5a9495e51fc661f8e05590fc776eacbd2c366c92530c47074aa5c401a3a9cbf8",
+      "read_only": true,
+      "closed": true,
+      "objects": {
+        "ExistingSkull": {
+          "label": "WORKING SKULL - existing refined mesh, rigidly registered",
+          "vertices": 49487,
+          "triangles": 102342,
+          "topology_sha256": "b825c75867a096340a7fec0bdf5cfcacefe2cc93ead26667cfb0c19e36220110",
+          "native_is_solid": false
+        },
+        "LeftSclera": {
+          "label": "Left sclera - Hughes exterior",
+          "vertices": 49154,
+          "triangles": 98304,
+          "topology_sha256": "46fe878636b2f42032ae65d1bc9b53e997d76417e77305346d02135287cc0970",
+          "native_is_solid": true
+        },
+        "LeftCornea": {
+          "label": "Left cornea - Hughes exterior",
+          "vertices": 36866,
+          "triangles": 73728,
+          "topology_sha256": "b3c1a544ae7e91ad3343938d5960ae4d120cf72e8afd6c3dfd31ca95a7d506d8",
+          "native_is_solid": true
+        },
+        "RightSclera": {
+          "label": "Right sclera - Hughes exterior",
+          "vertices": 49154,
+          "triangles": 98304,
+          "topology_sha256": "10b1af15b98a3b6e3f1872e9f3fca25d017a94cca02a93768c7b617849d36716",
+          "native_is_solid": true
+        },
+        "RightCornea": {
+          "label": "Right cornea - Hughes exterior",
+          "vertices": 36866,
+          "triangles": 73728,
+          "topology_sha256": "5a8bb683a46d7a3e0a5d4fae8e99de74b69f005d6b40c07bf773dc56e4dd8791",
+          "native_is_solid": true
+        }
+      }
+    },
+    "rat_plate_source": "R43 original base plate, retained in r002 inputs",
+    "restored_original_registered_eyes": true,
+    "rat_skull_rebuilt": false,
+    "rat_skull_solidified": false,
+    "new_connections_added": false,
+    "rat_registered_anatomy_watertight": false,
+    "limitation": "Exact reference skull has open surfaces and disconnected anatomy; no repair or supports fused into anatomy"
+  },
+  "colors": [
+    "#909399",
+    "#D53532",
+    "#FFFFFF",
+    "#111111"
+  ],
+  "filename": "Mouse-and-rat-four-models-U1.3mf",
+  "sha256": "dcdea51418dfae811661f8f8df390ec94c1b77b3fbb5a9641d25bea988d44465",
+  "sliced": false,
+  "physical_print_verified": false
+}

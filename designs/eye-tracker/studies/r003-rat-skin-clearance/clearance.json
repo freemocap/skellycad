@@ -1,0 +1,28 @@
+{
+  "working_bounds_mm": [
+    [
+      -2.5774348419504634,
+      -5.043000100000004,
+      4.836430539493962
+    ],
+    [
+      9.074998206261514,
+      5.0430001000000075,
+      10.574215591281348
+    ]
+  ],
+  "local_lift_mm": 2,
+  "world_shift_mm": [
+    -0.09999747501534756,
+    0.0,
+    1.9974985619495587
+  ],
+  "split_y_mm": 0.7,
+  "extension_volume_mm3": 121.05964223178546,
+  "native_sha256": "7430c8df39ee569576c7b6bfc01c10662b935ccfc9d55062daff0be02c4b076c",
+  "highest_nearby_skin_z_mm": 2.4062228202819824,
+  "vertical_clearance_bound_mm": 2.43020771921198,
+  "euclidean_clearance_bound_mm": 2.3,
+  "expanded_footprint_margin_mm": 2.3,
+  "triangles_checked": 7877
+}

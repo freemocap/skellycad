@@ -1,0 +1,174 @@
+{
+  "mouse": {
+    "nut_bearing_area_approx_mm2": 12.15134261015896,
+    "head_bearing_area_approx_mm2": 8.829422446069223,
+    "hardware_lowest_z_mm": 0.2833394434918013,
+    "baseline_part_sha256": {
+      "base": "af05fc10082ab0526364e64d34d970593bdcdf6ed65897249b4243c17c661016",
+      "stem": "4e5159c21df9b2341b02bcb841fc6eb4798b1c86253fb4c846609c6a6194ebc9",
+      "cradle": "3d26137348941300f5c6b3d0194d767177392eb14fed4ae7e8ff95ec404374d8"
+    },
+    "units": "millimeter",
+    "parent_revision": "r003",
+    "files": {
+      "base": {
+        "sha256": "db4c3ef6c54eeb21a83f426f1b323f00ea7e1195a88ab23d9912d134c0faa011",
+        "volume_mm3": 17116.020355279263,
+        "components": 1
+      },
+      "stem": {
+        "sha256": "a7a6fc926dfc411eeeb4084157193159e1f55d05bcf3af8934d60f33b8e9e5e9",
+        "volume_mm3": 4883.325701278642,
+        "components": 1
+      }
+    },
+    "screw": "M2.5 x 25 mm socket cap; 25 mm measured under head",
+    "screw_axis": [
+      -0.42261826174069944,
+      0.0,
+      0.9063077870366499
+    ],
+    "screw_bearing_origin_mm": [
+      0.0,
+      0.0,
+      3.5
+    ],
+    "screw_angle_from_vertical_deg": 25,
+    "screw_clearance_diameter_mm": 3,
+    "head_recess_diameter_mm": 5.4,
+    "nut_nominal_af_mm": 5,
+    "nut_nominal_thickness_mm": 2,
+    "nut_slot_width_mm": 5.3,
+    "nut_slot_height_mm": 2.3,
+    "nominal_thread_engagement_mm": 2,
+    "nominal_tip_beyond_nut_mm": 1.5,
+    "key_size_mm": [
+      15,
+      6,
+      3
+    ],
+    "key_side_clearance_mm": 0.2,
+    "key_top_clearance_mm": 0.2,
+    "hardware_and_ballast_overlap_mm3": {
+      "screw": -3.7400742133422866e-16,
+      "nut": 3.1577692036359658e-15,
+      "caps": 0.0,
+      "coins": 0.0
+    },
+    "stem_lift_overlap_mm3": [
+      -1.0761140242787626e-14,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "nut_slide_overlap_mm3": [
+      -3.3055397239128027e-16,
+      1.0353387475825352e-15,
+      1.815149254318603e-16,
+      6.413720771115353e-16,
+      1.2407883888840786e-16,
+      -8.573870780015369e-16,
+      0.0,
+      0.0
+    ],
+    "physical_fit_verified": false,
+    "analysis_scope": "R003 clamped-stem FEA does not validate this detachable joint",
+    "contact_review": {
+      "min_gap_mm": 0.17999764607871685,
+      "near_support_sample_count": 466,
+      "support_projection_margin_mm": 4.0,
+      "gap_threshold_mm": 0.6,
+      "static_seating_verified": false
+    }
+  },
+  "rat": {
+    "nut_bearing_area_approx_mm2": 14.587097137752325,
+    "head_bearing_area_approx_mm2": 8.829422446069247,
+    "hardware_lowest_z_mm": 0.2833394434918013,
+    "baseline_part_sha256": {
+      "base": "ecd4821574f8db1a1a4e90fda59ed65197de396883fc311f1aa2d9b99a12097f",
+      "stem": "8a745d8a821489fdb23f0a15932afed706281dd96cbde2e8aff54b50c0a4ab17",
+      "cradle": "8126a429f8b23e60bf011a750e059323eee2c775d9f64284798b50f8320234b2"
+    },
+    "units": "millimeter",
+    "parent_revision": "r003",
+    "files": {
+      "base": {
+        "sha256": "023f2dc25e90ecbc6f58e262928b167c228369466d9f64f96c883d594e9c9cd7",
+        "volume_mm3": 33467.69436348757,
+        "components": 1
+      },
+      "stem": {
+        "sha256": "beaf6402ba22197e093fbd475056022cadad2530f7b5611d4949fb3123485b21",
+        "volume_mm3": 10321.776175887151,
+        "components": 1
+      }
+    },
+    "screw": "M2.5 x 25 mm socket cap; 25 mm measured under head",
+    "screw_axis": [
+      -0.42261826174069944,
+      0.0,
+      0.9063077870366499
+    ],
+    "screw_bearing_origin_mm": [
+      0.0,
+      0.0,
+      3.5
+    ],
+    "screw_angle_from_vertical_deg": 25,
+    "screw_clearance_diameter_mm": 3,
+    "head_recess_diameter_mm": 5.4,
+    "nut_nominal_af_mm": 5,
+    "nut_nominal_thickness_mm": 2,
+    "nut_slot_width_mm": 5.3,
+    "nut_slot_height_mm": 2.3,
+    "nominal_thread_engagement_mm": 2,
+    "nominal_tip_beyond_nut_mm": 1.5,
+    "key_size_mm": [
+      15,
+      6,
+      3
+    ],
+    "key_side_clearance_mm": 0.2,
+    "key_top_clearance_mm": 0.2,
+    "hardware_and_ballast_overlap_mm3": {
+      "screw": -3.5582638851700714e-16,
+      "nut": 1.6137639322296415e-15,
+      "caps": 0.0,
+      "coins": 0.0
+    },
+    "stem_lift_overlap_mm3": [
+      -8.576472865229334e-15,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "nut_slide_overlap_mm3": [
+      1.0660959962049965e-15,
+      6.700200019370967e-16,
+      8.492826667622078e-16,
+      2.508166200773654e-15,
+      -1.3144257275492233e-16,
+      1.3355744461762686e-15,
+      0.0,
+      0.0
+    ],
+    "physical_fit_verified": false,
+    "analysis_scope": "R003 clamped-stem FEA does not validate this detachable joint",
+    "contact_review": {
+      "min_gap_mm": 0.1799983552631218,
+      "near_support_sample_count": 667,
+      "support_projection_margin_mm": 3.07001628660175,
+      "gap_threshold_mm": 0.6,
+      "static_seating_verified": false
+    }
+  }
+}

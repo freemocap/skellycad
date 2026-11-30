@@ -1,0 +1,36 @@
+from pathlib import Path
+import FreeCAD as A, FreeCADGui as G
+root=Path(__file__).resolve().parents[4]/'generated/enclosure'
+out=root/'r050-radius-arm'
+current=A.ActiveDocument
+assert Path(current.FileName).resolve()==out/'hinged-saddle.FCStd'
+for rev,label in [('r049-continuous-arm','before'),('r050-radius-arm','after')]:
+    src_path=root/rev/'hinged-saddle.FCStd'
+    src=next((d for d in A.listDocuments().values() if d.FileName and Path(d.FileName).resolve()==src_path),None)
+    owned=src is None
+    if owned:src=A.openDocument(str(src_path))
+    temp=A.newDocument('ArmSurface')
+    part=temp.addObject('Part::Feature','Arm')
+    part.Shape=src.SaddleAndArm.Shape.copy()
+    part.ViewObject.ShapeColor=(.84,.56,.27)
+    part.ViewObject.DisplayMode='Shaded'
+    temp.recompute()
+    view=G.activeDocument().activeView()
+    view.setCameraOrientation(A.Rotation(A.Vector(),A.Vector(0,0,1),A.Vector(1,.42,-.26),'ZYX').Q)
+    import time
+    for frame in range(40):
+        G.updateGui()
+        time.sleep(.025)
+    view.fitAll()
+    G.updateGui()
+    view.saveImage(str(out/(label+'.png')),1200,800,'White')
+    A.closeDocument(temp.Name)
+    if owned:A.closeDocument(src.Name)
+A.setActiveDocument(current.Name)
+current.SaddleAndArm.ViewObject.DisplayMode='Shaded'
+v=G.activeDocument().activeView()
+v.setCameraOrientation(A.Rotation(A.Vector(),A.Vector(0,0,1),A.Vector(1,.42,-.26),'ZYX').Q)
+v.fitAll()
+G.updateGui()
+current.save()
+

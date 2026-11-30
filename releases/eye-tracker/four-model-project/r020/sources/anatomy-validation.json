@@ -1,0 +1,112 @@
+{
+  "mesh_stabilization_tolerance_mm": 0.001,
+  "units": "mm",
+  "revision": "RAT R32 EB02",
+  "source_checkpoint": "ET-RAT-COMPACT-BINOCULAR-R32",
+  "skull_source_sha256": "12429e5d683ceba5eb8550ccb70c1abd8108ef05a1da103d1604c326fcb15e6d",
+  "bridge_diameter_mm": 3.375,
+  "previous_bridge_diameter_mm": 2.25,
+  "diameter_increase_percent": 50,
+  "white_core_diameter_mm": 2.4,
+  "red_shell_radial_thickness_mm": 0.4875,
+  "conservative_eye_diameter_mm": 6.291,
+  "beam_to_eye_diameter_ratio": 0.5364806866952789,
+  "white_sclera_connected": true,
+  "bridge_material": "Continuous white sclera core inside red skull-material sleeve",
+  "bridge_endpoints_world_mm": [
+    [
+      8.263833250818816,
+      8.284849782773964,
+      -6.338181566207952
+    ],
+    [
+      8.263833250818816,
+      -8.284849782773964,
+      -6.338181566207952
+    ]
+  ],
+  "world_to_anatomical_print_frame": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "common_print_translation_mm": [
+    -7.275365352630615,
+    -0.0,
+    24.53433609008789
+  ],
+  "parts": {
+    "Skull-and-bridge": {
+      "watertight": true,
+      "shells": 3,
+      "volume_mm3": 4315.827612789315,
+      "sha256": "7d2ef1c8ca6a70944708c53ccd99d98cfd0052ae34d6af512206847fcaf976a7"
+    },
+    "Sclera": {
+      "watertight": true,
+      "shells": 1,
+      "volume_mm3": 245.46915065114467,
+      "sha256": "98b5b10347d7e8c6b5de8984e03beb5b567e4eac9e6a330e91651d37c6cb1473"
+    },
+    "Cornea": {
+      "watertight": true,
+      "shells": 2,
+      "volume_mm3": 62.77703379086301,
+      "sha256": "3316428700af2d204f937aa4412b0b89bc211741dd5eec4154d03f96458ce38d"
+    },
+    "Baseplate": {
+      "watertight": true,
+      "shells": 1,
+      "volume_mm3": 442.12789933283193,
+      "sha256": "602cdbf3e8451db75f63ee2d3dce9adb3c23ddf6dffd2000bf5d1d05c59def72"
+    },
+    "rat-eyes": {
+      "watertight": true,
+      "shells": 3,
+      "volume_mm3": 4659.404730768697,
+      "sha256": "eb3019a8334d044525a0c6a870de16694684e306f5763e8ff5dfa3ecea9b0288"
+    },
+    "rat-eyes-embedded-baseplate": {
+      "watertight": true,
+      "shells": 3,
+      "volume_mm3": 5066.189155931611,
+      "sha256": "e6aebc3edeb8f340a8c4b09eed611b620b33372acfb3dc9f0ff66a8c93859ac5"
+    }
+  },
+  "overlap_mm3": {
+    "Skull-and-bridge/Sclera": 0.005284025797528947,
+    "Skull-and-bridge/Cornea": 0.0,
+    "Skull-and-bridge/Baseplate": 6.038599404676265e-06,
+    "Sclera/Cornea": 0.0,
+    "Sclera/Baseplate": 0.0,
+    "Cornea/Baseplate": 0.0
+  },
+  "filament_slots": {
+    "Skull-and-bridge": 1,
+    "Sclera": 3,
+    "Cornea": 2,
+    "Baseplate": 4
+  },
+  "printer_settings_id": "Snapmaker U1 (0.4 nozzle)"
+}

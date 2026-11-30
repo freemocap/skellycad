@@ -1,0 +1,3 @@
+# Preserve the complete EB02 assembly
+
+The user explicitly identified the correct saved model by its eye beam and continuous white core. Use the entire original RAT-R32-EB02-Snapmaker-U1.3mf, SHA-256 a38e24c9355e60872f8e55cff0a8825a677384e99b2625bab1a34e476eaa419b. Do not mix its skull with eyes or plates from another checkpoint. `build.py` reads its four meshes directly, reorders material assignments and applies one common bed translation. No geometry operation occurs. Run with tools/cad/.venv/Scripts/python.exe; then verify.py, preview.py and beam_preview.py. check_slice.py checks the independently executed Orca slice.

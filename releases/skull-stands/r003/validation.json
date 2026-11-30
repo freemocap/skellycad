@@ -1,0 +1,222 @@
+{
+  "mouse": {
+    "source": "designs\\skull-stands\\references\\mouse-skull-r23.stl",
+    "source_sha256": "2057e1ab4cc4a6ea84a520e53cb4ef68c604db09abfa9b3ccce6afc3aff54f69",
+    "skull_translation_mm": [
+      2.5439171550552824,
+      -0.02188853564604212,
+      75.0
+    ],
+    "skull_size_mm": [
+      24.333436965942383,
+      13.19186019897461,
+      12.811297416687012
+    ],
+    "base_size_mm": [
+      66,
+      52,
+      8
+    ],
+    "skull_lowest_height_mm": 75,
+    "stand_size_mm": [
+      66.0,
+      52.0,
+      80.27066826039082
+    ],
+    "stand_volume_cm3": 22.36254163824569,
+    "cradle_size_mm": [
+      16,
+      13
+    ],
+    "cradle_surface_height_range_mm": [
+      73.0,
+      80.27066826039082
+    ],
+    "vertical_lift_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "stability_scenarios": [
+      {
+        "stand_relative_density": 1,
+        "skull_relative_density": 1,
+        "center_of_mass_mm": [
+          -1.8703009883440629,
+          0.00037510334010009544,
+          14.867410017095654
+        ],
+        "conservative_edge_margin_mm": 23.129698974041,
+        "static_tip_angle_deg": 57.26772232826566
+      },
+      {
+        "stand_relative_density": 0.25,
+        "skull_relative_density": 1,
+        "center_of_mass_mm": [
+          -1.6726156339728018,
+          0.0003354560121161841,
+          22.059362977668812
+        ],
+        "conservative_edge_margin_mm": 23.32738433238805,
+        "static_tip_angle_deg": 46.600321293078245
+      }
+    ],
+    "stand_sha256": "1d78514134c8c53de37b04eff7d1310fb458e26c8276638513e2ba479c2b4680",
+    "units": "millimeter",
+    "physical_fit_verified": false,
+    "pocket_centers_mm": [
+      [
+        -15,
+        0
+      ],
+      [
+        15,
+        0
+      ]
+    ],
+    "pocket_diameter_mm": 21.8,
+    "pocket_depth_mm": 5.6,
+    "cap_seat_diameter_mm": 22.8,
+    "cap_seat_depth_mm": 1.2,
+    "roof_thickness_mm": 2.4000000000000004,
+    "nickels_per_pocket": 2,
+    "nickel_count": 4,
+    "ballast_mass_g": 20,
+    "cap_count": 2,
+    "cap_retention": "Glue-in; 0.2 mm recessed bottom face; slip-fit tolerances untested",
+    "foot_dimensions_mm": [
+      30,
+      14
+    ],
+    "top_fan_dimensions_mm": [
+      14,
+      10.8
+    ],
+    "contact_review": {
+      "min_gap_mm": 0.17999764607871685,
+      "near_support_sample_count": 466,
+      "support_projection_margin_mm": 4.0,
+      "gap_threshold_mm": 0.6,
+      "static_seating_verified": false
+    }
+  },
+  "rat": {
+    "source": "designs\\skull-stands\\references\\rat-skull-r02.stl",
+    "source_sha256": "d954b3a6ca4f8e9623ee279d8d8224883be6b823fa89a62a4e1b60c4cb19e0d1",
+    "skull_translation_mm": [
+      6.969597714975101,
+      0.014225112638626814,
+      93.07876586914062
+    ],
+    "skull_size_mm": [
+      46.73579978942871,
+      23.444066047668457,
+      24.363986492156982
+    ],
+    "base_size_mm": [
+      88,
+      68,
+      9
+    ],
+    "skull_lowest_height_mm": 75,
+    "stand_size_mm": [
+      88.0,
+      68.0,
+      87.03937177711163
+    ],
+    "stand_volume_cm3": 44.18613250033043,
+    "cradle_size_mm": [
+      28,
+      22
+    ],
+    "cradle_surface_height_range_mm": [
+      73.0,
+      87.03937177711163
+    ],
+    "vertical_lift_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "stability_scenarios": [
+      {
+        "stand_relative_density": 1,
+        "skull_relative_density": 1,
+        "center_of_mass_mm": [
+          -1.5756326752673986,
+          0.001902672633193565,
+          21.73657654569746
+        ],
+        "conservative_edge_margin_mm": 31.42436617593635,
+        "static_tip_angle_deg": 55.32796793195523
+      },
+      {
+        "stand_relative_density": 0.25,
+        "skull_relative_density": 1,
+        "center_of_mass_mm": [
+          -1.233011568740628,
+          0.0014889367332114802,
+          36.83717728435631
+        ],
+        "conservative_edge_margin_mm": 31.766987532268704,
+        "static_tip_angle_deg": 40.77324055932091
+      }
+    ],
+    "stand_sha256": "36ca24c504f80d0cceab468f39d4e7050336c3afd1d3f9ee941e402b06b803e4",
+    "units": "millimeter",
+    "physical_fit_verified": false,
+    "pocket_centers_mm": [
+      [
+        -16,
+        -14
+      ],
+      [
+        -16,
+        14
+      ],
+      [
+        16,
+        -14
+      ],
+      [
+        16,
+        14
+      ]
+    ],
+    "pocket_diameter_mm": 21.8,
+    "pocket_depth_mm": 5.6,
+    "cap_seat_diameter_mm": 22.8,
+    "cap_seat_depth_mm": 1.2,
+    "roof_thickness_mm": 3.4000000000000004,
+    "nickels_per_pocket": 2,
+    "nickel_count": 8,
+    "ballast_mass_g": 40,
+    "cap_count": 4,
+    "cap_retention": "Glue-in; 0.2 mm recessed bottom face; slip-fit tolerances untested",
+    "foot_dimensions_mm": [
+      38,
+      18
+    ],
+    "top_fan_dimensions_mm": [
+      24,
+      19.0
+    ],
+    "contact_review": {
+      "min_gap_mm": 0.1799983552631218,
+      "near_support_sample_count": 667,
+      "support_projection_margin_mm": 3.07001628660175,
+      "gap_threshold_mm": 0.6,
+      "static_seating_verified": false
+    }
+  }
+}

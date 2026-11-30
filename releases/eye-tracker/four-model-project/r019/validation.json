@@ -1,0 +1,22 @@
+{
+  "parent_sha256": "134db05d7d4e0caa6e0db0ba562fb0db0eac4954641687a479785bddd56bf6a1",
+  "sha256": "553feadda7416e71d5c720cbc975e983d245101daaf8dd9b3849b912fd9f8287",
+  "changed_object_id": 32,
+  "translation_mm": [
+    9,
+    0,
+    -0.7201341071587359
+  ],
+  "other_15_meshes_and_plate_faces_byte_identical": true,
+  "units": "millimeter",
+  "scale": 1,
+  "filament_slots": {
+    "1": "red plate",
+    "2": "black pupils",
+    "3": "white skull/body",
+    "4": "yellow sclera/core"
+  },
+  "geometry_status": "Position review: plate moved only; existing skull seat preserved, new plate overlap not Boolean-partitioned",
+  "sliced": false,
+  "tracker_preview_source": "25a7167c54f47cdbb681aa3eefd4388bed8fd0cb812d4e657177873d73a17447"
+}

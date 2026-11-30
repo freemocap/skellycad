@@ -1,0 +1,7 @@
+{
+  "source": "User supplied local STL; reported physical rail fit",
+  "sha256": "e1af96c7acac63545fd25ae9a9e4b403c32fddf9086b8e957b23b6f53fdd111f",
+  "units": "mm assumed from 20 mm body width",
+  "license": "Not supplied; retained for user-requested adaptation",
+  "processing": "Manifold seam merge tolerance 0.0001 mm; trim y >= 48.925 mm to retain rail head"
+}

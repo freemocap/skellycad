@@ -1,0 +1,30 @@
+import FreeCAD as App,FreeCADGui as Gui
+from pathlib import Path
+import traceback,json
+out=Path(r"C:/Users/jonma/code-stuff/github/freemocap/other/skellycad/generated/enclosure/r021-screw-reinforced-neck")
+try:
+    oldpath=out.parent/'r020-smooth-twist-in-hanger/short-shoe-hanger-r020.FCStd'
+    import zipfile
+    for old in list(App.listDocuments().values()):
+        if Path(old.FileName)==oldpath:
+            backup=out/'r020-desktop-preserved.FCStd';old.saveAs(str(backup))
+            with zipfile.ZipFile(backup) as z:assert z.testzip() is None
+            App.closeDocument(old.Name)
+    matches=[d for d in App.listDocuments().values() if d.FileName.replace('\\','/').endswith('/short-shoe-hanger-r021.FCStd')]
+    doc=matches[0] if matches else App.openDocument(str(out/'short-shoe-hanger-r021.FCStd'))
+    App.setActiveDocument(doc.Name)
+    for o in doc.Objects:
+        o.Visibility=(o.Name in ('TwistInHanger','M2_5x16_ReinforcingScrew','M2_5_CapturedNut'))
+    obj=doc.getObject('TwistInHanger');obj.ViewObject.DisplayMode='Shaded'
+    import Mesh
+    cut=doc.getObject('CutawayReference')
+    if cut is None:
+        cut=doc.addObject('Mesh::Feature','CutawayReference');cut.Label='Cutaway view - NOT FOR PRINT';cut.Mesh=Mesh.Mesh(str(out/'cutaway-reference.stl'))
+    cut.ViewObject.ShapeColor=(.9,.65,.25);cut.ViewObject.DisplayMode='Flat Lines'
+    if 'Shaded' in cut.ViewObject.listDisplayModes():cut.ViewObject.DisplayMode='Shaded'
+    obj.Visibility=False;cut.Visibility=True
+    doc.recompute();Gui.activateWorkbench('PartWorkbench');Gui.updateGui()
+    view=Gui.activeDocument().activeView();view.setCameraOrientation(App.Rotation(App.Vector(),App.Vector(0,0,1),App.Vector(.4,1,.3),'ZYX').Q);view.fitAll();Gui.updateGui()
+    view.saveImage(str(out/'review-final.png'),1400,1000,'White');doc.save()
+    (out/'review-result.json').write_text(json.dumps(dict(objects=[(o.Name,o.Visibility) for o in doc.Objects],faces=len(obj.Shape.Faces),active=doc.FileName),indent=2))
+except Exception:(out/'review-error.txt').write_text(traceback.format_exc())

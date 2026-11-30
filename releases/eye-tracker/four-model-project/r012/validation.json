@@ -1,0 +1,163 @@
+{
+  "units": "millimeter",
+  "scale": 1,
+  "printer": "Snapmaker U1 0.4mm",
+  "plates": 1,
+  "models": [
+    {
+      "name": "Full mouse with base plate",
+      "bounds_mm": [
+        [
+          220.0,
+          140.0,
+          0.0
+        ],
+        [
+          257.394691282066,
+          240.754555599734,
+          37.586222985769
+        ]
+      ],
+      "dimensions_mm": [
+        37.39469128206599,
+        100.754555599734,
+        37.586222985769
+      ],
+      "material_overlap_below_mm3": 0.0001,
+      "connected_components": 1
+    },
+    {
+      "name": "Full rat with base plate",
+      "bounds_mm": [
+        [
+          8.0,
+          70.0,
+          0.0
+        ],
+        [
+          200.548973336602,
+          263.673751242906,
+          82.984621382274
+        ]
+      ],
+      "dimensions_mm": [
+        192.548973336602,
+        193.673751242906,
+        82.984621382274
+      ],
+      "material_overlap_below_mm3": 0.0001,
+      "connected_components": 1
+    },
+    {
+      "name": "Mouse skull with jaw, eyes and base plate",
+      "bounds_mm": [
+        [
+          35.0,
+          15.0,
+          0.0
+        ],
+        [
+          59.3334361,
+          28.191860388,
+          22.54905642
+        ]
+      ],
+      "dimensions_mm": [
+        24.3334361,
+        13.191860387999998,
+        22.54905642
+      ],
+      "material_overlap_below_mm3": 0.0001,
+      "connected_components": 1
+    },
+    {
+      "name": "Rat skull with jaw, eyes and base plate",
+      "bounds_mm": [
+        [
+          95.0,
+          15.0,
+          0.0
+        ],
+        [
+          122.707197189331,
+          58.779937868118,
+          38.695440206528
+        ]
+      ],
+      "dimensions_mm": [
+        27.707197189330998,
+        43.779937868118,
+        38.695440206528
+      ],
+      "material_overlap_below_mm3": 0.0001,
+      "connected_components": 1
+    }
+  ],
+  "sources": {
+    "mouse_body": {
+      "path": "C:\\Users\\jonma\\code-stuff\\github\\freemocap\\other\\skellycad\\releases\\eye-tracker\\full-body\\r004\\mouse-four-material-U1.3mf",
+      "sha256": "bf850bb6cb13577cf0708927846c263200bce1448cc0b8c9a0c3fd1a8bf6faeb"
+    },
+    "rat_body": {
+      "path": "C:\\Users\\jonma\\code-stuff\\github\\freemocap\\other\\skellycad\\releases\\eye-tracker\\full-body\\r009\\rat-four-material-U1.3mf",
+      "sha256": "e6be56fe6accffb6abde90b6f21dc6cc7278aa8e44de2168740f1a65ac312aec"
+    },
+    "mouse_skull": {
+      "path": "C:\\Users\\jonma\\code-stuff\\github\\freemocap\\other\\skellycad\\releases\\eye-tracker\\mouse\\monocular\\r023\\anatomy\\MOUSE-R23-Snapmaker-U1.3mf",
+      "sha256": "be987bcc9baabaa99990e53dcb866e73e08d2662c0fa9177ffa5ce7a7bba4b40",
+      "scope": "R23 connected jaw and eye bridge retained; material slots remapped"
+    },
+    "rat_skull": {
+      "path": "C:\\Users\\jonma\\code-stuff\\github\\freemocap\\other\\skellycad\\generated\\eye-tracker\\body-registration\\r002\\inputs\\rat-bone.stl",
+      "sha256": "edbe3870b8c0dc2ebed7c38c3c288093cd46a701863413e3c065115aef9a798c",
+      "voxel_pitch_mm": 0.14,
+      "retained_components": 2,
+      "discarded_sub_mm3_components": 9,
+      "connections": [
+        {
+          "endpoints_mm": [
+            [
+              8.820000000000002,
+              -61.46000000000001,
+              46.671216125488286
+            ],
+            [
+              8.820000000000002,
+              -61.67683380126954,
+              46.900000000000006
+            ]
+          ],
+          "diameter_mm": 1.6,
+          "gap_mm": 0.3152125609958913
+        }
+      ],
+      "eye_bridge_diameter_mm": 2.25,
+      "registration": "R010 provisional translated skull with R009 sculpt-fitted eyes and plate"
+    },
+    "revision": {
+      "parent_sha256": "9331618a33573a2e4b3444967da351bff946cbf96b1a807c62d778c53170136e",
+      "pupil_enlargement_factor": 1.18,
+      "modified_pupil_models": [
+        "full mouse",
+        "mouse skull",
+        "rat skull"
+      ],
+      "mouse_skull_outside_before_after": [
+        0,
+        0
+      ],
+      "max_mouse_surface_vertex_move_mm": 1.0125230940104368,
+      "face_operation": "Localized fairing of muzzle and cheek, frozen eye/plate interfaces; no globe or plate movement"
+    }
+  },
+  "colors": [
+    "#909399",
+    "#D53532",
+    "#FFFFFF",
+    "#111111"
+  ],
+  "filename": "Mouse-and-rat-four-models-U1.3mf",
+  "sha256": "fd116ccf81c5159ca1f1663f41e323723c418b141f2b0505d6e5ae0d196a934e",
+  "sliced": true,
+  "physical_print_verified": false
+}

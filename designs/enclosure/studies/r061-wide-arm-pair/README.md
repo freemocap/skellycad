@@ -1,0 +1,7 @@
+# Wider saddle arm with two receiver heights
+
+R061 derives from the R052 snug-shoe saddle. The standard and compact versions keep the 100 mm nominal reach, downward-facing receiver, insertion direction and M2.5 crossbolt. The horizontal beam widens from 22 to 26 mm and its central web from 9 to 10.5 mm. The receiver face sits 51 or 18 mm below the rail centerline. The compact arm turns on a 12 mm centerline radius and blends directly into the receiver. Both versions use the R052 swing jaw.
+
+Run build.FCMacro in a dedicated FreeCAD GUI process. It saves and closes one assembly per variant under generated/enclosure/r061-wide-arm-pair. Run verify_mesh.py, loads.py and compare.py with the CAD tools Python environment after building. Each assembly passed the rail and hardware interference, plate seating and 0–105° sampled jaw rotation checks. The exported meshes passed the single-volume check and the jaw files matched R052 by SHA-256.
+
+The linear static model fixes the two rail pads and loads the shoe bearing lands. With E = 2000 MPa and a 5 N transverse load, shoe motion falls from 0.453 mm for R052 to 0.337 mm for standard and 0.087 mm for compact. At 5 N downward, predicted vertical travel measures 0.315, 0.303 and 0.303 mm respectively. At 2.4 mm mesh size both new arms give about 0.306–0.307 mm downward. Bench testing with the intended camera and rail is needed to measure vibration decay and clamp slip.

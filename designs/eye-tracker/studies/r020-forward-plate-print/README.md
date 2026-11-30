@@ -1,0 +1,3 @@
+# Forward plate print update
+
+Use the existing filled EB02 assembly from R018, never reconstruct its skull or eye beam. build.py restores only the old seat from the retained hash-verified pre-cut skull and partitions the new plate interface. The pre-cut input and audit are retained in the r020 release sources directory. They were recovered using tools/migration/restore_cleanup.py with exact file prefixes into generated/replay/r020-plate-seat, not by rebuilding historical scripts. Run build.py, verify.py and preview.py with tools/cad/.venv/Scripts/python.exe. check_slice.py checks the separately executed Snapmaker Orca slice with arrangement/orientation disabled. No native FreeCAD documents are created.

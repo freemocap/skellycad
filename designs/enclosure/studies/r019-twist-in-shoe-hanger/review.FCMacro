@@ -1,0 +1,16 @@
+import FreeCAD as App,FreeCADGui as Gui
+from pathlib import Path
+import traceback,json
+out=Path(r"C:/Users/jonma/code-stuff/github/freemocap/other/skellycad/generated/enclosure/r019-twist-in-shoe-hanger")
+try:
+    matches=[d for d in App.listDocuments().values() if d.FileName.replace('\\','/').endswith('/short-shoe-hanger-r019.FCStd')]
+    doc=matches[0] if matches else App.openDocument(str(out/'short-shoe-hanger-r019.FCStd'))
+    App.setActiveDocument(doc.Name)
+    for o in doc.Objects:
+        o.Visibility=(o.Name=='TwistInHanger')
+    obj=doc.getObject('TwistInHanger');obj.ViewObject.DisplayMode='Shaded'
+    doc.recompute();Gui.activateWorkbench('PartWorkbench');Gui.updateGui()
+    view=Gui.activeDocument().activeView();view.viewAxonometric();view.fitAll();Gui.updateGui()
+    view.saveImage(str(out/'review-final.png'),1400,1000,'White');doc.save()
+    (out/'review-result.json').write_text(json.dumps(dict(objects=[(o.Name,o.Visibility) for o in doc.Objects],faces=len(obj.Shape.Faces),active=doc.FileName),indent=2))
+except Exception:(out/'review-error.txt').write_text(traceback.format_exc())

@@ -1,0 +1,28 @@
+{
+  "parent_sha256": "68535cfbb852b577311e923509c5a0287f1f4ae9fa9c189d69ad5a6045c165d2",
+  "sha256": "134db05d7d4e0caa6e0db0ba562fb0db0eac4954641687a479785bddd56bf6a1",
+  "geometry_and_placement_byte_identical": true,
+  "parts_verified": 16,
+  "part_slots": [
+    3,
+    1,
+    4,
+    2
+  ],
+  "filament_slots": {
+    "1": "red",
+    "2": "black",
+    "3": "white",
+    "4": "yellow"
+  },
+  "profiles": [
+    "Snapmaker PLA SnapSpeed @U1",
+    "Snapmaker PLA SnapSpeed @U1",
+    "Snapmaker PLA SnapSpeed @U1",
+    "Snapmaker PLA SnapSpeed @U1"
+  ],
+  "units": "millimeter",
+  "scale": 1,
+  "eb02_complete_matched_parts_preserved": true,
+  "sliced": false
+}

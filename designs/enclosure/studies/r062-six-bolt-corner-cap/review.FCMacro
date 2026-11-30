@@ -1,0 +1,10 @@
+from pathlib import Path
+import FreeCAD as App
+root=Path(__file__).resolve().parents[4]
+target=root/"generated/enclosure/r062-six-bolt-corner-cap/assembled-corner.FCStd"
+docs=[d for d in App.listDocuments().values() if d.FileName and Path(d.FileName)==target]
+for d in docs[:-1]:
+    d.save()
+    App.closeDocument(d.Name)
+if docs:
+    App.setActiveDocument(docs[-1].Name)

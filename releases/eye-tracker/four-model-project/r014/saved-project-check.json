@@ -1,0 +1,121 @@
+{
+  "meshes": [
+    {
+      "object_id": "1",
+      "triangles": 641072,
+      "watertight": true,
+      "faces_exact": true,
+      "max_serialization_difference_mm": 0.0
+    },
+    {
+      "object_id": "2",
+      "triangles": 754,
+      "watertight": true,
+      "faces_exact": true,
+      "max_serialization_difference_mm": 0.0
+    },
+    {
+      "object_id": "3",
+      "triangles": 277760,
+      "watertight": true,
+      "faces_exact": true,
+      "max_serialization_difference_mm": 0.0
+    },
+    {
+      "object_id": "4",
+      "triangles": 31696,
+      "watertight": true,
+      "faces_exact": true,
+      "max_serialization_difference_mm": 0.0
+    },
+    {
+      "object_id": "11",
+      "triangles": 65298,
+      "watertight": true,
+      "faces_exact": true,
+      "max_serialization_difference_mm": 0.0
+    },
+    {
+      "object_id": "12",
+      "triangles": 1218,
+      "watertight": true,
+      "faces_exact": true,
+      "max_serialization_difference_mm": 0.0
+    },
+    {
+      "object_id": "13",
+      "triangles": 10706,
+      "watertight": true,
+      "faces_exact": true,
+      "max_serialization_difference_mm": 0.0
+    },
+    {
+      "object_id": "14",
+      "triangles": 1062,
+      "watertight": true,
+      "faces_exact": true,
+      "max_serialization_difference_mm": 0.0
+    },
+    {
+      "object_id": "21",
+      "triangles": 128674,
+      "watertight": true,
+      "faces_exact": true,
+      "max_serialization_difference_mm": 0.0
+    },
+    {
+      "object_id": "22",
+      "triangles": 1364,
+      "watertight": true,
+      "faces_exact": true,
+      "max_serialization_difference_mm": 0.0
+    },
+    {
+      "object_id": "23",
+      "triangles": 196608,
+      "watertight": true,
+      "faces_exact": true,
+      "max_serialization_difference_mm": 0.0
+    },
+    {
+      "object_id": "24",
+      "triangles": 147456,
+      "watertight": true,
+      "faces_exact": true,
+      "max_serialization_difference_mm": 0.0
+    },
+    {
+      "object_id": "31",
+      "triangles": 129698,
+      "watertight": true,
+      "faces_exact": true,
+      "max_serialization_difference_mm": 5.115907697472721e-13
+    },
+    {
+      "object_id": "32",
+      "triangles": 754,
+      "watertight": true,
+      "faces_exact": true,
+      "max_serialization_difference_mm": 4.973799150320701e-13
+    },
+    {
+      "object_id": "33",
+      "triangles": 196608,
+      "watertight": true,
+      "faces_exact": true,
+      "max_serialization_difference_mm": 5.009326287108706e-13
+    },
+    {
+      "object_id": "34",
+      "triangles": 147456,
+      "watertight": true,
+      "faces_exact": true,
+      "max_serialization_difference_mm": 5.009326287108706e-13
+    }
+  ],
+  "assembled_models": 4,
+  "plates": 1,
+  "units": "millimeter",
+  "four_material_slots": true,
+  "sha256": "cedf02602c2fa47dee6318cb1fe5ec9dbef61420d858ed8521dad6b6298e587d"
+}

@@ -1,0 +1,18 @@
+{
+  "units": "millimeter",
+  "parent_sha256": "48434790ee06b21f9ea7d0ae0d6ef2770615d78c38ca581c44db90e314790bc5",
+  "body_length_mm": 225,
+  "plate_vertical_clearance_bound_mm": 2.4013082879833423,
+  "plate_distance_bound_mm": 2.3,
+  "animal_envelope_volume_cm3": 366.99999999999994,
+  "skull_vertices_outside": 0,
+  "skull_vertex_count": 51835,
+  "fixed_eye_and_plate_meshes": true,
+  "torso_lateral_correction": 0.831435636606173,
+  "face_edit_volume_mm3": -1088.9092550080968,
+  "scope": "Aesthetic torso taper and dorsal arch; smooth muzzle without nostrils; fixed skull, eyes and plate",
+  "material_overlap_below_mm3": 1e-05,
+  "joined_components": 1,
+  "filename": "rat-four-material-U1.3mf",
+  "sha256": "3ad35f110df4ea34f0af41c41594e618f0e0cbeb802970d598d161d9d9dae903"
+}

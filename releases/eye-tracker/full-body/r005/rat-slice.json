@@ -1,0 +1,24 @@
+{
+  "slicer": "Snapmaker Orca 2.4.1",
+  "nozzle_mm": 0.4,
+  "layers": 376,
+  "filament_g_by_tool": "155.75, 0.51, 0.28, 0.02",
+  "estimated_time": "8h 4m 46s",
+  "extruding_moves_by_tool": [
+    1589387,
+    4590,
+    7666,
+    355
+  ],
+  "deposited_endpoint_xy_bounds_mm": [
+    [
+      31.306,
+      31.861
+    ],
+    [
+      241.288,
+      242.398
+    ]
+  ],
+  "physical_print_verified": false
+}

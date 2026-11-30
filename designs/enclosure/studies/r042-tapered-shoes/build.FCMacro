@@ -1,0 +1,316 @@
+"""R041 swept hinge hinged saddle. Dimensions in mm; rail runs along X."""
+from pathlib import Path
+import math, zipfile, json
+import FreeCAD as A, FreeCADGui as G, Part, MeshPart
+V=A.Vector
+root=Path(__file__).resolve().parents[4]
+out=root/'generated/enclosure/r042-tapered-shoes'
+out.mkdir(parents=True,exist_ok=True)
+REACH=100
+shoe_y=10+REACH
+def box(x,y,z,w,d,h):
+    return Part.makeBox(w,d,h,V(x,y,z))
+def rounded(x,y,z,w,d,h,r):
+    s=box(x,y,z,w,d,h)
+    return s.makeFillet(r,[e for e in s.Edges if e.BoundBox.ZLength>h-.01])
+def soft_box(x,y,z,w,d,h,r):
+    block=box(x,y,z,w,d,h)
+    return block.makeFillet(r,block.Edges)
+def cyl(x,y,z,r,length,axis=(0,0,1)):
+    return Part.makeCylinder(r,length,V(x,y,z),V(*axis))
+def profile(points,x,width):
+    pts=[V(x,y,z) for y,z in points]
+    return Part.Face(Part.makePolygon(pts+[pts[0]])).extrude(V(width,0,0))
+def union(parts):
+    return parts[0].multiFuse(parts[1:]).removeSplitter()
+def knuckle(x,w):
+    return cyl(x,-16,-14,4.6,w,(1,0,0))
+def hexagon(x,y,z,af,h):
+    r=af/math.sqrt(3)
+    pts=[V(x+r*math.cos(i*math.pi/3),y+r*math.sin(i*math.pi/3),z) for i in range(6)]
+    return Part.Face(Part.makePolygon(pts+[pts[0]])).extrude(V(0,0,h))
+def taper_inserts():
+    # R034 flange spans 18.40 mm. Symmetric sidewalls keep the screw datum centered.
+    pts=[V(-9.18,100,2.7),V(9.18,100,2.7),V(9.5,125,2.7),V(-9.5,125,2.7)]
+    track=Part.Face(Part.makePolygon(pts+[pts[0]])).extrude(V(0,0,2.4))
+    return box(-9.5,100,2.7,19,25,2.4).cut(track)
+def build():
+    # Simplified 80/20 reference with four open slots.
+    rail=box(-75,-10,-10,150,20,20)
+    slot=box(-76,-2.63,8.5,152,5.26,2).fuse(box(-76,-5.995,6.5,152,11.99,2))
+    for i in range(4):
+        c=slot.copy()
+        c.rotate(V(),V(1,0,0),90*i)
+        rail=rail.cut(c)
+    rail=rail.cut(cyl(-76,0,0,2.095,152,(1,0,0))).removeSplitter()
+    fixed=[soft_box(-40,-16,10.5,80,32,5.5,2),soft_box(-40,10.5,-8,80,5.5,20,1.7),soft_box(-40,-16,3,80,5.5,9,1.7)]
+    jaw=[rounded(-40,-16,-20,80,33,9.5,2)]
+    for x in (-35,25):
+        fixed.extend([box(x,-10,10,10,20,1),box(x,10,-7,10,1,17.6),box(x,-11,3,10,1,8)])
+        jaw.append(box(x,-10,-11,10,20,1))
+    # Rib registers in the longitudinal 5.26 mm rail mouth. Chamfer the lead-in.
+    key=profile([(-2.2,10.9),(-2.2,9.35),(-1.65,8.8),(1.65,8.8),(2.2,9.35),(2.2,10.9)],-33,66)
+    fixed.append(key)
+    # A continuous rounded cheek replaces the ledge from the clipped cylinder.
+    def cheek_section(x,r):
+        def point(y,z): return V(x,y,z)
+        def curve(coords):
+            bez=Part.BezierCurve()
+            bez.setPoles([point(*p) for p in coords])
+            return bez.toShape()
+        rear=-16-r
+        edges=[curve([(rear,-14),(rear,-14-.5523*r),(-16-.5523*r,-14-r),(-16,-14-r)]),
+               curve([(-16,-14-r),(-13.35,-14-r),(-11.2,-14-.5523*r),(-11.2,-14)]),
+               curve([(-11.2,-14),(-11.2,-4),(-12.5,8),(-9.4,11.8)]),
+               curve([(-9.4,11.8),(-7.7,14.2),(-10.3,14.6),(-12.4,14.6)]),
+               curve([(-12.4,14.6),(-16.5,14.6),(rear,8.5),(rear,4)]),
+               Part.makeLine(point(rear,4),point(rear,-14))]
+        return Part.Wire(edges)
+    for side in (-1,1):
+        sections=[cheek_section(side*x,r) for x,r in
+                  [(29,4.75),(40.4,4.75),(41.5,5.35),(43,6.65),(44.4,7.25),(46,7.25)]]
+        ear=Part.makeLoft(sections,True,True).removeSplitter()
+        fixed.append(ear)
+    # Jaw plate clears fixed knuckles and has its own middle knuckle.
+    for x in (-40,28.5):
+        jaw[0]=jaw[0].cut(box(x,-23,-21,11.5,12.5,12))
+    jaw.append(knuckle(-27.8,55.6))
+    for x in (-30,30):
+        fixed.append(rounded(x-7,13,-8,14,17,7,4))
+        jaw.append(rounded(x-7,13,-20,14,18,7,4))
+    # Horizontal deck and tapered web. Shoe opens outward and faces down.
+    # Tangent cubic transitions widen the deck into the saddle and shoe.
+    def pt(x,y): return V(x,y,11)
+    def flank(sign):
+        curve=Part.BezierCurve()
+        curve.setPoles([pt(sign*x,y) for x,y in [(37,14),(37,21),(9,17),(9,54)]])
+        tip=Part.BezierCurve()
+        tip.setPoles([pt(sign*x,y) for x,y in [(9,54),(9,83),(13,92),(13,119)]])
+        return [curve.toShape(),tip.toShape()]
+    right=flank(1)
+    left=[edge.reversed() for edge in flank(-1)[::-1]]
+    outline=Part.Wire(right+[Part.makeLine(pt(13,119),pt(-13,119))]+left+[Part.makeLine(pt(-37,14),pt(37,14))])
+    deck=Part.Face(outline).extrude(V(0,0,5))
+    deck=deck.makeFillet(1.4,[e for e in deck.Edges if e.BoundBox.ZLength<.001])
+    fixed.extend([deck,profile([(14,-6),(14,13),(shoe_y+3,13),(shoe_y+3,9)],-3,6)])
+    shoe=rounded(-13.5,shoe_y-15,1.2,30,30,14.8,2.5)
+    shoe=shoe.cut(box(-9.5,shoe_y-10,2.7,19,26,2.4)).cut(box(-6.75,shoe_y-10,1,13.5,26,1.7))
+    cheek=rounded(9.5,shoe_y+3,-.8,9.5,12,16.8,1.2)
+    shoe=shoe.fuse(taper_inserts()).removeSplitter()
+    fixed.append(shoe.fuse(cheek))
+    body=union(fixed)
+    lower=union(jaw)
+    hardware=[]
+    def place(shape,origin,direction):
+        shape=shape.copy()
+        shape.Placement=A.Placement(V(*origin),A.Rotation(V(0,0,1),V(*direction))).multiply(shape.Placement)
+        return shape
+    def screw_pair(name,origin,direction,seat):
+        # Local z=0 is the underside of the socket head, z=25 is the tip.
+        orient=lambda part:place(part,origin,direction)
+        shank=cyl(0,0,0,1.25,25)
+        cap=cyl(0,0,-2.5,2.25,2.5)
+        cap=cap.cut(hexagon(0,0,-2.6,2,1.3))
+        nut=hexagon(0,0,seat,5,2).cut(cyl(0,0,seat-.1,1.25,2.2))
+        hardware.append((name+'Screw',orient(cap.fuse(shank))))
+        hardware.append((name+'Nut',orient(nut)))
+        return orient(cyl(0,0,-.01,1.45,25.2)),orient(hexagon(0,0,seat,5.4,12))
+    for side in (-1,1):
+        origin=(side*46,-16,-14)
+        axis=(-side,0,0)
+        bore,_=screw_pair('Pivot'+('Left' if side<0 else 'Right'),origin,axis,5)
+        # Nut pushes against fixed outer knuckle. Screw tip serves as jaw pivot.
+        trap=hexagon(0,0,5,5.4,2.4)
+        trap.rotate(V(),V(0,0,1),30)
+        hardware[-1][1].rotate(V(*origin),V(*axis),30)
+        pocket=place(trap,origin,axis)
+        feed=place(box(-2.7,-11,5,5.4,11,2.4),origin,axis)
+        body=body.cut(bore).cut(pocket.fuse(feed))
+        lower=lower.cut(bore)
+    for x in (-30,30):
+        bore,pocket=screw_pair('Latch'+('Left' if x<0 else 'Right'),(x,24,-1),(0,0,-1),15)
+        body=body.cut(bore)
+        # Both nut mouths face +X. The broad underside is the print plane.
+        pocket=hexagon(x,24,-18.2,5.4,2.4)
+        feed=box(x,21.3,-18.2,10,5.4,2.4)
+        lower=lower.cut(bore).cut(pocket.fuse(feed))
+    origin=(-10.4,shoe_y+12,3.9)
+    bore,_=screw_pair('ShoeStop',origin,(1,0,0),22.5)
+    # Turn a flat toward the floor. Slide the nut in from the shoe mouth.
+    hardware[-1][1].rotate(V(*origin),V(1,0,0),30)
+    trap=hexagon(0,0,22.4,5.4,2.4)
+    trap.rotate(V(),V(0,0,1),30)
+    pocket=place(trap,origin,(1,0,0))
+    feed=box(12,shoe_y+12,1.2,2.4,8,5.4)
+    body=body.cut(bore).cut(pocket.fuse(feed)).cut(cyl(-14,shoe_y+12,3.9,2.45,3.6,(1,0,0))).removeSplitter()
+    # Check the solid nut envelope at quarter-millimeter insertion increments.
+    envelope=hexagon(0,0,22.5,5,2)
+    envelope.rotate(V(),V(0,0,1),30)
+    envelope=place(envelope,origin,(1,0,0))
+    for i in range(33):
+        assert body.common(envelope.translated(V(0,i*.25,0))).Volume<.0001
+    lower=lower.removeSplitter()
+    for label,metal in hardware:
+        assert max(metal.common(p).Volume for p in (body,lower,rail))<.0001,label
+    body=body.cut(rounded(-22,-13,9,44,11,9,5))
+    rim=[e for e in body.Edges if abs(e.BoundBox.ZMin-16)<.001
+         and abs(e.BoundBox.ZMax-16)<.001 and e.BoundBox.XMin>=-22.001
+         and e.BoundBox.XMax<=22.001 and e.BoundBox.YMin>=-13.001
+         and e.BoundBox.YMax<=-1.999]
+    assert len(rim)==8,len(rim)
+    body=body.makeFillet(.9,rim)
+    lower=lower.cut(rounded(-23,-7,-22,46,18,14,6))
+    for x in (-30,30):
+        nut=hexagon(x,24,-18,5,2)
+        for offset in range(12):
+            sample=nut.translated(V(offset,0,0))
+            assert lower.common(sample).Volume<.0001
+    # Front-entry nut slots in the existing seven-millimeter upper lugs.
+    # Axial float accommodates thread phase when engaging the lower jaw nuts.
+    raised=[]
+    for x in (-30,30):
+        trap=hexagon(x,24,-6.1,5.4,3.2)
+        trap.rotate(V(x,24,0),V(0,0,1),30)
+        feed=box(x-2.7,24,-6.1,5.4,9,3.2)
+        body=body.cut(trap.fuse(feed)).removeSplitter()
+        nut=hexagon(x,24,-5.5,5,2)
+        nut.rotate(V(x,24,0),V(0,0,1),30)
+        for step in range(41):
+            assert body.common(nut.translated(V(0,step*.25,0))).Volume<.0001
+        nut=nut.cut(cyl(x,24,-6,1.25,3))
+        suffix='Left' if x<0 else 'Right'
+        hardware.append(('UpperLugNut'+suffix,nut))
+        latch=next(s for label,s in hardware if label=='Latch'+suffix+'Screw')
+        raised.append(latch.translated(V(0,0,16)))
+        assert raised[-1].BoundBox.ZMin < nut.BoundBox.ZMin
+    # Engrave on the Z=16 print face. The seated foot bears against Y=100.
+    rear_stop=shoe_y-10
+    bolt_inner_face=shoe_y+12-1.25
+    axis_y=(rear_stop+bolt_inner_face)/2
+    marks=[box(-.45,y,15.45,.9,l,1) for y,l in [(-16,3.8),(-2.8,7),(16,6),(28,6),(40,6),(52,6),(64,6),(76,6),(88,6),(axis_y-5,10)]]
+    marks.append(box(-5,axis_y-.45,15.45,10,.9,1))
+    # V-shaped rim cuts let the centerline be sighted across the window.
+    for y,sign in [(-13,-1),(-2,1)]:
+        points=[V(-1.3,y-sign*.7,14.4),V(1.3,y-sign*.7,14.4),V(0,y+sign*1.7,14.4)]
+        marks.append(Part.Face(Part.makePolygon(points+[points[0]])).extrude(V(0,0,2)))
+    # Offset the rear skin inward and downward to follow its rounded crown.
+    stripe=box(-.45,-25,2,.9,12,15)
+    patch=body.common(box(-1,-22,1,2,11,17))
+    skin=patch.cut(patch.translated(V(0,.55,-.55)))
+    marks.append(skin.common(stripe))
+    # Carry the sight mark across the moving joint, around the hinge barrel
+    # and onto the underside at the same rail station.
+    band=cyl(-.45,-16,-14,5,.9,(1,0,0)).cut(cyl(-.45,-16,-14,4.15,.9,(1,0,0)))
+    lower=lower.cut(band).cut(box(-.45,-17,-20.1,.9,34,.65)).removeSplitter()
+    for mark in marks: body=body.cut(mark)
+    sight=cyl(0,axis_y,-2,3,20)
+    assert body.common(sight).Volume>50
+    body=body.cut(sight).removeSplitter()
+    assert body.common(sight).Volume<.0001
+    stop=next(s for name,s in hardware if name=="ShoeStopScrew")
+    bolt_clearance=stop.distToShape(sight)[0]
+    assert abs(bolt_clearance-7.375)<.001
+    body.exportStep(str(out/'after.step'))
+    for index,s in enumerate((body,lower,rail)):
+        assert s.isValid() and len(s.Solids)==1,(index,s.isValid(),len(s.Solids))
+    assert rail.common(body).Volume<.0001
+    for angle in range(0,106,5):
+        sample=lower.copy()
+        sample.rotate(V(0,-16,-14),V(1,0,0),-angle)
+        assert all(sample.common(bolt).Volume<.0001 for bolt in raised)
+        assert max(sample.common(rail).Volume,sample.common(body).Volume)<.0001,angle
+    for existing in list(A.listDocuments().values()):
+        if existing.FileName==str(out/'hinged-saddle.FCStd').replace(chr(92),'/'):A.closeDocument(existing.Name)
+    doc=A.newDocument('HingedSaddle')
+    def add(name,s,color):
+        o=doc.addObject('Part::Feature',name)
+        o.Shape=s
+        o.ViewObject.ShapeColor=color
+        o.ViewObject.DisplayMode='Flat Lines'
+        return o
+    add('Rail2020_reference',rail,(.72,.75,.78))
+    arm=add('SaddleAndArm',body,(.88,.54,.20))
+    arm.addProperty('App::PropertyLength','NominalReach').NominalReach=REACH
+    add('SwingJaw',lower,(.24,.56,.68))
+    opened=lower.copy()
+    opened.rotate(V(0,-16,-14),V(1,0,0),-100)
+    add('OpenJaw100deg_reference',opened,(.24,.56,.68)).Visibility=False
+    for label,metal in hardware:
+        add(label,metal,(.32,.34,.36))
+    extpath=root/'generated/enclosure/r034-parallel-drop/extender-assembly.FCStd'
+    ext=next((d for d in A.listDocuments().values() if d.FileName and Path(d.FileName).resolve()==extpath),None)
+    owned=ext is None
+    if owned: ext=A.openDocument(str(extpath))
+    for key in ('PrintableExtender','ExtenderShoeStopScrew','ExtenderShoeStopNut'):
+        ref=ext.getObject(key)
+        shape=ref.Shape.copy()
+        if key=='PrintableExtender':
+            delta=V(0,0,-50)
+            extender=shape.fuse(taper_inserts().translated(delta)).removeSplitter()
+            assert extender.isValid() and len(extender.Solids)==1
+            # Check the printed male foot against each identical track.
+            foot=extender.common(box(-10,99,2.8,20,23,2.2))
+            for receiver,move in [(body,V()),(extender,delta)]:
+                seated=foot.translated(move)
+                assert receiver.common(seated).Volume>0.00001
+                assert receiver.common(seated.translated(V(0,.35,0))).Volume<.00001
+            assert extender.common(stop).Volume<.0001
+            shape=extender
+        add(key,shape,ref.ViewObject.ShapeColor)
+    if owned:A.closeDocument(ext.Name)
+    A.setActiveDocument(doc.Name)
+    doc.recompute()
+    view=G.activeDocument().activeView()
+    view.setCameraOrientation(A.Rotation(V(),V(0,0,1),V(1,.6,-.35),'ZYX').Q)
+    view.fitAll()
+    path=out/'hinged-saddle.FCStd'
+    doc.saveAs(str(path))
+    with zipfile.ZipFile(path) as f:assert 'Document.xml' in f.namelist() and f.testzip() is None
+    for name,s in [('saddle-arm',body),('swing-jaw',lower),('drop-extender',extender)]:
+        s=s.copy()
+        if name=='saddle-arm':
+            s.rotate(V(),V(1,0,0),180)
+        if name=='drop-extender': s.rotate(V(),V(0,1,0),90)
+        s.translate(V(0,0,-s.BoundBox.ZMin))
+        mesh=MeshPart.meshFromShape(Shape=s,LinearDeflection=.05,AngularDeflection=.15,Relative=False)
+        # Independent mesh validation follows export.
+        mesh.write(str(out/(name+'.stl')))
+    G.updateGui()
+    view.saveImage(str(out/'assembly.png'),1200,850,'White')
+    (out/'verification.json').write_text(json.dumps(dict(entry_mm=19.0,rear_mm=18.36,male_flange_mm=18.4,sight_diameter_mm=6,bolt_clearance_mm=bolt_clearance,width_mm=80, contact_spacing_mm=60, nut_entries="+X",jaw_print_entries="+X", final_cm3=(body.Volume+lower.Volume)/1000, reach_mm=REACH,closed_interference=False,swing_checked_deg=list(range(0,106,5)),mesh_solids=2,native=str(path))))
+    (out/'error.txt').unlink(missing_ok=True)
+    # Leave the saved assembly visible for the requested desktop review.
+    view.viewTop()
+    view.fitAll()
+    G.updateGui()
+    view.saveImage(str(out/'assembly.png'),1200,850,'White')
+    view.setCameraOrientation(A.Rotation(V(),V(0,0,1),V(.44,-1,.34),'ZYX').Q)
+    view.fitAll()
+    G.updateGui()
+    view.saveImage(str(out/'hinge-view.png'),1300,900,'White')
+    # Show the registration feature on the actual part, clear of the rail.
+    visible=[obj for obj in doc.Objects if obj.ViewObject.Visibility and obj!=arm]
+    for obj in visible:obj.ViewObject.Visibility=False
+    view.setCameraOrientation(A.Rotation(V(),V(0,0,1),V(.4,-.65,-1),'ZYX').Q)
+    view.fitAll()
+    G.updateGui()
+    view.saveImage(str(out/'underside.png'),1200,800,'White')
+    for obj in visible:obj.ViewObject.Visibility=True
+    view.setCameraOrientation(A.Rotation(V(),V(0,0,1),V(.44,-1,.34),'ZYX').Q)
+    view.fitAll()
+import traceback
+try:build()
+except Exception:(out/'error.txt').write_text(traceback.format_exc())
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,158 @@
+{
+  "mouse": {
+    "source": "designs\\skull-stands\\references\\mouse-skull-r23.stl",
+    "source_sha256": "2057e1ab4cc4a6ea84a520e53cb4ef68c604db09abfa9b3ccce6afc3aff54f69",
+    "skull_translation_mm": [
+      2.5439171550552824,
+      -0.02188853564604212,
+      75.0
+    ],
+    "skull_size_mm": [
+      24.333436965942383,
+      13.19186019897461,
+      12.811297416687012
+    ],
+    "base_size_mm": [
+      66,
+      52,
+      8
+    ],
+    "skull_lowest_height_mm": 75,
+    "stand_size_mm": [
+      66.0,
+      52.0,
+      80.27066826039082
+    ],
+    "stand_volume_cm3": 23.878243085231563,
+    "cradle_size_mm": [
+      16,
+      13
+    ],
+    "cradle_surface_height_range_mm": [
+      73.0,
+      80.27066826039082
+    ],
+    "vertical_lift_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "stability_scenarios": [
+      {
+        "stand_relative_density": 1,
+        "skull_relative_density": 1,
+        "center_of_mass_mm": [
+          -0.9620169900396531,
+          0.00035217387982571397,
+          11.210798530800995
+        ],
+        "conservative_edge_margin_mm": 24.03798294549868,
+        "static_tip_angle_deg": 64.996665904327
+      },
+      {
+        "stand_relative_density": 0.25,
+        "skull_relative_density": 1,
+        "center_of_mass_mm": [
+          -0.8659294521177346,
+          0.0003169982837778129,
+          18.372257341709805
+        ],
+        "conservative_edge_margin_mm": 24.134070489859116,
+        "static_tip_angle_deg": 52.71950058268334
+      }
+    ],
+    "stand_sha256": "6ce50e60dedccd7540ea40c7ad52f6464def8efed4dca1e5675731357a42c00c",
+    "units": "millimeter",
+    "physical_fit_verified": false,
+    "contact_review": {
+      "min_gap_mm": 0.17999764607871685,
+      "near_support_sample_count": 466,
+      "support_projection_margin_mm": 4.0,
+      "gap_threshold_mm": 0.6,
+      "static_seating_verified": false
+    }
+  },
+  "rat": {
+    "source": "designs\\skull-stands\\references\\rat-skull-r02.stl",
+    "source_sha256": "d954b3a6ca4f8e9623ee279d8d8224883be6b823fa89a62a4e1b60c4cb19e0d1",
+    "skull_translation_mm": [
+      6.969597714975101,
+      0.014225112638626814,
+      93.07876586914062
+    ],
+    "skull_size_mm": [
+      46.73579978942871,
+      23.444066047668457,
+      24.363986492156982
+    ],
+    "base_size_mm": [
+      88,
+      68,
+      9
+    ],
+    "skull_lowest_height_mm": 75,
+    "stand_size_mm": [
+      88.0,
+      68.0,
+      87.03937177711163
+    ],
+    "stand_volume_cm3": 47.042679542263265,
+    "cradle_size_mm": [
+      28,
+      22
+    ],
+    "cradle_surface_height_range_mm": [
+      73.0,
+      87.03937177711163
+    ],
+    "vertical_lift_overlap_mm3": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "stability_scenarios": [
+      {
+        "stand_relative_density": 1,
+        "skull_relative_density": 1,
+        "center_of_mass_mm": [
+          -0.7770982016351516,
+          0.001797246081600801,
+          16.808741430207846
+        ],
+        "conservative_edge_margin_mm": 32.22289972006306,
+        "static_tip_angle_deg": 62.45166982318743
+      },
+      {
+        "stand_relative_density": 0.25,
+        "skull_relative_density": 1,
+        "center_of_mass_mm": [
+          -0.615534782717886,
+          0.0014235877447675994,
+          32.271108055810444
+        ],
+        "conservative_edge_margin_mm": 32.38446357107185,
+        "static_tip_angle_deg": 45.10045206918858
+      }
+    ],
+    "stand_sha256": "2b729c3b92fba09a69d482f0a507096c03b6d40c6dbe6f85e7fcfec6fa43f958",
+    "units": "millimeter",
+    "physical_fit_verified": false,
+    "contact_review": {
+      "min_gap_mm": 0.1799983552631218,
+      "near_support_sample_count": 667,
+      "support_projection_margin_mm": 3.07001628660175,
+      "gap_threshold_mm": 0.6,
+      "static_seating_verified": false
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "units": "millimeter",
+  "source": "C:\\Users\\jonma\\Downloads\\Street+rat(1)\\rat.stl",
+  "source_sha256": "04145460e3d9fb4a70b9f03d57849eb10f2ae52d3027e29e6c012a6c8dd2515e",
+  "uniform_mm_per_source_unit": 2450.4265166941645,
+  "nose_tailroot_length_mm": 190,
+  "landmark_nose_mm": [
+    0.0,
+    -100.35785607248188,
+    28.467812621433424
+  ],
+  "landmark_tailroot_mm": [
+    0.0,
+    89.29850804770686,
+    17.045748503666
+  ],
+  "original_uniform_volume_cm3": 448.7039801294847,
+  "animal_envelope_volume_cm3": 448.8451730824498,
+  "torso_limbs_face_original_vertices_unchanged": true,
+  "added_nostril_cuts": false,
+  "tail_bend_start_y_mm": 120.0,
+  "tail_bend_radius_mm": 32.0,
+  "eyes": [
+    {
+      "center_mm": [
+        9.727964075674745,
+        -72.0505017150171,
+        43.712159243189134
+      ],
+      "radius_mm": 4.125634530527184,
+      "axis": [
+        0.9046135529737335,
+        -0.41337771575760596,
+        0.10389024925979214
+      ],
+      "fit": "least-squares sphere fitted to original sculpt eye cap; not skull-registered"
+    },
+    {
+      "center_mm": [
+        -9.727963173520342,
+        -72.05050120505155,
+        43.712158997436454
+      ],
+      "radius_mm": 4.125634980611611,
+      "axis": [
+        -0.9106826355076524,
+        -0.3998299057018798,
+        0.10389024925979214
+      ],
+      "fit": "least-squares sphere fitted to original sculpt eye cap; not skull-registered"
+    }
+  ],
+  "plate_translation_world_mm": [
+    8.388839310047242,
+    0.08512132959426061,
+    11.960076636471417
+  ],
+  "skull_reference_translation_world_mm": [
+    8.388839310047242,
+    0.08512132959426061,
+    11.846825438167617
+  ],
+  "plate_vertical_clearance_bound_mm": 2.3999999999999986,
+  "plate_spatial_clearance_bound_mm": 2.3,
+  "plate_body_intersection_mm3": 139.16875541245506,
+  "dimensions_mm": [
+    192.54897333660233,
+    193.6737512429051,
+    82.98462138227386
+  ],
+  "placement_rotation": [
+    [
+      0.8038568606172173,
+      0.5948227867513413,
+      0.0
+    ],
+    [
+      -0.5948227867513413,
+      0.8038568606172173,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "placement_shift": [
+    100.92500238806198,
+    120.82473427462683,
+    0.006611901793669014
+  ],
+  "material_overlap_below_mm3": 1e-05,
+  "joined_components": 1,
+  "skull_eye_registration_validated": false,
+  "physical_print_verified": false,
+  "slice_verified": false,
+  "filename": "rat-four-material-U1.3mf",
+  "sha256": "e6be56fe6accffb6abde90b6f21dc6cc7278aa8e44de2168740f1a65ac312aec"
+}
