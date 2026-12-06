@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "id": "cameras",
+  "name": "Eye-Tracker Camera Modules & Custom OV9281 Electronics",
+  "summary": "Measured Pupil Core eye-camera mechanical/optical reference module (R08) and open-hardware OV9281 camera electronics/firmware development.",
+  "status": "multi-variant",
+  "oshwa": {
+    "tier": "draft",
+    "uid": null,
+    "licenses": {
+      "hardware": "CERN-OHL-S-2.0",
+      "software": "AGPL-3.0-or-later",
+      "documentation": "CC-BY-SA-4.0"
+    },
+    "non_open_or_mating_components": [
+      "Pupil Labs Core eye camera (commercial reference device modeled in pupil-core-eye)",
+      "OmniVision OV9281 image sensor, Espressif ESP32-P4 SoC, TI TLV62569 buck, Winbond flash (COTS ICs)",
+      "Antmicro (Apache-2.0) and Espressif KiCad library assets (CC-BY-SA-4.0 with design-use exception) retained under ov9281/references/"
+    ]
+  },
+  "selected_revision": "pupil-core-eye:CAMERA-DUMMY-R08",
+  "review_candidate": "ov9281/slim-flex:r011, ov9281/three-board:e001",
+  "validation": {
+    "geometry": "passed",
+    "electrical": "partial",
+    "physical_fit": "untested"
+  },
+  "paths": {
+    "source": "ov9281/",
+    "exports": "pupil-core-eye/checkpoints/CAMERA-DUMMY-R08/",
+    "bom": "BOM.csv",
+    "assembly_guide": "docs/assembly.md",
+    "hero_image": "docs/images/hero.png"
+  }
+}

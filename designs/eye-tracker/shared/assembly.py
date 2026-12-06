@@ -112,7 +112,7 @@ def build_assembly(config_path, output_dir=None):
         if instance['baseplate'] not in base_ids:
             raise ValueError('Camera references an unknown baseplate instance')
         camera_id, mount_id = _id(instance['camera']), _id(instance['mount'])
-        camera = json.loads((ROOT / 'designs/cameras' / camera_id / 'camera.json').read_text())
+        camera = json.loads(repository_path(f'designs/cameras/{camera_id}/camera.json').read_text())
         mount = json.loads((HERE / 'mounts' / mount_id / 'mount.json').read_text())
         if camera['id'] != camera_id or mount['id'] != mount_id or camera_id not in mount['compatible_cameras']:
             raise ValueError('Camera and mount preset are incompatible')

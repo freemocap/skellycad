@@ -1,0 +1,7 @@
+item,qty,part_name,category,material_or_spec,mpn,supplier,notes
+1,1,Flute rail test section 80 mm (R004),printed,PETG (0.2 mm layers),N/A,Self-printed,exports/01-flute-rail-tight-80mm.stl
+2,1,Side rail test section 80 mm (R004),printed,PETG (0.2 mm layers),N/A,Self-printed,exports/02-side-rail-tight-80mm.stl
+3,1,Corner cap test piece 48 mm (R004),printed,PETG (0.2 mm layers),N/A,Self-printed,exports/03-corner-cap-tight-48mm.stl
+4,2,Slim flat side tack (R004),printed,PETG (0.2 mm layers; prints flat support-free),N/A,Self-printed,exports/04-slim-side-tack.stl; 1.4 x 2.35 mm micro-blade
+5,1,Tongue fit gauge (R004),printed,PETG (0.2 mm layers),N/A,Self-printed,exports/05-tongue-fit-gauge.stl; measures Coroplast flute clearance
+6,1,4 mm Coroplast ChArUco calibration board,cots,4 mm corrugated polypropylene board (3.2 mm nominal cavity),N/A,Standard signage supplier,Mating calibration board (not printed)

@@ -2,7 +2,7 @@
 # Preserve byte-level hashes in frozen checkpoints and camera design records.
 **/checkpoints/** -text eol=lf
 designs/cameras/ov9281/** -text
-designs/cameras/og0tc/** -text
+archive/designs/og0tc/** -text
 *.FCStd filter=lfs diff=lfs merge=lfs -text
 *.fcstd filter=lfs diff=lfs merge=lfs -text
 *.f3d filter=lfs diff=lfs merge=lfs -text

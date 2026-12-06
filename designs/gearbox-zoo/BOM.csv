@@ -1,0 +1,6 @@
+item,qty,part_name,category,material_or_spec,mpn,supplier,notes
+1,1,Gearbox Zoo 4-in-1 print-in-place tray,printed,PETG preferred or PLA (0.2 mm layers),N/A,Self-printed,exports/gearbox-zoo-all-in-one.stl; prints assembled in one piece
+2,1,Herringbone Planetary 4:1 standalone (optional),printed,PETG or PLA,N/A,Self-printed,exports/01-herringbone-planetary-4to1.stl
+3,1,Wolfrom Split-Ring 36:1 standalone (optional),printed,PETG or PLA,N/A,Self-printed,exports/02-wolfrom-split-ring-36to1.stl
+4,1,Cycloidal Drive -10:1 standalone (optional),printed,PETG or PLA,N/A,Self-printed,exports/03-cycloidal-drive-10to1.stl
+5,1,Strain-Wave / Harmonic -20:1 standalone (optional),printed,PETG strongly recommended for flexspline compliance,N/A,Self-printed,exports/04-strain-wave-harmonic-20to1.stl

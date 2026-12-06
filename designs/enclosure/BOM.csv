@@ -1,0 +1,9 @@
+item,qty,part_name,category,material_or_spec,mpn,supplier,notes
+1,1,Rail saddle arm — standard drop (R061),printed,PETG (0.2 mm layers; 4 perimeters),N/A,Self-printed,exports/r061-enclosure-rail-saddle-standard-arm.stl
+2,1,Rail saddle swing jaw — standard (R061),printed,PETG (0.2 mm layers; 4 perimeters),N/A,Self-printed,exports/r061-enclosure-rail-saddle-standard-jaw.stl
+3,1,Rail saddle arm — compact drop (R061 optional),printed,PETG (0.2 mm layers; 4 perimeters),N/A,Self-printed,exports/r061-enclosure-rail-saddle-compact-arm.stl
+4,1,Rail saddle swing jaw — compact (R061 optional),printed,PETG (0.2 mm layers; 4 perimeters),N/A,Self-printed,exports/r061-enclosure-rail-saddle-compact-jaw.stl
+5,1,Corner cap — 3 mm wall (R066),printed,PETG (0.2 mm layers; 4 perimeters),N/A,Self-printed,exports/r066-enclosure-corner-cap.stl; print 8 per cube frame
+6,12,2020 T-slotted aluminum extrusion (500 mm),stock,20 x 20 mm metric 4-slot extrusion cut to 500 mm,20-2020,80/20 Inc. or equivalent,Primary 500 mm clear starter frame rails
+7,1,M2.5 / M3 / M5 stainless fasteners and 2020 T-nuts,fastener,Assorted socket head cap screws and 20-series T-nuts,N/A,Standard fastener supplier,Exact fastener lengths depend on chosen corner/saddle family revision
+8,5,AR0234 camera module with 2.8 mm lens and cold-shoe foot,cots,USB machine-vision camera,N/A,COTS camera supplier,Mating cameras studied in optics/studies/r007 and r008

@@ -14,9 +14,9 @@ def main():
     args = parser.parse_args()
     if not args.prefix.startswith('generated/') or '..' in Path(args.prefix).parts:
         parser.error('The prefix must be within generated/.')
-    inventory = json.loads((ROOT / 'docs/migration/inventory.json').read_text())
+    inventory = json.loads((ROOT / 'archive/migrations/inventory.json').read_text())
     restored = skipped = 0
-    with zipfile.ZipFile(ROOT / 'docs/migration/playground-artifacts.zip') as archive:
+    with zipfile.ZipFile(ROOT / 'archive/migrations/playground-artifacts.zip') as archive:
         for record in inventory['records']:
             member = record.get('member', '')
             if not member.startswith(args.prefix):

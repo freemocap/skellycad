@@ -1,62 +1,41 @@
-# Capture enclosure
+# Capture Enclosure Hardware
 
-The frame and optical layout studies are concepts, not a qualified capture system.
-[History](history/README.md) contains the revision-first sequence.
+Modular 2020 aluminum-extrusion capture frame, printed corner joints, hinged
+camera rail saddles, cold-shoe hangers/clips, and multi-camera optical layout
+studies.
 
-- [R01 frame](history/r001-starter-cube/README.md): 500 mm clear starter enclosure.
-- [R04 capture geometry](history/r004-capture-study/README.md): five-view floor-overlap study.
-- [R05 lens study](history/r005-lens-study/README.md): reported manual-varifocal lens range.
-- [R06 withdrawn hardware recommendation](history/r006-usb-baseline/README.md): rectangular sensors failed the square-active-array requirement; retained for comparison only.
-- [R007 AR0234 at 2.8 mm](studies/r007-ar0234-28mm/README.md): current requested rectangular-sensor review; five fixed focal lengths with optimized poses.
-- [R008 side midpoints](studies/r008-ar0234-midpoints/README.md): optimized side-midpoint comparison against R007, with the same optics and height bounds.
-- [R009 printed joint trials](studies/r009-printed-joints/README.md): frame corrected for purchased 500 mm stock; reusable bracket and first-print fit coupons.
-- [R010 half-height rails](studies/r010-midrail-frame/README.md): four midpoint-camera support rails; flat top-crossbar plates correct the R009 fastener placement.
-- [R011 recessed corner cube](studies/r011-recessed-corner-cube/README.md): simple printable end-bolted cube, 0.6 mm below the outer rail faces; restores a 500 mm clear core cube with uncut rails.
+![R061 wide-arm rail saddle assemblies](docs/images/hero.png)
 
-- [R012 short shoe hanger](studies/r012-short-shoe-hanger/README.md): 30 mm drop with a downward female cold-shoe receiver and removable entry-stop bolt.
+## Status
 
-- [R013 rounded shoe hanger](studies/r013-rounded-shoe-hanger/README.md): softened edges and blended stem, with a 30% thinner top plate.
+- **Selected complete assembly:** None (active prototyping; no configuration qualified yet)
+- **Current review candidates:** **R061** rail saddle (standard & compact drops) and **R066** 3 mm corner cap
+- **Validation:** Geometry & comparative FEA checks **passed** on studied parts; physical print fit and bench load tests **untested**
 
-- [R014 cable hook hanger](studies/r014-cable-hook-hanger/README.md): rounded rear cable guide with a side opening for tucking in the cord.
+## Part families
 
-- [R015 recessed cable channel](studies/r015-recessed-cable-channel/README.md): rear stem pocket with two pairs of rounded retaining nubs.
+Each hardware family owns its own revision sequence so part numbers never
+collide across unrelated components:
 
-- [R016 staggered cable tabs](studies/r016-staggered-cable-tabs/README.md): upper-left and lower-right rounded tabs matching the user sketch.
+| Family | Scope | Latest study | Index |
+| --- | --- | --- | --- |
+| **Rail saddle** | Hinged 2020 rail saddles, cold-shoe extenders, integral arms, FEA studies (30 studies, incl. worked FEA R028) | `r061-wide-arm-pair` | [rail-saddle/README.md](rail-saddle/README.md) |
+| **Corner joints** | Recessed cubes, four-tongue corners, midrail corners, wraparound T-plates, corner caps (19 studies) | `r066-3mm-corner-cap` | [corner-joints/README.md](corner-joints/README.md) |
+| **Hangers & clips** | Cold-shoe hangers, twist-in hangers, cable channels and rail cable clips (11 studies) | `r054-cable-clip` | [hangers-clips/README.md](hangers-clips/README.md) |
+| **Frame** | 500 mm stock frame and half-height midrail architecture (2 studies) | `r010-midrail-frame` | [frame/README.md](frame/README.md) |
+| **Optics** | Five-camera AR0234 FOV and side-midpoint placement studies (2 studies) | `r008-ar0234-midpoints` | [optics/README.md](optics/README.md) |
 
-- [R017 twin-arm hanger](studies/r017-twin-arm-hanger/README.md): two filleted arms with an open passage checked for a 16 x 10 mm plug housing.
+## Quick links
 
-- [R018 rounded cable capture](studies/r018-rounded-cable-capture/README.md): restored U-channel with rounded lead-in bumps for a nominal 4 mm cord.
+- **Committed candidate exports (R061 & R066):** [exports/](exports/) (native `.FCStd` + printable `.stl` files)
+- **R066 corner cap render:** [docs/images/r066-corner-cap.png](docs/images/r066-corner-cap.png)
+- **Bill of Materials:** [BOM.csv](BOM.csv)
+- **Build & assembly guide:** [docs/assembly.md](docs/assembly.md)
+- **Early history (R001–R006, incl. withdrawn R006):** [history/README.md](history/README.md)
 
-- [R019 twist-in shoe hanger](studies/r019-twist-in-shoe-hanger/README.md): compact top block using the user-supplied twist-in connector head.
+## Licensing and open boundary
 
-- [R020 smooth twist-in hanger](studies/r020-smooth-twist-in-hanger/README.md): removes the cable channel and nubs from R019.
-
-- [R021 four-tongue corner](studies/r021-four-tongue-corner/README.md): three-way slot connector with four M3 pilot holes and a first-fit coupon.
-
-- [R022 corner edge treatment](studies/r022-corner-edge-treatment/README.md): 15 mm arms with insertion tapers, pilot chamfers and checked slot clearances.
-
-- [R023 flat short corner](studies/r023-flat-short-corner/README.md): common flat underside, 10 mm arms and curved insertion noses; superseded for screw access.
-
-- [R024 accessible corner](studies/r024-accessible-corner/README.md): current corner review; 30 mm arms place screw centres beyond adjacent 20 mm rails.
-
-- [R021 screw-reinforced neck](studies/r021-screw-reinforced-neck/README.md): M2.5 x 16 screw through the twist neck into a captured nut.
-
-No hardware configuration is selected as accepted. Use the existing study source
-through the isolated replay workflow; create a maintained `src/` when a current
-configuration is selected rather than promoting the withdrawn R06 by its number.
-
-[R025 hinged saddle and 100 mm camera arm](studies/r025-hinged-saddle/README.md)
-
-[R028 wide saddle, print hardware and strain assessment](studies/r028-wide-saddle/README.md)
-
-[R045 one-piece arm and drop with 100 mm rail saddle](studies/r045-integral-drop/README.md)
-
-[R048 cruciform one-piece drop and load comparison](studies/r048-cruciform-drop/README.md)
-
-[R049 continuous ribbed arm and stiffness comparison](studies/r049-continuous-arm/README.md)
-
-[R052 adjustable corner brackets and four-rail middle layer](studies/r052-sliding-midrail-corner/README.md)
-
-[R052 saddle with full-width ears and measured cold shoe](studies/r052-snug-shoe/README.md)
-
-[R061 wider saddle arm with standard and compact drops](studies/r061-wide-arm-pair/README.md)
+Hardware designs and exports are licensed under `CERN-OHL-S-2.0`, scripts under
+`AGPL-3.0-or-later`, and documentation under `CC-BY-SA-4.0`
+(see root [LICENSE](../../LICENSE)). 2020 aluminum extrusion stock, fasteners,
+and AR0234 cameras are COTS mating hardware.

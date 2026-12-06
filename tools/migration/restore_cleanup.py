@@ -11,7 +11,7 @@ import zipfile
 from archive_io import open_archive
 
 ROOT = Path(__file__).resolve().parents[2]
-RECORDS = ROOT / 'docs/migration/repo-cleanup-2026-10-31'
+RECORDS = ROOT / 'archive/migrations/repo-cleanup-2026-10-31'
 
 
 def sha(path):

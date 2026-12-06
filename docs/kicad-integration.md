@@ -2,7 +2,7 @@
 
 Status: file-based schematic generation and validation demonstrated on 2026-10-27.
 The user chose Python/file automation without desktop takeover. Start with
-[KiCad foundations](../designs/kicad-foundations/README.md).
+[KiCad foundations](../learning/kicad-foundations/README.md).
 Keep setup small enough to begin the first lesson before building more tooling.
 
 ## Installation and control evidence

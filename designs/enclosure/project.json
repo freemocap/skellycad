@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "id": "enclosure",
+  "name": "Capture Enclosure Hardware",
+  "summary": "Modular 2020 aluminum extrusion capture frame, printed corner joints, hinged camera rail saddles, cold-shoe hangers, and optical layout studies.",
+  "status": "prototype",
+  "oshwa": {
+    "tier": "ready",
+    "uid": null,
+    "licenses": {
+      "hardware": "CERN-OHL-S-2.0",
+      "software": "AGPL-3.0-or-later",
+      "documentation": "CC-BY-SA-4.0"
+    },
+    "non_open_or_mating_components": [
+      "2020 T-slotted metric aluminum extrusion stock, 500 mm lengths (COTS framing)",
+      "M2.5 / M3 / M5 fasteners and T-nuts (COTS hardware)",
+      "AR0234 USB cameras and cold-shoe adapters (COTS mating cameras)"
+    ]
+  },
+  "selected_revision": null,
+  "review_candidate": "r061-rail-saddle / r066-corner-cap",
+  "validation": {
+    "geometry": "passed",
+    "electrical": "not-applicable",
+    "physical_fit": "untested"
+  },
+  "paths": {
+    "source": "rail-saddle/studies/r061-wide-arm-pair/",
+    "exports": "exports/",
+    "bom": "BOM.csv",
+    "assembly_guide": "docs/assembly.md",
+    "hero_image": "docs/images/hero.png"
+  }
+}

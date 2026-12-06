@@ -20,7 +20,7 @@ def verify():
     global exit_code
     report={'passed':False,'course':[]}
     try:
-        course=runpy.run_path(str(ROOT/'designs/cad-foundations/replay.py'))
+        course=runpy.run_path(str(ROOT/'learning/cad-foundations/replay.py'))
         for lesson in course['STAGES']:
             doc=course['main'](lesson)
             with zipfile.ZipFile(doc.FileName) as z:

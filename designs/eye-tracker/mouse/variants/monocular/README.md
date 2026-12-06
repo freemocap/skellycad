@@ -3,7 +3,7 @@
 Selected **ET-MOUSE-RAISED-TARGET-R19**; physical fit pending.
 
 - [Source](src) contains the retained implementation for this configuration.
-- [Product guide and printable STL pack](../../../../../releases/eye-tracker/mouse/monocular/product-guide/README.md) ([PDF](../../../../../releases/eye-tracker/mouse/monocular/product-guide/Product-Guide.pdf) · [ZIP](../../../../../releases/eye-tracker/mouse/monocular/freemocap-mouse-eye-tracker-packet.zip)).
+- [Product guide and printable STL pack](../../../../../releases/eye-tracker/mouse/monocular/freemocap-monocular-rodent-eye-tracker/freemocap-monocular-rodent-eye-tracker.md) ([PDF](../../../../../releases/eye-tracker/mouse/monocular/freemocap-monocular-rodent-eye-tracker/freemocap-monocular-rodent-eye-tracker.pdf) · [ZIP](../../../../../releases/eye-tracker/mouse/monocular/freemocap-monocular-rodent-eye-tracker.zip)).
 - [R23 anatomy and matched R19 hardware print instructions](../../../../../releases/eye-tracker/mouse/monocular/r023/README.md).
 - [Native complete assembly](checkpoints/r019-raised-target/ET-MOUSE-RAISED-TARGET-R19.FCStd) · [Selection/review record](active-model.json).
 

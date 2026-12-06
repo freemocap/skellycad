@@ -9,7 +9,7 @@ sys.path.insert(0,str(ROOT/'designs/eye-tracker'))
 from shared.paths import repository_path
 from shared.model import load_manifest
 import importlib.util
-_spec=importlib.util.spec_from_file_location('_skellycad_flared_arm',ROOT/'designs/mouse-hats/b-flared-loop-r07/flared_arm.py')
+_spec=importlib.util.spec_from_file_location('_skellycad_flared_arm',repository_path('designs/mouse-hats/b-flared-loop-r07/flared_arm.py'))
 _arm=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(_arm)
 geometry,rectangle,unit=_arm.geometry,_arm.rectangle,_arm.unit
 

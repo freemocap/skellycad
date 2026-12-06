@@ -1,20 +1,34 @@
-# Eye trackers
+# Multi-Species Head-Mounted Eye Trackers
 
-Choose an animal, then a hardware variant. Camera models are shared through the
-[camera catalog](../cameras/README.md); mounting and targeting code lives in
-[shared](shared/README.md).
+Open-source head-mounted eye-tracker hardware, species anatomy workflows, and
+shared FreeCAD targeting/mounting modules.
 
-| Animal | Current scope |
-| --- | --- |
-| [Mouse](mouse/README.md) | Monocular; selected complete R19 assembly, R23 anatomy/print derivative. |
-| [Rat](rat/README.md) | Historical monocular selection, binocular R43 review, eye + world W06 review and corrected trial print package. |
-| [Marmoset](marmoset/README.md) | Reference anatomy and skull print derivatives; no complete assembly selected. |
-| [Human](human/README.md) | Placeholder; no assembly selected. |
+![Monocular mouse eye tracker assembled](docs/images/hero.png)
 
-A selected checkpoint, current candidate and print layout are separate records.
-Geometry checks do not demonstrate physical fit. Read the variant README before
-opening or exporting matched parts.
+## Species and variants
 
-[Working guide](../../docs/organization-guide.md) · [Targeting workflow](../../docs/eye-tracker-targeting.md)
+| Species | Current scope | Entry point |
+| --- | --- | --- |
+| **Mouse** | Monocular; **selected complete R19 assembly**, R23 anatomy/print derivative, and illustrated Product Guide | [mouse/README.md](mouse/README.md) |
+| **Rat** | Historical monocular selection, binocular R43 review candidate, eye + world W06 review candidate & corrected trial print pack | [rat/README.md](rat/README.md) |
+| **Marmoset** | Reference anatomy and skull print derivatives; no complete assembly selected | [marmoset/README.md](marmoset/README.md) |
+| **Human** | Placeholder; no complete assembly selected | [human/README.md](human/README.md) |
 
-[Full-body registration review](studies/r001-body-registration/README.md) compares six supplied sculpts against mouse and rat anatomy.
+## Quick links
+
+- **Shared assembly, mount & targeting library:** [shared/README.md](shared/README.md)
+- **Camera catalog (Pupil Core R08 & OV9281):** [designs/cameras/README.md](../cameras/README.md)
+- **Mouse Monocular Product Guide & STLs:** [freemocap-monocular-rodent-eye-tracker](../../releases/eye-tracker/mouse/monocular/freemocap-monocular-rodent-eye-tracker/freemocap-monocular-rodent-eye-tracker.md)
+- **Bill of Materials (mouse monocular reference):** [BOM.csv](BOM.csv)
+- **Assembly & selection guide:** [docs/assembly.md](docs/assembly.md)
+- **Cross-species studies (`r001`–`r020`):** [studies/README.md](studies/README.md)
+- **Workflow guides:** [OSHWA standard](../../docs/oshwa-standard.md) · [Targeting workflow](../../docs/eye-tracker-targeting.md) · [Species anatomy](../../docs/species-anatomy-workflow.md)
+
+## Licensing and open boundary
+
+Original hardware mounts, baseplates, carriers, and clips are licensed under
+`CERN-OHL-S-2.0`, targeting/build code under `AGPL-3.0-or-later`, and
+documentation under `CC-BY-SA-4.0` (see root [LICENSE](../../LICENSE)). The
+Pupil Labs eye camera is commercial mating hardware. Reference anatomical
+atlases retain their original third-party licenses under `<species>/references/`
+and any `CC BY-NC-SA` dataset is strictly excluded from OSHWA hardware exports.

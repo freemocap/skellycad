@@ -231,7 +231,7 @@ __marimo__/
 /designs/cameras/ov9281/variants/slim-flex/src/firmware/dependencies.lock
 *.kicad_sch~
 *.kicad_pcb~
-/designs/kicad-foundations/**/indicator-backups/
+/learning/kicad-foundations/**/indicator-backups/
 
 # Local editor state and operating-system metadata.
 /.idea/
@@ -244,5 +244,5 @@ Desktop.ini
 *.FCStd1
 *.fcstd1
 *.blend[0-9]
-!/designs/mouse-hats/old/df-hardware/camera-assembly/cad/52nassembly/52nassembly_w_mouse_skull_and_camera.blend1
-!/designs/mouse-hats/old/df-hardware/rebuild/generated/two-arm-v5-reference.blend1
+!/archive/designs/mouse-hats/old/df-hardware/camera-assembly/cad/52nassembly/52nassembly_w_mouse_skull_and_camera.blend1
+!/archive/designs/mouse-hats/old/df-hardware/rebuild/generated/two-arm-v5-reference.blend1

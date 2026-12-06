@@ -1,0 +1,21 @@
+Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA-4.0)
+
+SPDX-License-Identifier: CC-BY-SA-4.0
+
+Documentation, assembly guides, figures, diagrams, and explanatory prose
+authored for SkellyCAD are licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International License.
+
+Canonical legal code:
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Plain-text legal code:
+https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt
+
+Summary (not a substitute for the license):
+- You are free to share (copy and redistribute) and adapt (remix, transform,
+  and build upon) the material for any purpose, even commercially.
+- Attribution: You must give appropriate credit, provide a link to the license,
+  and indicate if changes were made.
+- ShareAlike: If you remix, transform, or build upon the material, you must
+  distribute your contributions under the same license as the original.

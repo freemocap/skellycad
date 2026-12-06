@@ -1,0 +1,4 @@
+item,qty,part_name,category,material_or_spec,mpn,supplier,notes
+1,1,Pupil Core Eye R08 mechanical dummy (4-region multi-material print),printed,PLA/PETG multi-material mock-up,N/A,Self-printed,pupil-core-eye/checkpoints/CAMERA-DUMMY-R08/ — mechanical/optical fit reference only
+2,1,OV9281 monochrome global-shutter image sensor (active development),electronic,1280x800 CSP/COB sensor (draft PCB architecture),OV9281,OmniVision,Target sensor for ov9281/variants/slim-flex and three-board (not yet fab-qualified)
+3,1,ESP32-P4 host/bridge MCU (draft electronics),electronic,MIPI-CSI + USB HS MCU,ESP32-P4,Espressif,See ov9281 variant KiCad schematics for full draft electronic BOM

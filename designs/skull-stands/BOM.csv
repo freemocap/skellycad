@@ -1,0 +1,9 @@
+item,qty,part_name,category,material_or_spec,mpn,supplier,notes
+1,1,Mouse stand base (R008),printed,PETG or PLA (0.2 mm layers),N/A,Self-printed,exports/mouse-base.stl; 2 underside nickel pockets
+2,1,Mouse stand stem and cradle (R008),printed,PETG or PLA (0.2 mm layers),N/A,Self-printed,exports/mouse-stem.stl; pre-oriented on side with nut slot up
+3,1,Rat stand base (R008),printed,PETG or PLA (0.2 mm layers),N/A,Self-printed,exports/rat-base.stl; 4 underside nickel pockets
+4,1,Rat stand stem and cradle (R008),printed,PETG or PLA (0.2 mm layers),N/A,Self-printed,exports/rat-stem.stl; pre-oriented on side with nut slot up
+5,6,Nickel pocket cap,printed,PETG or PLA,N/A,Self-printed,exports/nickel-pocket-cap.stl; print 2 for mouse and 4 for rat
+6,2,M2.5 x 12 mm socket head cap screw,fastener,DIN 912 / ISO 4762 stainless or alloy steel,N/A,Standard fastener supplier,1 per stand (mouse + rat)
+7,2,M2.5 hex nut,fastener,DIN 934 (5 mm across flats x 2 mm thick),N/A,Standard fastener supplier,1 per stand; side-loaded captive nut slot
+8,12,U.S. five-cent coin (nickel),cots,21.21 mm dia x 1.95 mm thick (5.00 g nominal),N/A,Ballast weights,4 coins (20 g) for mouse + 8 coins (40 g) for rat

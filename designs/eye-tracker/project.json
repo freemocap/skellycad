@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "id": "eye-tracker",
+  "name": "Multi-Species Head-Mounted Eye Trackers",
+  "summary": "Head-mounted monocular, binocular, and eye+world camera rigs and targeting library for mouse, rat, marmoset, and human research.",
+  "status": "multi-variant",
+  "oshwa": {
+    "tier": "ready",
+    "uid": null,
+    "licenses": {
+      "hardware": "CERN-OHL-S-2.0",
+      "software": "AGPL-3.0-or-later",
+      "documentation": "CC-BY-SA-4.0"
+    },
+    "non_open_or_mating_components": [
+      "Pupil Labs Core eye camera module (commercial mating camera; measured mock-up in designs/cameras/pupil-core-eye)",
+      "M4 lens adjuster and miniature fasteners where applicable",
+      "Third-party anatomical reference atlases (Digimouse CC BY-SA 4.0, Mouse Skull Atlas GPL-3.0, Thingiverse 469391 CC BY-SA 3.0, Marmoset Connectome, and Ratlas-LH CC BY-NC-SA 4.0 — strictly reference-only and excluded from OSHWA hardware exports)"
+    ]
+  },
+  "selected_revision": "mouse/monocular:r019",
+  "review_candidate": "rat/binocular:r043, rat/eye-world:w006",
+  "validation": {
+    "geometry": "passed",
+    "electrical": "not-applicable",
+    "physical_fit": "partial"
+  },
+  "paths": {
+    "source": "shared/",
+    "exports": "../../releases/eye-tracker/mouse/monocular/freemocap-monocular-rodent-eye-tracker/stls/",
+    "bom": "BOM.csv",
+    "assembly_guide": "docs/assembly.md",
+    "hero_image": "docs/images/hero.png"
+  }
+}

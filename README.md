@@ -1,29 +1,38 @@
 # SkellyCAD
 
-CAD, eye-tracker hardware, camera electronics and learning projects.
-Start with a project below; its README distinguishes selected assemblies,
-review candidates and available print packages.
+Open-source CAD, head-mounted eye-tracker hardware, camera electronics, and
+modular capture fixtures organized to [OSHWA Best Practices for Open Source Hardware 1.0](docs/oshwa-standard.md)
+[@oshwaSharingPractices; @oshwaDefinition10].
 
-| Project | Start here |
-| --- | --- |
-| Eye trackers | [Mouse, rat, marmoset and human](designs/eye-tracker/README.md) |
-| Skull display stands | [Matching mouse and rat stands](designs/skull-stands/README.md) |
-| Camera modules | [Pupil reference and camera development](designs/cameras/README.md) |
-| Capture enclosure | [Frame and capture studies](designs/enclosure/README.md) |
-| Preserved Mouse Hats | [Historical designs and replay](designs/mouse-hats/README.md) |
-| CAD Foundations | [FreeCAD lessons](designs/cad-foundations/README.md) |
-| KiCad Foundations | [Electronics lessons](designs/kicad-foundations/README.md) |
+## Active open-source hardware projects
 
-[Working guide](docs/organization-guide.md) · [Setup and validation](docs/development.md) ·
-[Version control](docs/version-control.md) · [Citations](CITATIONS.md)
+Browse the auto-generated cross-project matrix in **[docs/catalog.md](docs/catalog.md)**,
+or jump directly into an active hardware project below:
 
-The preferred Pupil geometry is the [complete R08 module](designs/cameras/pupil-core-eye/README.md).
-Historical assemblies retain their pinned geometry and matched parts.
+| Project | Summary | Status | Start here |
+| --- | --- | --- | --- |
+| **Eye trackers** | Multi-species head-mounted rigs (mouse R19 selected, rat R43/W06 review, marmoset, human) | `multi-variant` | [designs/eye-tracker/README.md](designs/eye-tracker/README.md) |
+| **Capture enclosure** | Modular 2020 extrusion frame, rail saddles (R061), corner caps (R066), hangers & optics | `prototype` | [designs/enclosure/README.md](designs/enclosure/README.md) |
+| **Camera modules** | Selected Pupil Core R08 mock-up + draft custom OV9281 camera electronics | `multi-variant` | [designs/cameras/README.md](designs/cameras/README.md) |
+| **Skull display stands** | Weighted two-piece 3D-printable mouse and rat skull stands (R008) | `prototype` | [designs/skull-stands/README.md](designs/skull-stands/README.md) |
+| **ChArUco board frame** | Flush printable edge trim, corner caps & flat side tacks for 4 mm Coroplast boards (R004) | `prototype` | [designs/charuco-frame/README.md](designs/charuco-frame/README.md) |
+| **Gearbox Zoo** | 4-in-1 print-in-place robotics gearbox sampler (planetary, Wolfrom, cycloidal, harmonic) | `prototype` | [designs/gearbox-zoo/README.md](designs/gearbox-zoo/README.md) |
 
-[Model organization audit and proposal (2026-11-10)](docs/2026-11-10-model-organization-proposal.md) ·
-[October cleanup plan](docs/repository-organization.md) ·
-[Cleanup and preservation record](docs/migration/repo-cleanup-2026-10-31/README.md) ·
-[Original import record](docs/migration/README.md)
+## Releases, learning, and archive
 
-Local runtimes stay in `.cad-tools/`; working runs go to `generated/`.
-The original `old-cad-playground/` remains untouched for the user's migration review.
+- **Portable release packets:** [releases/README.md](releases/README.md)
+- **Learning courses (CAD & KiCad Foundations):** [learning/README.md](learning/README.md)
+- **Preserved archive (Mouse Hats, OG0TC, migration records, old proposals):** [archive/README.md](archive/README.md)
+
+## Standards, tooling, and audit
+
+- [OSHWA standard & repo layout](docs/oshwa-standard.md) · [Hardware catalog](docs/catalog.md) · [Development & FreeCAD setup](docs/development.md) · [Version control](docs/version-control.md) · [Citations](CITATIONS.md)
+- Run `python -B tools/audit.py` from the repository root to verify OSHWA compliance, links, revision uniqueness, checkpoint hashes, and citations.
+
+## Licensing
+
+SkellyCAD uses a multi-layer OSHWA license stack (see [LICENSE](LICENSE) and `LICENSES/`):
+**`CERN-OHL-S-2.0`** for hardware designs and exports, **`AGPL-3.0-or-later`**
+for software/scripts/firmware, and **`CC-BY-SA-4.0`** for documentation and
+figures. Third-party reference assets retain their original licenses under
+`references/`.

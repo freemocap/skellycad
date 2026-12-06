@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "skull-stands",
+  "name": "Printed Skull Display Stands",
+  "summary": "Weighted two-piece 3D-printable display stands with lift-off cradles for mouse and rat skull models.",
+  "status": "prototype",
+  "oshwa": {
+    "tier": "ready",
+    "uid": null,
+    "licenses": {
+      "hardware": "CERN-OHL-S-2.0",
+      "software": "AGPL-3.0-or-later",
+      "documentation": "CC-BY-SA-4.0"
+    },
+    "non_open_or_mating_components": [
+      "M2.5 x 12 mm socket cap screw and DIN 934 M2.5 hex nut (COTS fasteners)",
+      "U.S. five-cent coins (nickels) used as ballast weights (COTS)",
+      "Mouse reference skull mesh (R23 connected-jaw derivative, reference-only)",
+      "Rat reference skull mesh (Thingiverse 469391, CC BY-SA 3.0, reference-only)"
+    ]
+  },
+  "selected_revision": null,
+  "review_candidate": "r008",
+  "validation": {
+    "geometry": "passed",
+    "electrical": "not-applicable",
+    "physical_fit": "untested"
+  },
+  "paths": {
+    "source": "src/",
+    "exports": "exports/",
+    "bom": "BOM.csv",
+    "assembly_guide": "docs/assembly.md",
+    "hero_image": "docs/images/hero.png"
+  }
+}

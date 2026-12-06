@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "id": "gearbox-zoo",
+  "name": "Gearbox Zoo — 4-in-1 Print-in-Place Sampler",
+  "summary": "A 162 x 162 mm print-in-place demo tray and four standalone printable robotics gearboxes (planetary, Wolfrom, cycloidal, strain-wave).",
+  "status": "prototype",
+  "oshwa": {
+    "tier": "ready",
+    "uid": null,
+    "licenses": {
+      "hardware": "CERN-OHL-S-2.0",
+      "software": "AGPL-3.0-or-later",
+      "documentation": "CC-BY-SA-4.0"
+    },
+    "non_open_or_mating_components": [
+      "None — monolithic 3D-printed print-in-place mechanical sampler"
+    ]
+  },
+  "selected_revision": null,
+  "review_candidate": "r001",
+  "validation": {
+    "geometry": "passed",
+    "electrical": "not-applicable",
+    "physical_fit": "untested"
+  },
+  "paths": {
+    "source": "src/",
+    "exports": "exports/",
+    "bom": "BOM.csv",
+    "assembly_guide": "docs/assembly.md",
+    "hero_image": "docs/images/hero.png"
+  }
+}
