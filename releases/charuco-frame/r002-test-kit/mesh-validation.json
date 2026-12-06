@@ -1,0 +1,110 @@
+{
+  "01-flute-rail-zerolip-80mm-petg.stl": {
+    "triangles": 196,
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 5445.78,
+    "min_z_mm": 0.0,
+    "size_mm": [
+      80.0,
+      26.0,
+      7.6
+    ]
+  },
+  "01-flute-rail-zerolip-80mm-single-material.stl": {
+    "triangles": 388,
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 5464.86,
+    "min_z_mm": 0.0,
+    "size_mm": [
+      80.0,
+      26.0,
+      7.6
+    ]
+  },
+  "01-flute-rail-zerolip-80mm-tpu.stl": {
+    "triangles": 144,
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 19.08,
+    "min_z_mm": 2.125,
+    "size_mm": [
+      41.6,
+      8.2,
+      3.35
+    ]
+  },
+  "02-side-rail-blades-zerolip-80mm.stl": {
+    "triangles": 196,
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 5420.18,
+    "min_z_mm": 0.0,
+    "size_mm": [
+      80.0,
+      18.5,
+      7.6
+    ]
+  },
+  "03-corner-cap-microlip-50mm-petg.stl": {
+    "triangles": 256,
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 7934.19,
+    "min_z_mm": 0.0,
+    "size_mm": [
+      59.9,
+      59.9,
+      7.6
+    ]
+  },
+  "03-corner-cap-microlip-50mm-single-material.stl": {
+    "triangles": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 7946.91,
+    "min_z_mm": 0.0,
+    "size_mm": [
+      59.9,
+      59.9,
+      7.6
+    ]
+  },
+  "03-corner-cap-microlip-50mm-tpu.stl": {
+    "triangles": 96,
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 12.72,
+    "min_z_mm": 2.125,
+    "size_mm": [
+      15.6,
+      8.2,
+      3.35
+    ]
+  },
+  "04-snap-joiner-pin.stl": {
+    "triangles": 332,
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 281.72,
+    "min_z_mm": 0.0,
+    "size_mm": [
+      29.6,
+      5.7,
+      3.3
+    ]
+  },
+  "05-flute-fit-gauge.stl": {
+    "triangles": 2676,
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 5052.32,
+    "min_z_mm": 0.0,
+    "size_mm": [
+      64.0,
+      26.0,
+      8.1
+    ]
+  }
+}

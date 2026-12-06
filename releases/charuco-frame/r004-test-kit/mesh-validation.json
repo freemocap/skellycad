@@ -1,0 +1,62 @@
+{
+  "01-flute-rail-tight-80mm.stl": {
+    "triangles": 836,
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 2178.88,
+    "min_z_mm": 0.0,
+    "size_mm": [
+      80.0,
+      16.5,
+      5.4
+    ]
+  },
+  "02-side-rail-tight-80mm.stl": {
+    "triangles": 144,
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 1888.76,
+    "min_z_mm": 0.0,
+    "size_mm": [
+      80.0,
+      5.5,
+      5.4
+    ]
+  },
+  "03-corner-cap-tight-48mm.stl": {
+    "triangles": 528,
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 2626.35,
+    "min_z_mm": 0.0,
+    "size_mm": [
+      53.5,
+      53.5,
+      5.4
+    ]
+  },
+  "04-slim-side-tack.stl": {
+    "triangles": 56,
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 34.51,
+    "min_z_mm": 0.0,
+    "size_mm": [
+      4.2,
+      11.95,
+      1.4
+    ]
+  },
+  "05-tongue-fit-gauge.stl": {
+    "triangles": 2100,
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 1740.52,
+    "min_z_mm": 0.0,
+    "size_mm": [
+      54.0,
+      16.5,
+      5.85
+    ]
+  }
+}

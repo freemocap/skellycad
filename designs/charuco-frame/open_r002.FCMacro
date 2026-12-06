@@ -1,0 +1,20 @@
+"""Open or focus the saved ChArUco Edge Frame R002 test-kit assembly in desktop FreeCAD."""
+from pathlib import Path
+import sys
+import FreeCAD as App
+import FreeCADGui as Gui
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools" / "cad"))
+from review_document import find_open_document
+
+TARGET = ROOT / "generated" / "charuco-frame" / "r002" / "charuco-frame-r002-test-kit.FCStd"
+doc = find_open_document(App, TARGET)
+if doc is None:
+    doc = App.openDocument(str(TARGET))
+App.setActiveDocument(doc.Name)
+Gui.activateDocument(doc.Name)
+view = Gui.ActiveDocument.ActiveView
+if view is not None:
+    view.viewIsometric()
+    view.fitAll()
