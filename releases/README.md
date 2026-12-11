@@ -28,7 +28,6 @@ checkpoint hash, and validation status.
 
 ## Integrated Systems ("Both" — Eye + Body)
 
-Planned next phase after unifying the shared Product Guide engine across the
-four individual releases above: an integrated Eye + Body system explorer showing
-the tethered head-mounted eye trackers inside the 5-camera capture cube,
-including overhead tether routing, optical/IR coexistence, and additive BOMs.
+| Product | Configuration | Selection / Validation | Guide & Deliverables |
+| --- | --- | --- | --- |
+| **[FreeMoCap Integrated Eye & Body Tracking System](integrated/freemocap-integrated-eye-body-system/freemocap-integrated-eye-body-system.md)** | 5-Camera 2020 Cube + Swappable Rodent Eye Tracker (`R19`, `R43`, `W06`) | **Prototype** (individual CAD/geometry checks passed; combined physical bench verification pending) | Standalone Three.js PBR HTML (`v2`) showing live swappable eye trackers inside the 5-camera cube with overhead tether clearance zone, 2-page PDF, MD, self-contained STLs, and [`freemocap-integrated-eye-body-system.zip`](integrated/freemocap-integrated-eye-body-system.zip) |

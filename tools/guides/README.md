@@ -19,16 +19,17 @@ ZIP** product guides from Markdown sources under `releases/`.
      packager, and `releases/*/*/manifest.json` discovery.
    - `assets/three.bundle.min.js` — single canonical copy of Three.js r170 +
      `OrbitControls` + `RoomEnvironment` shared across all guides.
-3. **Target Product Family ("Eye / Body / Both"):**
+3. **Standalone Product Family ("Eye / Body / Both"):**
    - **Body Tracking** (`freemocap-camera-cube-enclosure`): standalone Three.js
      PBR workbench for the 5-camera 17-rail 2020 cube.
-   - **Eye Tracking** (target unified `freemocap-rodent-eye-tracker` + variant
-     STL packs): standalone Three.js PBR workbench with swappable tracker
-     configurations (Monocular Mouse `R19`, Binocular Dual-Eye Rat `R43`, Eye +
-     World Rat `W06`), swappable animal/skull models (Mouse vs. Rat), and
-     swappable camera modules (Pupil Core R08 and future custom OV9281).
-   - **Integrated ("Both")** (planned): standalone Eye + Body combined system
-     guide composing the same modular scene & manifest building blocks.
+   - **Eye Tracking** (`freemocap-rodent-eye-tracker` + per-variant STL packs):
+     standalone Three.js PBR workbench with swappable tracker configurations
+     (Monocular Mouse `R19`, Binocular Dual-Eye Rat `R43`, Eye + World Rat
+     `W06`), swappable animal/skull models (Mouse vs. Rat), and swappable camera
+     modules (Pupil Core `R08` and custom `OV9281 R11`).
+   - **Integrated ("Both")** (`freemocap-integrated-eye-body-system`): standalone
+     Eye + Body combined system guide composing the 5-camera cube and swappable
+     rodent eye trackers with overhead tether clearance and IR coexistence notes.
 
 ## Usage
 

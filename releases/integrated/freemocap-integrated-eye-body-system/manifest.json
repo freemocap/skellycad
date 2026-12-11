@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "slug": "freemocap-integrated-eye-body-system",
+  "name": "FreeMoCap Integrated Eye & Body Tracking System",
+  "category": "integrated",
+  "species": ["mouse", "rat"],
+  "release_status": "prototype",
+  "guide_status": "full-interactive-v2",
+  "source_project": "designs/enclosure",
+  "source_revision": "cube-17rail + eye-tracker (R19 / R43 / W06)",
+  "source_checkpoint": null,
+  "source_sha256": null,
+  "validation": {
+    "geometry": "passed",
+    "physical_fit": "untested"
+  },
+  "entry_markdown": "freemocap-integrated-eye-body-system.md",
+  "interactive_html": "freemocap-integrated-eye-body-system.html",
+  "printable_pdf": "freemocap-integrated-eye-body-system.pdf",
+  "stls_dir": "stls/"
+}
