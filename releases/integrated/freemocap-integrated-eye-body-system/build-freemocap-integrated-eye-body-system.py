@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Build freemocap-integrated-eye-body-system.html (100% standalone offline Three.js r170 PBR
 combined Eye + Body system workbench composing the 5-camera 17-rail 2020 capture cube with
-swappable Mouse R19 / Rat R43 / Rat W06 head-mounted eye trackers, overhead tether clearance
-zone, and 1x / inspection zoom focus presets), freemocap-integrated-eye-body-system.pdf,
-and ../freemocap-integrated-eye-body-system.zip.
+swappable Mouse Single-Eye, Rat Dual-Eye Binocular, and Rat Eye+World head-mounted trackers
+at true 1:1 physical scale), freemocap-integrated-eye-body-system.pdf, and
+../freemocap-integrated-eye-body-system.zip.
 
 Single source of truth: edit freemocap-integrated-eye-body-system.md and run:
     python -B tools/guides/build.py freemocap-integrated-eye-body-system
@@ -73,17 +73,17 @@ def parse_readme(md_text: str) -> dict:
 
 
 def build_combined_scene() -> str:
-    """Compose a compact integrated 3D scene directly from the canonical Cube and Eye Tracker scenes."""
+    """Compose the integrated 3D scene directly from the canonical Cube and Eye Tracker scenes."""
     cube = json.loads(CUBE_SCENE_PATH.read_text(encoding="utf-8"))
     eye = json.loads(EYE_SCENE_PATH.read_text(encoding="utf-8"))
 
-    # Keep only hero enclosure parts (rails, corners, saddles, cameras, lights) for crisp fast rendering
-    cube_hero_parts = [
+    # Use the real 112-part 'assembly' scene from cube-scene.json (excluding tiny floor/cable dupes if any)
+    cube_parts = [
         p for p in cube.get("parts", [])
-        if "hero" in (p.get("scenes") or []) and not str(p.get("id", "")).startswith("cable_")
+        if "assembly" in (p.get("scenes") or [])
     ]
 
-    # Strip orient-only helper meshes from Mouse R19 to keep the combined HTML sleek
+    # Strip orient-only helper meshes from Mouse R19
     rigs_clean: dict[str, list[dict]] = {}
     for rig_id, rig_data in eye.get("rigs", {}).items():
         rigs_clean[rig_id] = [
@@ -92,7 +92,7 @@ def build_combined_scene() -> str:
         ]
 
     combined = {
-        "enclosure_parts": cube_hero_parts,
+        "enclosure_parts": cube_parts,
         "rigs": rigs_clean,
         "animals": cube.get("animals", {}),
     }
@@ -204,8 +204,8 @@ def render_html(data: dict, combined_scene_json: str, three_js: str) -> str:
   .dock-hint {{ font-size: 11.5px; color: #475569; }}
 
   .wb-inspector {{
-    width: 326px; flex: 0 0 326px; background: #f8fafc; border-left: 1px solid #cbd5e1;
-    padding: 12px 14px; display: flex; flex-direction: column; gap: 11px; overflow-y: auto;
+    width: 324px; flex: 0 0 324px; background: #f8fafc; border-left: 1px solid #cbd5e1;
+    padding: 13px 14px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto;
   }}
   .insp-group {{ display: flex; flex-direction: column; gap: 6px; }}
   .insp-label {{
@@ -214,39 +214,42 @@ def render_html(data: dict, combined_scene_json: str, three_js: str) -> str:
   }}
   .insp-divider {{ height: 1px; background: #dbe3ee; }}
 
-  .rig-picker {{ display: flex; flex-direction: column; gap: 5px; }}
+  .rig-picker {{ display: flex; flex-direction: column; gap: 6px; }}
   .rig-btn {{
-    appearance: none; text-align: left; width: 100%; padding: 8px 10px;
+    appearance: none; text-align: left; width: 100%; padding: 9px 11px;
     border: 1.5px solid #cbd5e1; border-radius: 6px; background: #ffffff; cursor: pointer; font-family: inherit;
+    transition: all 0.12s ease;
   }}
-  .rig-btn:hover {{ border-color: #64748b; }}
+  .rig-btn:hover {{ border-color: #64748b; background: #f8fafc; }}
   .rig-btn.active {{ border-color: #0f766e; background: #f0fdfa; box-shadow: 0 0 0 1px #0f766e; }}
   .rig-btn .rb-name {{ font-size: 12.5px; font-weight: 700; color: #0f172a; }}
   .rig-btn .rb-sub {{ font-size: 11px; color: #475569; margin-top: 2px; }}
 
   .seg-track {{ display: inline-flex; background: #e2e8f0; padding: 2px; border-radius: 6px; gap: 2px; }}
-  .seg-full {{ display: flex; width: 100%; }}
-  .seg-full .seg-btn {{ flex: 1; }}
   .seg-btn {{
     appearance: none; border: none; background: transparent; color: #334155;
-    font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 5px 8px; border-radius: 4px; cursor: pointer;
+    font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 4px; cursor: pointer;
+    transition: all 0.12s ease;
   }}
+  .seg-btn:hover {{ color: #0f172a; }}
   .seg-btn.on {{ background: #ffffff; color: #0f172a; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14); }}
   .seg-btn.on-teal {{ background: #0f766e; color: #ffffff; }}
 
-  .tbtn-row {{ display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }}
+  .tbtn-row {{ display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }}
   .tbtn {{
     appearance: none; border: 1px solid #cbd5e1; background: #ffffff; color: #334155;
-    font-family: inherit; font-size: 11.5px; font-weight: 600; padding: 5px 8px; border-radius: 5px; cursor: pointer;
+    font-family: inherit; font-size: 11.5px; font-weight: 600; padding: 6px 8px; border-radius: 5px; cursor: pointer;
+    transition: all 0.12s ease;
   }}
+  .tbtn:hover {{ border-color: #64748b; color: #0f172a; }}
   .tbtn.on {{ background: #0f172a; border-color: #0f172a; color: #ffffff; }}
 
   .cov-summary {{
-    margin-top: auto; padding: 9px 11px; background: #ffffff; border: 1px solid #bcc7d6;
-    border-radius: 7px; display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
+    margin-top: auto; padding: 11px 12px; background: #ffffff; border: 1px solid #bcc7d6;
+    border-radius: 7px; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 10px;
   }}
   .cov-stat-k {{ font-size: 10.5px; color: #64748b; font-weight: 600; }}
-  .cov-stat-v {{ font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 11.5px; font-weight: 700; color: #0f172a; }}
+  .cov-stat-v {{ font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 11.5px; font-weight: 700; color: #0f172a; margin-top: 2px; }}
 
   .legend-strip {{
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px;
@@ -322,8 +325,8 @@ def render_html(data: dict, combined_scene_json: str, three_js: str) -> str:
 <body>
 <div class="sheet">
   <div class="viewer-topbar-note no-print">
-    <span>Drag: orbit · Right-drag: pan · Scroll: zoom · Click "Focus Head Rig" to inspect the eye tracker inside the 5-cam cube</span>
-    <span><a href="#presets-section">System Presets</a> · <a href="#integration-section">Optical &amp; Tether Integration</a> · <a href="#bom-section">Additive BOM</a> · <a href="javascript:window.print()">Print PDF</a></span>
+    <span>Drag: orbit · Right-drag: pan · Scroll: zoom · Use "Zoom to Animal" to inspect the eye tracker on the animal inside the cube</span>
+    <span><a href="#presets-section">System Configurations</a> · <a href="#integration-section">Optical &amp; Tether Integration</a> · <a href="#bom-section">Parts List</a> · <a href="javascript:window.print()">Print PDF</a></span>
   </div>
 
   <!-- PAGE 1 -->
@@ -342,7 +345,7 @@ def render_html(data: dict, combined_scene_json: str, three_js: str) -> str:
     <p class="lead">{inline_md(data['lead'])}</p>
 
     <div class="pdf-html-callout print-only">
-      <strong>Interactive 3D HTML Guide Available:</strong> Open <code>{SLUG}.html</code> offline in any browser to explore the live Three.js PBR integrated system — swap between <strong>Mouse Monocular R19</strong>, <strong>Rat Binocular R43</strong>, and <strong>Rat Eye + World W06</strong> directly inside the 5-camera capture cube, visualize the overhead tether clearance zone, and fly between full-cube and head-rig close-up views.
+      <strong>Interactive 3D HTML Guide Available:</strong> Open <code>{SLUG}.html</code> offline in any browser to explore the live 3D integrated system — switch between <strong>Mouse Single-Eye</strong>, <strong>Rat Dual-Eye (Binocular)</strong>, and <strong>Rat Eye + World</strong> rigs inside the 5-camera capture cube, visualize the overhead tether path, and zoom directly onto the animal and head-mounted rig.
     </div>
 
     <figure style="margin-bottom:10px;">
@@ -350,55 +353,47 @@ def render_html(data: dict, combined_scene_json: str, three_js: str) -> str:
         <div class="wb-main">
           <div class="wb-stage">
             <div class="wb-topbar">
-              <span class="wb-title" id="combo-title">Mouse + Monocular R19 inside 0.50 m 5-Camera Cube</span>
-              <span class="mono" style="font-size:11px;color:#0f766e;font-weight:700;" id="combo-scale-badge">1× True Scale</span>
+              <span class="wb-title" id="combo-title">Mouse · Single Eye inside 5-Camera Capture Cube</span>
+              <span class="mono" style="font-size:11px;color:#0f766e;font-weight:700;">True 1:1 Scale (mm)</span>
             </div>
             <div class="canvas-wrap"><canvas id="combo-canvas"></canvas></div>
             <div class="hero-dock">
               <span class="dock-hint">Drag: orbit · Right-drag: pan · Scroll: zoom</span>
-              <div class="seg-track">
-                <button type="button" class="seg-btn on" data-focus="cube">Full Cube</button>
-                <button type="button" class="seg-btn" data-focus="head">Focus Head Rig</button>
-                <button type="button" class="seg-btn" data-focus="top">Top Roof</button>
-                <button type="button" class="seg-btn" data-focus="side">Side</button>
+              <div class="seg-track" id="focus-presets">
+                <button type="button" class="seg-btn on" data-focus="cube">Full Enclosure</button>
+                <button type="button" class="seg-btn" data-focus="animal">Zoom to Animal</button>
+                <button type="button" class="seg-btn" data-focus="top">Top View</button>
+                <button type="button" class="seg-btn" data-focus="side">Side View</button>
               </div>
             </div>
           </div>
 
           <aside class="wb-inspector">
             <div class="insp-group">
-              <span class="insp-label">Rodent &amp; Eye-Tracker Rig</span>
+              <span class="insp-label">Animal &amp; Eye Tracker</span>
               <div class="rig-picker" id="combo-rig-picker">
                 <button type="button" class="rig-btn active" data-rig="monocular_mouse_r19">
-                  <div class="rb-name">Mouse · Monocular R19</div>
-                  <div class="rb-sub">Selected · 1× Eye Cam + 5× Body Cams</div>
+                  <div class="rb-name">Mouse · Single Eye</div>
+                  <div class="rb-sub">1 eye camera + 5 enclosure cameras</div>
                 </button>
                 <button type="button" class="rig-btn" data-rig="binocular_rat_r43">
-                  <div class="rb-name">Rat · Binocular Dual-Eye R43</div>
-                  <div class="rb-sub">Review · 2× Eye Cams + 5× Body Cams</div>
+                  <div class="rb-name">Rat · Dual Eye (Binocular)</div>
+                  <div class="rb-sub">2 eye cameras + 5 enclosure cameras</div>
                 </button>
                 <button type="button" class="rig-btn" data-rig="eye_world_rat_w06">
-                  <div class="rb-name">Rat · Eye + World W06</div>
-                  <div class="rb-sub">Review · Eye + World + 5× Body Cams</div>
+                  <div class="rb-name">Rat · Eye + World</div>
+                  <div class="rb-sub">1 eye + 1 world + 5 enclosure cameras</div>
                 </button>
               </div>
             </div>
 
             <div class="insp-group">
-              <span class="insp-label">Rig Display Scale</span>
-              <div class="seg-track seg-full" id="rig-scale-mode">
-                <button type="button" class="seg-btn on-teal" data-scale="1">1× True Scale</button>
-                <button type="button" class="seg-btn" data-scale="2.8">2.8× Inspect</button>
-              </div>
-            </div>
-
-            <div class="insp-group">
-              <span class="insp-label">System Layers</span>
+              <span class="insp-label">Show / Hide</span>
               <div class="tbtn-row">
-                <button type="button" class="tbtn on" id="tog-cube">Enclosure Cube</button>
-                <button type="button" class="tbtn on" id="tog-tether-zone">Tether Drop</button>
-                <button type="button" class="tbtn on" id="tog-overlap">5-Cam Volume</button>
-                <button type="button" class="tbtn on" id="tog-eye-axes">Eye Axes</button>
+                <button type="button" class="tbtn on" id="tog-cube">Enclosure Frame</button>
+                <button type="button" class="tbtn on" id="tog-overlap">Capture Volume</button>
+                <button type="button" class="tbtn on" id="tog-tether-zone">Overhead Tether</button>
+                <button type="button" class="tbtn on" id="tog-eye-axes">Sight Lines</button>
               </div>
             </div>
 
@@ -406,19 +401,19 @@ def render_html(data: dict, combined_scene_json: str, three_js: str) -> str:
 
             <div class="cov-summary">
               <div><div class="cov-stat-k">Body Cameras</div><div class="cov-stat-v">5× AR0234</div></div>
-              <div><div class="cov-stat-k">Head Cameras</div><div class="cov-stat-v" id="hud-head-cams">1× Eye (R19)</div></div>
-              <div><div class="cov-stat-k">Top Lens Z</div><div class="cov-stat-v">604 mm (X=167)</div></div>
-              <div><div class="cov-stat-k">Roof Tether Drop</div><div class="cov-stat-v">Center Open</div></div>
+              <div><div class="cov-stat-k">Head Cameras</div><div class="cov-stat-v" id="hud-head-cams">1 Eye Camera</div></div>
+              <div><div class="cov-stat-k">Clear Interior</div><div class="cov-stat-v">500 × 500 mm</div></div>
+              <div><div class="cov-stat-k">Roof Opening</div><div class="cov-stat-v">Center Clear</div></div>
             </div>
           </aside>
         </div>
 
         <div class="legend-strip">
           <span class="legend-item"><span class="dot" style="background:#b8c0c8;"></span>2020 Cube Frame (540 mm)</span>
-          <span class="legend-item"><span class="dot" style="background:#d6761c;"></span>R061 Camera Saddles &amp; Midrails</span>
-          <span class="legend-item"><span class="dot" style="background:#0f766e;"></span>5-Camera Overlap Zone</span>
-          <span class="legend-item"><span class="dot" style="background:#7c3aed;"></span>Overhead Tether Drop Zone</span>
-          <span class="legend-item"><span class="dot" style="background:#e0381a;"></span>Head-Mounted Eye / World Axes</span>
+          <span class="legend-item"><span class="dot" style="background:#d6761c;"></span>Camera Saddles &amp; Midrails</span>
+          <span class="legend-item"><span class="dot" style="background:#0f766e;"></span>5-Camera Capture Volume</span>
+          <span class="legend-item"><span class="dot" style="background:#7c3aed;"></span>Overhead Tether Path</span>
+          <span class="legend-item"><span class="dot" style="background:#e0381a;"></span>Eye &amp; World Sight Lines</span>
         </div>
       </div>
 
@@ -431,16 +426,16 @@ def render_html(data: dict, combined_scene_json: str, three_js: str) -> str:
       <figcaption><strong>Fig. 1</strong> — {inline_md(f1.get('Caption', ''))}</figcaption>
     </figure>
 
-    <h2 id="presets-section">Integrated System Presets</h2>
+    <h2 id="presets-section">Integrated System Configurations</h2>
     <table>
-      <thead><tr><th>Preset</th><th>Subject &amp; Eye Rig</th><th>Capture Enclosure</th><th>Optical &amp; Tether Profile</th><th>Status</th></tr></thead>
+      <thead><tr><th>Configuration</th><th>Subject &amp; Eye Tracker</th><th>Capture Enclosure</th><th>Optical &amp; Tether Profile</th><th>Status</th></tr></thead>
       <tbody>
 {preset_rows}
       </tbody>
     </table>
 
     <div class="no-print" style="margin-top:12px;">
-      <h2>Sample Simultaneous Recording Views (Mouse R19)</h2>
+      <h2>Sample Simultaneous Recording Views (Mouse Single Eye)</h2>
       <div class="sample-grid">
         <div class="sample-card">
           <div class="sample-bar"><span>Head-Mounted Eye Camera</span><a href="https://shop.freemocap.org/sfn/animal-mouse-eye.mp4" target="_blank" rel="noopener">MP4 &#8599;</a></div>
@@ -506,7 +501,7 @@ def render_html(data: dict, combined_scene_json: str, three_js: str) -> str:
 
     <div class="page-footer">
       <span>{html.escape(footer_brand)}</span>
-      <span>{SLUG.upper()} (.HTML · .PDF · .MD) · STLS/ (ENCLOSURE + R19/R43/W06)</span>
+      <span>{SLUG.upper()} (.HTML · .PDF · .MD) · STLS/</span>
     </div>
   </div>
 </div>
@@ -515,10 +510,14 @@ def render_html(data: dict, combined_scene_json: str, three_js: str) -> str:
 <script id="combo-data" type="application/json">{combined_scene_json}</script>
 <script>
 (function() {{
-  if (typeof THREE === "undefined") return;
+  const THREE = window.THREE;
+  const OrbitControls = window.OrbitControls;
+  const RoomEnvironment = window.RoomEnvironment;
+  if (!THREE || !OrbitControls) return;
+
   const DATA = JSON.parse(document.getElementById("combo-data").textContent);
 
-  async function inflateB64(b64) {{
+  async function decompressInt16(b64) {{
     const bin = atob(b64);
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
@@ -526,60 +525,99 @@ def render_html(data: dict, combined_scene_json: str, three_js: str) -> str:
     const writer = ds.writable.getWriter();
     writer.write(bytes);
     writer.close();
-    return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+    const buf = await new Response(ds.readable).arrayBuffer();
+    return new Int16Array(buf);
   }}
 
-  async function buildSubmeshGeometry(sm) {{
-    const raw = await inflateB64(sm.b64);
-    const dv = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
+  // Convert CAD Z-up [x, y, z] relative to centerCAD -> Three.js Y-up [x, z, -y]
+  async function buildSubmeshGeometry(sm, centerCAD) {{
+    const q = await decompressInt16(sm.b64);
     const n = sm.n;
-    const pos = new Float32Array(n * 9);
-    const [mx, my, mz] = sm.min;
+    const glPos = new Float32Array(n * 9);
+    const [ox, oy, oz] = sm.min;
+    const [cx, cy, cz] = centerCAD;
     const s = sm.invScale;
-    for (let i = 0; i < n; i++) {{
-      const off = i * 18;
-      for (let v = 0; v < 3; v++) {{
-        const vo = off + v * 6;
-        const po = i * 9 + v * 3;
-        pos[po]     = mx + dv.getInt16(vo,     true) * s;
-        pos[po + 1] = my + dv.getInt16(vo + 2, true) * s;
-        pos[po + 2] = mz + dv.getInt16(vo + 4, true) * s;
-      }}
+    for (let i = 0; i < n * 9; i += 3) {{
+      const x = ox + q[i] * s - cx;
+      const y = oy + q[i + 1] * s - cy;
+      const z = oz + q[i + 2] * s - cz;
+      glPos[i]     =  x;
+      glPos[i + 1] =  z;
+      glPos[i + 2] = -y;
     }}
     const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute("position", new THREE.BufferAttribute(glPos, 3));
     geo.computeVertexNormals();
     return geo;
   }}
 
+  function decodeRatBodyMesh(aRec) {{
+    const binP = atob(aRec.pos_b64);
+    const bytesP = new Uint8Array(binP.length);
+    for (let i = 0; i < binP.length; i++) bytesP[i] = binP.charCodeAt(i);
+    const posCAD = new Float32Array(bytesP.buffer);
+    const glPos = new Float32Array(posCAD.length);
+    for (let i = 0; i < posCAD.length; i += 3) {{
+      // Rotate rat body -90 deg around Z so nose faces +X (matching skull), then CAD Z-up -> GL Y-up
+      const rx = -posCAD[i + 1];
+      const ry =  posCAD[i];
+      const rz =  posCAD[i + 2];
+      glPos[i]     =  rx;
+      glPos[i + 1] =  rz;
+      glPos[i + 2] = -ry;
+    }}
+    const binI = atob(aRec.idx_b64);
+    const bytesI = new Uint8Array(binI.length);
+    for (let i = 0; i < binI.length; i++) bytesI[i] = binI.charCodeAt(i);
+    const idxArr = aRec.idx_type === "u32" ? new Uint32Array(bytesI.buffer) : new Uint16Array(bytesI.buffer);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(glPos, 3));
+    geo.setIndex(new THREE.BufferAttribute(idxArr, 1));
+    geo.computeVertexNormals();
+    const mat = new THREE.MeshStandardMaterial({{
+      color: new THREE.Color(aRec.color || "#9e9487"),
+      roughness: 0.72, metalness: 0.02,
+    }});
+    return new THREE.Mesh(geo, mat);
+  }}
+
   const canvas = document.getElementById("combo-canvas");
-  const renderer = new THREE.WebGLRenderer({{ canvas, antialias: true, alpha: true }});
+  const renderer = new THREE.WebGLRenderer({{ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true }});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
-  if (THREE.RoomEnvironment) scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+  if (RoomEnvironment) scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-  const camera = new THREE.PerspectiveCamera(36, 1, 1, 5000);
-  camera.up.set(0, 0, 1);
-  const controls = new THREE.OrbitControls(camera, canvas);
+  const camera = new THREE.PerspectiveCamera(36, 1, 1, 6000);
+  const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
 
   scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-  const key = new THREE.DirectionalLight(0xffffff, 1.1);
-  key.position.set(550, -600, 820);
+  const key = new THREE.DirectionalLight(0xffffff, 1.15);
+  key.position.set(550, 820, 620);
   scene.add(key);
-  const fill = new THREE.DirectionalLight(0xdce8f8, 0.5);
-  fill.position.set(-500, 480, 400);
+  const fill = new THREE.DirectionalLight(0xdce8f8, 0.55);
+  fill.position.set(-500, 420, -480);
   scene.add(fill);
 
-  // Arena floor plane + reticle at Z = 20 mm
+  // Cube CAD center is [270, 270, 270] -> GL [0, 0, 0]; floor Z=20 -> GL Y=-250; roof Z=540 -> GL Y=+270
+  const CUBE_CENTER = [270, 270, 270];
+  const FLOOR_Y = -250;
+
+  // Matte arena floor plate + calibration grid at Y = -250 mm
+  const floorPlate = new THREE.Mesh(
+    new THREE.PlaneGeometry(500, 500),
+    new THREE.MeshStandardMaterial({{ color: 0xe8edf3, roughness: 0.88, metalness: 0.02 }})
+  );
+  floorPlate.rotation.x = -Math.PI / 2;
+  floorPlate.position.set(0, FLOOR_Y - 0.5, 0);
+  scene.add(floorPlate);
   const floorGrid = new THREE.GridHelper(500, 10, 0x94a3b8, 0xcbd5e1);
-  floorGrid.rotation.x = Math.PI / 2;
-  floorGrid.position.set(0, 0, 20);
+  floorGrid.position.set(0, FLOOR_Y, 0);
   scene.add(floorGrid);
 
   const enclosureGroup = new THREE.Group();
@@ -588,44 +626,55 @@ def render_html(data: dict, combined_scene_json: str, three_js: str) -> str:
   const overlapGroup = new THREE.Group();
   scene.add(enclosureGroup, rigAnchor, tetherZoneGroup, overlapGroup);
 
-  // Translucent 5-camera overlap volume reference inside lower-200mm capture zone
-  const ovGeo = new THREE.BoxGeometry(390, 390, 200);
-  const ovMat = new THREE.MeshStandardMaterial({{ color: 0x0f766e, transparent: true, opacity: 0.12, roughness: 0.5, depthWrite: false }});
+  // Translucent 5-camera capture volume in lower 200 mm above floor (Y = -250 .. -50)
+  const ovGeo = new THREE.BoxGeometry(380, 200, 380);
+  const ovMat = new THREE.MeshStandardMaterial({{ color: 0x0f766e, transparent: true, opacity: 0.11, roughness: 0.5, depthWrite: false }});
   const ovMesh = new THREE.Mesh(ovGeo, ovMat);
-  ovMesh.position.set(0, 0, 120);
-  const ovEdges = new THREE.LineSegments(new THREE.EdgesGeometry(ovGeo), new THREE.LineBasicMaterial({{ color: 0x0f766e, transparent: true, opacity: 0.45 }}));
+  ovMesh.position.set(0, FLOOR_Y + 100, 0);
+  const ovEdges = new THREE.LineSegments(new THREE.EdgesGeometry(ovGeo), new THREE.LineBasicMaterial({{ color: 0x0f766e, transparent: true, opacity: 0.48 }}));
   ovEdges.position.copy(ovMesh.position);
   overlapGroup.add(ovMesh, ovEdges);
 
-  // Overhead tether drop cylinder + roof commutator ring (centered at X=0, Y=0, clearing X=167 crossbar)
-  const tetherLineGeo = new THREE.CylinderGeometry(1.4, 1.4, 485, 16);
-  tetherLineGeo.rotateX(Math.PI / 2);
-  const tetherMat = new THREE.MeshStandardMaterial({{ color: 0x7c3aed, roughness: 0.35, emissive: 0x3b0764, emissiveIntensity: 0.25 }});
-  const tetherDrop = new THREE.Mesh(tetherLineGeo, tetherMat);
-  tetherDrop.position.set(0, 0, 305);
-  const commRingGeo = new THREE.TorusGeometry(28, 3.0, 12, 36);
-  const commRing = new THREE.Mesh(commRingGeo, new THREE.MeshStandardMaterial({{ color: 0x7c3aed, transparent: true, opacity: 0.72, roughness: 0.3 }}));
-  commRing.position.set(0, 0, 540);
+  // Overhead tether line from rig top up to open roof center (Y = +270), clearing X=167 crossbar
+  const tetherMat = new THREE.MeshStandardMaterial({{ color: 0x6d28d9, roughness: 0.4, transparent: true, opacity: 0.78 }});
+  const tetherDrop = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 1, 12), tetherMat);
+  const commRing = new THREE.Mesh(
+    new THREE.TorusGeometry(24, 2.2, 12, 36),
+    new THREE.MeshStandardMaterial({{ color: 0x6d28d9, transparent: true, opacity: 0.65, roughness: 0.35 }})
+  );
+  commRing.rotation.x = Math.PI / 2;
+  commRing.position.set(0, 270, 0);
   tetherZoneGroup.add(tetherDrop, commRing);
+
+  function updateTetherLine(startX, startY) {{
+    const topY = 270;
+    const dx = -startX;
+    const dy = topY - startY;
+    const len = Math.hypot(dx, dy);
+    tetherDrop.scale.set(1, len, 1);
+    tetherDrop.position.set(startX * 0.5, (startY + topY) * 0.5, 0);
+    tetherDrop.rotation.set(0, 0, Math.atan2(-dx, dy));
+  }}
 
   const rigCache = {{}};
   let activeRig = "monocular_mouse_r19";
-  let rigScale = 1.0;
   let showAxes = true;
 
   const RIG_INFO = {{
-    monocular_mouse_r19: {{ title: "Mouse + Monocular R19 inside 0.50 m 5-Camera Cube", cams: "1× Eye (R19)", zLift: 58 }},
-    binocular_rat_r43: {{ title: "Rat + Binocular Dual-Eye R43 inside 0.50 m 5-Camera Cube", cams: "2× Eye (R43)", zLift: 68 }},
-    eye_world_rat_w06: {{ title: "Rat + Eye + World W06 inside 0.50 m 5-Camera Cube", cams: "1× Eye + 1× World (W06)", zLift: 68 }},
+    monocular_mouse_r19: {{ title: "Mouse · Single Eye inside 5-Camera Capture Cube", cams: "1 Eye Camera", headHeight: 45, zoomDist: 145, tetherStart: [24, FLOOR_Y + 76] }},
+    binocular_rat_r43: {{ title: "Rat · Dual Eye (Binocular) inside 5-Camera Capture Cube", cams: "2 Eye Cameras", headHeight: 68, zoomDist: 215, tetherStart: [4, FLOOR_Y + 78] }},
+    eye_world_rat_w06: {{ title: "Rat · Eye + World inside 5-Camera Capture Cube", cams: "1 Eye + 1 World", headHeight: 68, zoomDist: 215, tetherStart: [4, FLOOR_Y + 80] }},
   }};
 
   async function initEnclosure() {{
     for (const sm of DATA.enclosure_parts) {{
-      const geo = await buildSubmeshGeometry(sm);
+      const geo = await buildSubmeshGeometry(sm, CUBE_CENTER);
       const c = sm.color || [0.6, 0.65, 0.7];
+      const isAlum = String(sm.id || "").startsWith("rail_");
       const mat = new THREE.MeshStandardMaterial({{
-        color: new THREE.Color(c[0], c[1], c[2]),
-        roughness: 0.44, metalness: 0.22,
+        color: new THREE.Color().setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace),
+        roughness: isAlum ? 0.28 : 0.42,
+        metalness: isAlum ? 0.72 : 0.18,
         transparent: (sm.alpha !== undefined && sm.alpha < 1),
         opacity: sm.alpha !== undefined ? sm.alpha : 1,
       }});
@@ -638,68 +687,87 @@ def render_html(data: dict, combined_scene_json: str, three_js: str) -> str:
     while (rigAnchor.children.length) rigAnchor.remove(rigAnchor.children[0]);
     if (!rigCache[rigId]) {{
       const grp = new THREE.Group();
-      for (const sm of DATA.rigs[rigId]) {{
-        const geo = await buildSubmeshGeometry(sm);
-        const c = sm.color || [0.4, 0.45, 0.5];
-        const isAxis = sm.role === "optical_axis" || sm.id === "optical_axis";
-        const mat = new THREE.MeshStandardMaterial({{
-          color: new THREE.Color(c[0], c[1], c[2]),
-          roughness: isAxis ? 0.2 : 0.45,
-          metalness: isAxis ? 0.1 : 0.12,
-          emissive: isAxis ? new THREE.Color(c[0] * 0.4, c[1] * 0.4, c[2] * 0.4) : new THREE.Color(0x000000),
-        }});
-        const mesh = new THREE.Mesh(geo, mat);
-        mesh.userData = {{ isAxis }};
-        grp.add(mesh);
+      if (rigId === "monocular_mouse_r19") {{
+        // Mouse R19 already includes full mouse_body with feet at Z = -39.3 mm
+        for (const sm of DATA.rigs[rigId]) {{
+          // Skip skull-only meshes since mouse_body is shown in the arena
+          if (["skull", "sclera", "cornea"].includes(sm.id)) continue;
+          const geo = await buildSubmeshGeometry(sm, [0, 0, 0]);
+          const c = sm.color || [0.4, 0.45, 0.5];
+          const isAxis = sm.role === "optical_axis" || sm.id === "optical_axis";
+          const mat = new THREE.MeshStandardMaterial({{
+            color: new THREE.Color().setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace),
+            roughness: isAxis ? 0.2 : 0.45, metalness: isAxis ? 0.1 : 0.14,
+            emissive: isAxis ? new THREE.Color(c[0] * 0.4, c[1] * 0.4, c[2] * 0.4) : new THREE.Color(0x000000),
+          }});
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.userData = {{ isAxis }};
+          grp.add(mesh);
+        }}
+        // Shift feet (Y = -39.3) flush onto FLOOR_Y = -250 and center mouse body around X = 0
+        grp.position.set(18, FLOOR_Y + 39.3, 0);
+      }} else {{
+        // Rat rigs: place real full-body Rat mesh feet-flush on FLOOR_Y and mount head rig cleanly on head
+        if (DATA.animals && DATA.animals.rat) {{
+          const ratBody = decodeRatBodyMesh(DATA.animals.rat);
+          ratBody.position.set(-42, FLOOR_Y, 0);
+          grp.add(ratBody);
+        }}
+        const headGroup = new THREE.Group();
+        for (const sm of DATA.rigs[rigId]) {{
+          if (sm.role === "anatomy") continue;
+          const geo = await buildSubmeshGeometry(sm, [0, 0, 0]);
+          const c = sm.color || [0.4, 0.45, 0.5];
+          const isAxis = sm.role === "optical_axis" || sm.id === "optical_axis";
+          const mat = new THREE.MeshStandardMaterial({{
+            color: new THREE.Color().setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace),
+            roughness: isAxis ? 0.2 : 0.45, metalness: isAxis ? 0.1 : 0.14,
+            emissive: isAxis ? new THREE.Color(c[0] * 0.4, c[1] * 0.4, c[2] * 0.4) : new THREE.Color(0x000000),
+          }});
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.userData = {{ isAxis }};
+          headGroup.add(mesh);
+        }}
+        headGroup.position.set(4, FLOOR_Y + 57, 0);
+        grp.add(headGroup);
       }}
       rigCache[rigId] = grp;
     }}
     const grp = rigCache[rigId];
     grp.traverse(o => {{ if (o.isMesh && o.userData.isAxis) o.visible = showAxes; }});
     rigAnchor.add(grp);
-    updateRigTransform();
     const info = RIG_INFO[rigId];
+    updateTetherLine(info.tetherStart[0], info.tetherStart[1]);
     document.getElementById("combo-title").textContent = info.title;
     document.getElementById("hud-head-cams").textContent = info.cams;
     document.querySelectorAll("#combo-rig-picker .rig-btn").forEach(b => b.classList.toggle("active", b.dataset.rig === rigId));
     document.querySelectorAll("tr.preset-row").forEach(tr => tr.classList.toggle("selected", tr.dataset.rig === rigId));
   }}
 
-  function updateRigTransform() {{
-    const info = RIG_INFO[activeRig];
-    rigAnchor.scale.set(rigScale, rigScale, rigScale);
-    rigAnchor.position.set(0, 0, 20 + info.zLift * rigScale * 0.65);
-    document.getElementById("combo-scale-badge").textContent = rigScale === 1 ? "1× True Scale" : `${{rigScale}}× Inspection Scale`;
-  }}
-
   function setCameraFocus(mode) {{
-    document.querySelectorAll("[data-focus]").forEach(b => b.classList.toggle("on", b.dataset.focus === mode));
+    document.querySelectorAll("#focus-presets .seg-btn").forEach(b => b.classList.toggle("on", b.dataset.focus === mode));
+    const info = RIG_INFO[activeRig];
     if (mode === "cube") {{
-      controls.target.set(0, 0, 270);
-      camera.position.set(820, -860, 620);
-    }} else if (mode === "head") {{
-      const z = rigAnchor.position.z;
-      controls.target.set(0, 0, z);
-      const d = 140 * rigScale;
-      camera.position.set(d * 0.85, -d * 0.95, z + d * 0.55);
+      controls.target.set(0, 25, 0);
+      camera.position.set(960, 520, 1040);
+    }} else if (mode === "animal") {{
+      const hy = FLOOR_Y + info.headHeight;
+      const d = info.zoomDist;
+      controls.target.set(0, hy, 0);
+      camera.position.set(d * 0.85, hy + d * 0.55, d * 0.95);
     }} else if (mode === "top") {{
-      controls.target.set(0, 0, 300);
-      camera.position.set(40, -60, 1280);
+      controls.target.set(0, 0, 0);
+      camera.position.set(20, 1240, 60);
     }} else if (mode === "side") {{
-      controls.target.set(0, 0, 270);
-      camera.position.set(0, -1120, 300);
+      controls.target.set(0, -10, 0);
+      camera.position.set(0, 40, 1140);
     }}
     controls.update();
   }}
 
   document.querySelectorAll("#combo-rig-picker .rig-btn").forEach(b => b.addEventListener("click", () => selectRig(b.dataset.rig)));
   document.querySelectorAll("tr.preset-row").forEach(tr => tr.addEventListener("click", () => {{ selectRig(tr.dataset.rig); window.scrollTo({{ top: 0, behavior: "smooth" }}); }}));
-  document.querySelectorAll("#rig-scale-mode .seg-btn").forEach(b => b.addEventListener("click", () => {{
-    rigScale = Number(b.dataset.scale);
-    document.querySelectorAll("#rig-scale-mode .seg-btn").forEach(x => x.classList.toggle("on-teal", x === b));
-    updateRigTransform();
-  }}));
-  document.querySelectorAll("[data-focus]").forEach(b => b.addEventListener("click", () => setCameraFocus(b.dataset.focus)));
+  document.querySelectorAll("#focus-presets .seg-btn").forEach(b => b.addEventListener("click", () => setCameraFocus(b.dataset.focus)));
   document.getElementById("tog-cube").addEventListener("click", e => {{ enclosureGroup.visible = !enclosureGroup.visible; e.target.classList.toggle("on", enclosureGroup.visible); }});
   document.getElementById("tog-tether-zone").addEventListener("click", e => {{ tetherZoneGroup.visible = !tetherZoneGroup.visible; e.target.classList.toggle("on", tetherZoneGroup.visible); }});
   document.getElementById("tog-overlap").addEventListener("click", e => {{ overlapGroup.visible = !overlapGroup.visible; e.target.classList.toggle("on", overlapGroup.visible); }});
@@ -712,7 +780,9 @@ def render_html(data: dict, combined_scene_json: str, three_js: str) -> str:
   function resize() {{
     const w = canvas.clientWidth || 800;
     const h = canvas.clientHeight || 540;
-    if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) {{
+    const pw = Math.round(w * renderer.getPixelRatio());
+    const ph = Math.round(h * renderer.getPixelRatio());
+    if (canvas.width !== pw || canvas.height !== ph) {{
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
@@ -730,6 +800,7 @@ def render_html(data: dict, combined_scene_json: str, three_js: str) -> str:
     await initEnclosure();
     await selectRig("monocular_mouse_r19");
     setCameraFocus("cube");
+    window.__GUIDE_READY = true;
     requestAnimationFrame(animate);
   }})();
 }})();

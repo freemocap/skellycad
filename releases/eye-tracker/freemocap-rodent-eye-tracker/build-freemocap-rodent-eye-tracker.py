@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build freemocap-rodent-eye-tracker.html (100% standalone offline Three.js r170 PBR
-guide with swappable Mouse R19 / Rat R43 / Rat W06 eye-tracker rigs, Mouse & Rat anatomy,
-swappable Pupil Core R08 & OV9281 R11 camera modules, interactive attach/detach animation,
-Sample Data video players, and grouped multi-variant STL inspector),
+guide with swappable Mouse Single-Eye, Rat Dual-Eye Binocular, and Rat Eye+World rigs,
+Mouse & Rat anatomy, swappable Pupil Core & OV9281 camera modules, interactive attach/detach
+animation, Sample Data video players, and grouped multi-variant STL inspector),
 freemocap-rodent-eye-tracker.pdf (balanced 3-page Letter print pack), and
 ../freemocap-rodent-eye-tracker.zip from freemocap-rodent-eye-tracker.md.
 
@@ -83,26 +83,26 @@ def parse_readme(md_text: str) -> dict:
 def build_viewer_models() -> list[dict]:
     """Pack printable STLs across all three rodent eye-tracker variants for the STL Inspector."""
     specs = [
-        # Mouse Monocular R19
-        ("monocular", "R19", "m-carrier", "Mouse R19 · Camera Carrier & Captive Holder (2 shells)", "stls/monocular-mouse-r19/camera-carrier-and-holder.stl", "Print-in-place carrier and ball-joint camera cradle (keep shells locked).", [0.22, 0.26, 0.31], None),
-        ("monocular", "R19", "m-cap", "Mouse R19 · PCB Cap", "stls/monocular-mouse-r19/pcb-cap.stl", "Protective enclosure cap over main PCB and JST-SH connector.", [0.44, 0.49, 0.55], "rx90"),
-        ("monocular", "R19", "m-clip", "Mouse R19 · Sensor Clip", "stls/monocular-mouse-r19/sensor-clip.stl", "Snap-fit clip securing the Pupil Core sensor PCB in the holder.", [0.20, 0.46, 0.66], None),
-        ("monocular", "R19", "m-bp-c", "Mouse R19 · Skull-Contoured Baseplate", "stls/monocular-mouse-r19/baseplate-contoured.stl", "Concave underside matched to dorsal mouse skull curvature (~21.9 mm²).", [0.82, 0.49, 0.14], None),
-        ("monocular", "R19", "m-bp-u", "Mouse R19 · Uncut Flat Baseplate", "stls/monocular-mouse-r19/baseplate-uncut.stl", "Flat-bottom baseplate for custom trimming to individual anatomy.", [0.50, 0.56, 0.62], None),
-        ("monocular", "R19", "m-skull", "Mouse R19 · Skull + Baseplate Reference", "stls/monocular-mouse-r19/skull-and-baseplate-reference.stl", "Printed bench reference model for aiming and focusing before surgery.", [0.85, 0.80, 0.72], None),
-        ("monocular", "Shared", "m-wrench", "Shared · M4 Lens Focus Adjuster", "stls/monocular-mouse-r19/m4-lens-adjuster.stl", "Printable focus wrench sized for the notched M4 camera lens bezel.", [0.14, 0.50, 0.62], None),
-        # Rat Binocular Dual-Eye R43
-        ("binocular", "R43", "r43-carrier", "Rat R43 · Carrier + Two Captive Holders (3 shells)", "stls/binocular-rat-r43/RAT-R43-carrier-and-two-holders.stl", "Dual-eye binocular carrier with left & right captive ball-joint holders locked in place.", [0.22, 0.26, 0.31], None),
-        ("binocular", "R43", "r43-plate", "Rat R43 · Complete Arms-Flat Plate (5 shells)", "stls/binocular-rat-r43/RAT-R43-carrier-holders-and-clips.stl", "Carrier + both captive holders + left & right sensor clips laid flat on bed.", [0.28, 0.34, 0.42], None),
-        ("binocular", "R43", "r43-lclip", "Rat R43 · Left Sensor Clip", "stls/binocular-rat-r43/RAT-R43-leftclip.stl", "Flat-on-bed sensor PCB retention clip for left eye camera.", [0.20, 0.46, 0.66], None),
-        ("binocular", "R43", "r43-rclip", "Rat R43 · Right Sensor Clip", "stls/binocular-rat-r43/RAT-R43-rightclip.stl", "Flat-on-bed sensor PCB retention clip for right eye camera.", [0.20, 0.46, 0.66], None),
-        ("binocular", "R43", "r43-bp", "Rat R43 · Separate Skull Baseplate", "stls/binocular-rat-r43/RAT-R43-separate-baseplate.stl", "Rat dorsal skull baseplate matched to the R43 binocular carrier.", [0.82, 0.49, 0.14], None),
-        # Rat Eye + World W06
-        ("eye_world", "W06", "w06-carrier", "Rat W06 · Carrier + Captive Eye & World Holders (3 shells)", "stls/eye-world-rat-w06/RAT-W06-PIP-carrier-with-captive-holders.stl", "Eye + forward world carrier with both captive holders at 0.333 mm joint clearance.", [0.22, 0.26, 0.31], None),
-        ("eye_world", "W06", "w06-all", "Rat W06 · Complete Hardware Plate (6 shells)", "stls/eye-world-rat-w06/RAT-W06-PIP-all-hardware.stl", "Carrier + captive holders + eye clip + world clip + skull baseplate.", [0.28, 0.34, 0.42], None),
-        ("eye_world", "W06", "w06-eclip", "Rat W06 · Eye Sensor Clip", "stls/eye-world-rat-w06/RAT-W06-PIP-eye-clip.stl", "Flat-on-bed retention clip for the eye-facing camera PCB.", [0.20, 0.46, 0.66], None),
-        ("eye_world", "W06", "w06-wclip", "Rat W06 · World Sensor Clip", "stls/eye-world-rat-w06/RAT-W06-PIP-world-clip.stl", "Flat-on-bed retention clip for the forward-facing world camera PCB.", [0.14, 0.50, 0.62], None),
-        ("eye_world", "W06", "w06-bp", "Rat W06 · Skull Baseplate", "stls/eye-world-rat-w06/RAT-W06-PIP-baseplate.stl", "Rat dorsal skull baseplate matched to the W06 eye + world carrier.", [0.82, 0.49, 0.14], None),
+        # Mouse Single Eye (R19)
+        ("monocular", "Mouse Single Eye", "m-carrier", "Mouse Single Eye · Carrier & Captive Holder (2 shells)", "stls/monocular-mouse-r19/camera-carrier-and-holder.stl", "Print-in-place carrier and ball-joint camera cradle (keep shells locked).", [0.22, 0.26, 0.31], None),
+        ("monocular", "Mouse Single Eye", "m-cap", "Mouse Single Eye · PCB Cap", "stls/monocular-mouse-r19/pcb-cap.stl", "Protective enclosure cap over main PCB and JST-SH connector.", [0.44, 0.49, 0.55], "rx90"),
+        ("monocular", "Mouse Single Eye", "m-clip", "Mouse Single Eye · Sensor Clip", "stls/monocular-mouse-r19/sensor-clip.stl", "Snap-fit clip securing the Pupil Core sensor PCB in the holder.", [0.20, 0.46, 0.66], None),
+        ("monocular", "Mouse Single Eye", "m-bp-c", "Mouse Single Eye · Contoured Baseplate", "stls/monocular-mouse-r19/baseplate-contoured.stl", "Concave underside matched to dorsal mouse skull curvature (~21.9 mm²).", [0.82, 0.49, 0.14], None),
+        ("monocular", "Mouse Single Eye", "m-bp-u", "Mouse Single Eye · Flat Uncut Baseplate", "stls/monocular-mouse-r19/baseplate-uncut.stl", "Flat-bottom baseplate for custom trimming to individual anatomy.", [0.50, 0.56, 0.62], None),
+        ("monocular", "Mouse Single Eye", "m-skull", "Mouse Single Eye · Skull + Baseplate Reference", "stls/monocular-mouse-r19/skull-and-baseplate-reference.stl", "Printed bench reference model for aiming and focusing before surgery.", [0.85, 0.80, 0.72], None),
+        ("monocular", "Shared Tool", "m-wrench", "Shared Tool · M4 Lens Focus Wrench", "stls/monocular-mouse-r19/m4-lens-adjuster.stl", "Printable focus wrench sized for the notched M4 camera lens bezel.", [0.14, 0.50, 0.62], None),
+        # Rat Dual Eye (R43)
+        ("binocular", "Rat Dual Eye", "r43-carrier", "Rat Dual Eye · Carrier & Two Captive Holders (3 shells)", "stls/binocular-rat-r43/RAT-R43-carrier-and-two-holders.stl", "Binocular carrier with left & right captive ball-joint holders locked in place.", [0.22, 0.26, 0.31], None),
+        ("binocular", "Rat Dual Eye", "r43-plate", "Rat Dual Eye · Complete Print Plate (5 shells)", "stls/binocular-rat-r43/RAT-R43-carrier-holders-and-clips.stl", "Carrier + both captive holders + left & right sensor clips laid flat on bed.", [0.28, 0.34, 0.42], None),
+        ("binocular", "Rat Dual Eye", "r43-lclip", "Rat Dual Eye · Left Sensor Clip", "stls/binocular-rat-r43/RAT-R43-leftclip.stl", "Flat-on-bed sensor PCB retention clip for left eye camera.", [0.20, 0.46, 0.66], None),
+        ("binocular", "Rat Dual Eye", "r43-rclip", "Rat Dual Eye · Right Sensor Clip", "stls/binocular-rat-r43/RAT-R43-rightclip.stl", "Flat-on-bed sensor PCB retention clip for right eye camera.", [0.20, 0.46, 0.66], None),
+        ("binocular", "Rat Dual Eye", "r43-bp", "Rat Dual Eye · Skull Baseplate", "stls/binocular-rat-r43/RAT-R43-separate-baseplate.stl", "Rat dorsal skull baseplate matched to the dual-eye binocular carrier.", [0.82, 0.49, 0.14], None),
+        # Rat Eye + World (W06)
+        ("eye_world", "Rat Eye + World", "w06-carrier", "Rat Eye + World · Carrier & Captive Holders (3 shells)", "stls/eye-world-rat-w06/RAT-W06-PIP-carrier-with-captive-holders.stl", "Eye + forward world carrier with both captive holders at 0.333 mm clearance.", [0.22, 0.26, 0.31], None),
+        ("eye_world", "Rat Eye + World", "w06-all", "Rat Eye + World · Complete Hardware Plate (6 shells)", "stls/eye-world-rat-w06/RAT-W06-PIP-all-hardware.stl", "Carrier + captive holders + eye clip + world clip + skull baseplate.", [0.28, 0.34, 0.42], None),
+        ("eye_world", "Rat Eye + World", "w06-eclip", "Rat Eye + World · Eye Sensor Clip", "stls/eye-world-rat-w06/RAT-W06-PIP-eye-clip.stl", "Flat-on-bed retention clip for the eye-facing camera PCB.", [0.20, 0.46, 0.66], None),
+        ("eye_world", "Rat Eye + World", "w06-wclip", "Rat Eye + World · World Sensor Clip", "stls/eye-world-rat-w06/RAT-W06-PIP-world-clip.stl", "Flat-on-bed retention clip for the forward-facing world camera PCB.", [0.14, 0.50, 0.62], None),
+        ("eye_world", "Rat Eye + World", "w06-bp", "Rat Eye + World · Skull Baseplate", "stls/eye-world-rat-w06/RAT-W06-PIP-baseplate.stl", "Rat dorsal skull baseplate matched to the eye + world carrier.", [0.82, 0.49, 0.14], None),
     ]
 
     models: list[dict] = []
@@ -269,7 +269,6 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
     color: #0f172a; border-bottom: 1.5px solid #cbd5e1; padding-bottom: 4px; margin: 18px 0 10px 0;
   }}
 
-  /* CAD Workbench Shell (matches v2 Camera Cube design system) */
   .workbench {{
     border: 1px solid #bcc7d6; border-radius: 8px; overflow: hidden; background: #ffffff;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
@@ -283,7 +282,8 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
   .wb-title {{ font-size: 13px; font-weight: 700; color: #0f172a; }}
   .status-pill {{
     display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px;
-    font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 11px; font-weight: 700;
+    font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 10.5px; font-weight: 700;
+    white-space: nowrap;
   }}
   .status-pill.selected {{ background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }}
   .status-pill.review {{ background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }}
@@ -311,7 +311,7 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
   .insp-val {{ font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 11.5px; font-weight: 700; color: #0f172a; }}
   .insp-divider {{ height: 1px; background: #dbe3ee; }}
 
-  .rig-picker {{ display: flex; flex-direction: column; gap: 5px; }}
+  .rig-picker {{ display: flex; flex-direction: column; gap: 6px; }}
   .rig-btn {{
     appearance: none; text-align: left; width: 100%; padding: 8px 10px;
     border: 1.5px solid #cbd5e1; border-radius: 6px; background: #ffffff; cursor: pointer;
@@ -328,7 +328,7 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
   .seg-full .seg-btn {{ flex: 1; }}
   .seg-btn {{
     appearance: none; border: none; background: transparent; color: #334155;
-    font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 5px 9px;
+    font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 5px 8px;
     border-radius: 4px; cursor: pointer; transition: all 0.12s ease;
   }}
   .seg-btn:hover {{ color: #0f172a; }}
@@ -338,7 +338,7 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
   .tbtn-row {{ display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }}
   .tbtn {{
     appearance: none; border: 1px solid #cbd5e1; background: #ffffff; color: #334155;
-    font-family: inherit; font-size: 11.5px; font-weight: 600; padding: 5px 8px;
+    font-family: inherit; font-size: 11.5px; font-weight: 600; padding: 6px 8px;
     border-radius: 5px; cursor: pointer; transition: all 0.12s ease;
   }}
   .tbtn:hover {{ border-color: #64748b; color: #0f172a; }}
@@ -354,12 +354,12 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
   }}
 
   .cov-summary {{
-    margin-top: auto; padding: 9px 11px; background: #ffffff; border: 1px solid #bcc7d6;
+    margin-top: auto; padding: 10px 12px; background: #ffffff; border: 1px solid #bcc7d6;
     border-radius: 7px; display: flex; flex-direction: column; gap: 6px;
   }}
-  .cov-meta-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }}
+  .cov-meta-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }}
   .cov-stat-k {{ font-size: 10.5px; color: #64748b; font-weight: 600; }}
-  .cov-stat-v {{ font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 11.5px; font-weight: 700; color: #0f172a; margin-top: 1px; }}
+  .cov-stat-v {{ font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 11.2px; font-weight: 700; color: #0f172a; margin-top: 1px; }}
 
   .legend-strip {{
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px;
@@ -393,7 +393,6 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
   }}
   .bom-note {{ font-size: 12px; color: #475569; margin: 8px 0 0 0; padding: 6px 10px; background: #f8fafc; border-left: 3px solid #94a3b8; }}
 
-  /* Sample Data Videos */
   .sample-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }}
   .sample-card {{ border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; background: #0f172a; }}
   .sample-bar {{
@@ -402,7 +401,6 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
   }}
   .sample-card video {{ display: block; width: 100%; max-height: 240px; background: #000000; }}
 
-  /* Swappable Camera Module 3D Card */
   .stage-card {{
     border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden;
     background: radial-gradient(circle at 50% 44%, #f8fafc 0%, #e4eaf2 100%);
@@ -445,7 +443,6 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
   .compact-list {{ margin: 6px 0 0 0; padding-left: 18px; font-size: 13px; line-height: 1.48; color: #2c3540; }}
   .compact-list li {{ margin-bottom: 6px; }}
 
-  /* STL Inspector */
   .viewer-section {{ margin-top: 28px; padding-top: 18px; border-top: 2px solid #161c24; }}
   .viewer-picker-row {{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }}
   .stl-select {{
@@ -509,8 +506,8 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
 <body>
 <div class="sheet">
   <div class="viewer-topbar-note no-print">
-    <span>Drag: orbit · Right/Shift-drag: pan · Scroll: zoom · Switch tracker rigs, animals &amp; cameras live</span>
-    <span><a href="#configs-section">Configurations</a> · <a href="#sample-data">Sample Data</a> · <a href="#cameras-section">Camera Modules</a> · <a href="#bom-section">BOM</a> · <a href="#attach-section">Attach &amp; Focus</a> · <a href="#interactive-3d">STL Inspector</a> · <a href="javascript:window.print()">Print PDF</a></span>
+    <span>Drag: orbit · Right-drag: pan · Scroll: zoom · Switch tracker models, animal views &amp; cameras interactively</span>
+    <span><a href="#configs-section">Configurations</a> · <a href="#sample-data">Sample Data</a> · <a href="#cameras-section">Camera Modules</a> · <a href="#bom-section">Parts List</a> · <a href="#attach-section">Attach &amp; Focus</a> · <a href="#interactive-3d">STL Inspector</a> · <a href="javascript:window.print()">Print PDF</a></span>
   </div>
 
   <!-- PAGE 1 -->
@@ -529,7 +526,7 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
     <p class="lead">{inline_md(data['lead'])}</p>
 
     <div class="pdf-html-callout print-only">
-      <strong>Interactive 3D HTML Guide Available:</strong> Open <code>{SLUG}.html</code> offline in any browser to swap live between <strong>Monocular (Mouse R19)</strong>, <strong>Binocular Dual-Eye (Rat R43)</strong>, and <strong>Eye + World (Rat W06)</strong> rigs, toggle Mouse/Rat anatomy, compare swappable <strong>Pupil Core R08</strong> and <strong>OV9281 R11</strong> camera modules, scrub exploded and attach/detach animations, and inspect all 17 printable STL files.
+      <strong>Interactive 3D HTML Guide Available:</strong> Open <code>{SLUG}.html</code> offline in any browser to switch live between <strong>Mouse Single-Eye</strong>, <strong>Rat Dual-Eye (Binocular)</strong>, and <strong>Rat Eye + World</strong> configurations, toggle Mouse/Rat skull and body views, compare <strong>Pupil Core</strong> and <strong>OV9281</strong> camera modules, animate session attach/detach, and inspect all printable STL files.
     </div>
 
     <!-- FIG 1: SWAPPABLE THREE.JS PBR WORKBENCH -->
@@ -538,8 +535,8 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
         <div class="wb-main">
           <div class="wb-stage">
             <div class="wb-topbar">
-              <span class="wb-title" id="hero-stage-title">Monocular (Mouse R19) · Skull Reference</span>
-              <span class="status-pill selected" id="hero-status-pill">Selected Assembly</span>
+              <span class="wb-title" id="hero-stage-title">Mouse · Single Eye — Skull View</span>
+              <span class="status-pill selected" id="hero-status-pill">Selected</span>
             </div>
             <div class="canvas-wrap">
               <canvas id="hero-canvas"></canvas>
@@ -547,7 +544,7 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
             <div class="hero-dock">
               <span class="dock-hint">Drag: orbit · Right-drag: pan · Scroll: zoom</span>
               <div class="seg-track">
-                <button type="button" class="seg-btn" data-hero-v="iso">3/4</button>
+                <button type="button" class="seg-btn on" data-hero-v="iso">3/4 View</button>
                 <button type="button" class="seg-btn" data-hero-v="front">Front</button>
                 <button type="button" class="seg-btn" data-hero-v="side">Side</button>
                 <button type="button" class="seg-btn" data-hero-v="top">Top</button>
@@ -559,25 +556,25 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
 
           <aside class="wb-inspector">
             <div class="insp-group">
-              <div class="insp-head"><span class="insp-label">Tracker Configuration</span></div>
+              <div class="insp-head"><span class="insp-label">Eye Tracker Model</span></div>
               <div class="rig-picker" id="rig-picker">
                 <button type="button" class="rig-btn active" data-rig="monocular_mouse_r19">
-                  <div class="rb-top"><span class="rb-name">Monocular (Mouse R19)</span><span class="status-pill selected">Selected</span></div>
-                  <div class="rb-sub">1× Eye Cam · 28.7 × 49.6 × 24.7 mm</div>
+                  <div class="rb-top"><span class="rb-name">Mouse · Single Eye</span><span class="status-pill selected">Selected</span></div>
+                  <div class="rb-sub">1 eye camera · 28.7 × 49.6 × 24.7 mm</div>
                 </button>
                 <button type="button" class="rig-btn" data-rig="binocular_rat_r43">
-                  <div class="rb-top"><span class="rb-name">Binocular Dual-Eye (Rat R43)</span><span class="status-pill review">Review</span></div>
-                  <div class="rb-sub">2× Eye Cams (L + R) · 37.9 × 81.7 × 26.4 mm</div>
+                  <div class="rb-top"><span class="rb-name">Rat · Dual Eye (Binocular)</span><span class="status-pill review">Review</span></div>
+                  <div class="rb-sub">2 eye cameras (left + right) · 37.9 × 81.7 × 26.4 mm</div>
                 </button>
                 <button type="button" class="rig-btn" data-rig="eye_world_rat_w06">
-                  <div class="rb-top"><span class="rb-name">Eye + World (Rat W06)</span><span class="status-pill review">Review</span></div>
-                  <div class="rb-sub">1× Eye + 1× World Cam · 33.3 × 60.9 × 30.5 mm</div>
+                  <div class="rb-top"><span class="rb-name">Rat · Eye + World</span><span class="status-pill review">Review</span></div>
+                  <div class="rb-sub">1 eye + 1 forward world camera · 33.3 × 60.9 × 30.5 mm</div>
                 </button>
               </div>
             </div>
 
             <div class="insp-group">
-              <div class="insp-head"><span class="insp-label">Subject / Anatomy</span></div>
+              <div class="insp-head"><span class="insp-label">Animal Reference</span></div>
               <div class="seg-track seg-full" id="subject-mode">
                 <button type="button" class="seg-btn on" data-subj="skull">Skull</button>
                 <button type="button" class="seg-btn" data-subj="body">Full Animal</button>
@@ -586,11 +583,11 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
             </div>
 
             <div class="insp-group">
-              <div class="insp-head"><span class="insp-label">Visible Layers</span></div>
+              <div class="insp-head"><span class="insp-label">Show / Hide</span></div>
               <div class="tbtn-row">
                 <button type="button" class="tbtn on" id="tog-cameras">Cameras</button>
-                <button type="button" class="tbtn on" id="tog-axes">Optical Axes</button>
-                <button type="button" class="tbtn on" id="tog-tether">Tether</button>
+                <button type="button" class="tbtn on" id="tog-axes">Sight Lines</button>
+                <button type="button" class="tbtn on" id="tog-tether">Tether Cable</button>
                 <button type="button" class="tbtn" id="tog-wire">Wireframe</button>
               </div>
             </div>
@@ -599,7 +596,7 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
 
             <div class="insp-group">
               <div class="insp-head">
-                <span class="insp-label">Explode Assembly</span>
+                <span class="insp-label">Explode Parts</span>
                 <span class="insp-val" id="hero-explode-val">0%</span>
               </div>
               <input id="hero-explode" class="cad-range" type="range" min="0" max="100" value="0">
@@ -607,10 +604,10 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
 
             <div class="cov-summary">
               <div class="cov-meta-grid">
-                <div><div class="cov-stat-k">Species</div><div class="cov-stat-v" id="hud-species">Mouse (C57BL/6J)</div></div>
-                <div><div class="cov-stat-k">Cameras</div><div class="cov-stat-v" id="hud-cams">1× Pupil Core</div></div>
-                <div><div class="cov-stat-k">Envelope (mm)</div><div class="cov-stat-v" id="hud-env">28.7 × 49.6 × 24.7</div></div>
-                <div><div class="cov-stat-k">Joint Gap</div><div class="cov-stat-v" id="hud-gap">0.333 mm PIP</div></div>
+                <div><div class="cov-stat-k">Species</div><div class="cov-stat-v" id="hud-species">Mouse</div></div>
+                <div><div class="cov-stat-k">Cameras</div><div class="cov-stat-v" id="hud-cams">1 Eye Camera</div></div>
+                <div><div class="cov-stat-k">Size (mm)</div><div class="cov-stat-v" id="hud-env">28.7 × 49.6 × 24.7</div></div>
+                <div><div class="cov-stat-k">Revision</div><div class="cov-stat-v" id="hud-rev">Mouse R19</div></div>
               </div>
             </div>
           </aside>
@@ -620,10 +617,10 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
           <span class="legend-item"><span class="dot" style="background:#38424f;"></span>Carrier &amp; Captive Holders</span>
           <span class="legend-item"><span class="dot" style="background:#3375a8;"></span>Sensor Clips</span>
           <span class="legend-item"><span class="dot" style="background:#d17d24;"></span>Skull Baseplate</span>
-          <span class="legend-item"><span class="dot" style="background:#176638;"></span>Camera PCBs &amp; M4 Lens</span>
+          <span class="legend-item"><span class="dot" style="background:#176638;"></span>Camera PCBs &amp; Lens</span>
           <span class="legend-item"><span class="dot" style="background:#c2661f;"></span>Flex Ribbon</span>
-          <span class="legend-item"><span class="dot" style="background:#e0381a;"></span>Eye Optical Axis</span>
-          <span class="legend-item"><span class="dot" style="background:#1a8fdb;"></span>World Optical Axis (W06)</span>
+          <span class="legend-item"><span class="dot" style="background:#e0381a;"></span>Eye Sight Line</span>
+          <span class="legend-item"><span class="dot" style="background:#1a8fdb;"></span>World Sight Line</span>
         </div>
       </div>
 
@@ -649,7 +646,7 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
         </tbody></table>
       </div>
       <div>
-        <h2 id="sample-data">Sample Data (Mouse R19)</h2>
+        <h2 id="sample-data">Sample Data (Mouse Single Eye)</h2>
         <div class="sample-grid no-print">
           <div class="sample-card">
             <div class="sample-bar"><span>Eye Camera View</span><a href="https://shop.freemocap.org/sfn/animal-mouse-eye.mp4" target="_blank" rel="noopener">MP4 &#8599;</a></div>
@@ -658,7 +655,7 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
             </video>
           </div>
           <div class="sample-card">
-            <div class="sample-bar"><span>External View</span><a href="https://shop.freemocap.org/sfn/animal-mouse-external.mp4" target="_blank" rel="noopener">MP4 &#8599;</a></div>
+            <div class="sample-bar"><span>External Arena View</span><a href="https://shop.freemocap.org/sfn/animal-mouse-external.mp4" target="_blank" rel="noopener">MP4 &#8599;</a></div>
             <video controls playsinline loop muted preload="metadata" poster="{embed_image('images/sample-external-poster.jpg')}">
               <source src="https://shop.freemocap.org/sfn/animal-mouse-external.mp4" type="video/mp4">
             </video>
@@ -699,18 +696,18 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
       </div>
     </div>
 
-    <h2 id="cameras-section">Swappable Camera Module Architecture</h2>
+    <h2 id="cameras-section">Swappable Camera Modules</h2>
     <div class="grid-cam-panel">
       <div class="stage-card no-print">
         <div class="wb-topbar">
-          <span class="wb-title" id="cam-mod-title">Pupil Core Eye Camera (R08 Mock-Up)</span>
-          <span class="status-pill selected" id="cam-mod-pill">Selected COTS</span>
+          <span class="wb-title" id="cam-mod-title">Pupil Core Eye Camera</span>
+          <span class="status-pill selected" id="cam-mod-pill">Standard COTS</span>
         </div>
         <canvas id="cam-module-canvas"></canvas>
         <div class="stage-bar">
           <div class="seg-track" id="cam-mod-picker">
-            <button type="button" class="seg-btn on-teal" data-cam-mod="pupil_core_r08">Pupil Core R08</button>
-            <button type="button" class="seg-btn" data-cam-mod="ov9281_r11">OV9281 Slim-Flex R11</button>
+            <button type="button" class="seg-btn on-teal" data-cam-mod="pupil_core_r08">Pupil Core Eye</button>
+            <button type="button" class="seg-btn" data-cam-mod="ov9281_r11">OV9281 Slim-Flex</button>
           </div>
           <label style="font-size:11.5px;display:inline-flex;align-items:center;gap:6px;">
             Explode <input id="cam-mod-explode" type="range" min="0" max="100" value="0" style="width:90px;">
@@ -731,7 +728,7 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
       </div>
     </div>
 
-    <h2 id="bom-section">Included STL Parts Across All Three Variants</h2>
+    <h2 id="bom-section">Included STL Parts Across All Three Models</h2>
     <div class="grid-two">
       <figure>
         <img class="fig3-img" src="{embed_image(f3.get('Image', 'images/fig3-exploded.png'))}" alt="Exploded assembly">
@@ -768,23 +765,23 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
       </div>
     </div>
 
-    <h2 id="attach-section">Session Attach &amp; Detach (Mouse R19) &amp; Baseplate Interface</h2>
+    <h2 id="attach-section">Session Attach &amp; Detach &amp; Baseplate Interface</h2>
     <div class="grid-two">
       <figure>
         <div class="no-print stage-card">
           <div class="wb-topbar">
-            <span class="wb-title">Interactive Session Attach &amp; Detach</span>
+            <span class="wb-title">Session Attach &amp; Detach</span>
             <span class="mono" style="font-size:11px;color:#475569;">5° Dovetail + M2 Set Screw</span>
           </div>
           <canvas id="attach-canvas"></canvas>
           <div class="stage-bar">
             <div style="display:inline-flex;align-items:center;gap:7px;">
-              <button type="button" class="vbtn on" id="attach-play">Play</button>
+              <button type="button" class="vbtn on" id="attach-play">Pause</button>
               <span class="mono">Detached</span>
               <input id="attach-slider" type="range" min="0" max="100" value="45" style="width:130px;">
               <span class="mono">Locked</span>
             </div>
-            <button type="button" class="vbtn" id="attach-reset">Reset</button>
+            <button type="button" class="vbtn" id="attach-reset">Reset View</button>
           </div>
         </div>
         <div class="step-cards-3 no-print" id="attach-step-cards">
@@ -832,28 +829,28 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
 
     <div class="page-footer">
       <span>{html.escape(footer_brand)}</span>
-      <span>{SLUG.upper()} (.HTML · .PDF · .MD) · STLS/ (R19 · R43 · W06)</span>
+      <span>{SLUG.upper()} (.HTML · .PDF · .MD) · STLS/</span>
     </div>
   </div>
 
   <!-- INTERACTIVE MULTI-VARIANT STL INSPECTOR (Screen-only) -->
   <section id="interactive-3d" class="viewer-section no-print">
     <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-      <span class="mono" style="font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Multi-Variant STL Inspector</span>
-      <span style="font-size:12px;color:#475569;">Filter by variant or pick any printable STL · Drag to orbit · Scroll to zoom</span>
+      <span class="mono" style="font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Printable STL Inspector</span>
+      <span style="font-size:12px;color:#475569;">Filter by model or select any STL · Drag to orbit · Scroll to zoom</span>
     </div>
     <div class="viewer-picker-row">
       <div class="seg-track" id="stl-variant-filter">
-        <button type="button" class="seg-btn on-teal" data-vf="all">All (17)</button>
-        <button type="button" class="seg-btn" data-vf="monocular">Mouse R19</button>
-        <button type="button" class="seg-btn" data-vf="binocular">Rat R43</button>
-        <button type="button" class="seg-btn" data-vf="eye_world">Rat W06</button>
+        <button type="button" class="seg-btn on-teal" data-vf="all">All ({len(models)})</button>
+        <button type="button" class="seg-btn" data-vf="monocular">Mouse Single Eye</button>
+        <button type="button" class="seg-btn" data-vf="binocular">Rat Dual Eye</button>
+        <button type="button" class="seg-btn" data-vf="eye_world">Rat Eye + World</button>
       </div>
       <select id="stl-select" class="stl-select"></select>
       <button type="button" class="vbtn" id="stl-prev">&larr; Prev</button>
       <button type="button" class="vbtn" id="stl-next">Next &rarr;</button>
-      <button type="button" class="vbtn" id="stl-wire">Wire</button>
-      <button type="button" class="vbtn" id="stl-reset">Reset</button>
+      <button type="button" class="vbtn" id="stl-wire">Wireframe</button>
+      <button type="button" class="vbtn" id="stl-reset">Reset View</button>
     </div>
     <div class="stage-card">
       <canvas id="stl-canvas"></canvas>
@@ -870,95 +867,99 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
 <script id="stl-data" type="application/json">{models_json}</script>
 <script>
 (function() {{
-  if (typeof THREE === "undefined") return;
+  const THREE = window.THREE;
+  const OrbitControls = window.OrbitControls;
+  const RoomEnvironment = window.RoomEnvironment;
+  if (!THREE || !OrbitControls) return;
+
   const SCENE_DATA = JSON.parse(document.getElementById("scene-data").textContent);
   const STL_MODELS = JSON.parse(document.getElementById("stl-data").textContent);
 
-  async function inflateB64(b64) {{
+  async function decompressInt16(b64) {{
     const bin = atob(b64);
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    if (typeof DecompressionStream !== "undefined") {{
-      const ds = new DecompressionStream("deflate");
-      const writer = ds.writable.getWriter();
-      writer.write(bytes);
-      writer.close();
-      const buf = await new Response(ds.readable).arrayBuffer();
-      return new Uint8Array(buf);
-    }}
-    throw new Error("DecompressionStream unavailable");
+    const ds = new DecompressionStream("deflate");
+    const writer = ds.writable.getWriter();
+    writer.write(bytes);
+    writer.close();
+    const buf = await new Response(ds.readable).arrayBuffer();
+    return new Int16Array(buf);
   }}
 
+  // Convert CAD Z-up [x, y, z] -> Three.js Y-up [x, z, -y]
   async function buildSubmeshGeometry(sm) {{
-    const raw = await inflateB64(sm.b64);
-    const dv = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
+    const q = await decompressInt16(sm.b64);
     const n = sm.n;
-    const pos = new Float32Array(n * 9);
-    const [mx, my, mz] = sm.min;
+    const glPos = new Float32Array(n * 9);
+    const [ox, oy, oz] = sm.min;
     const s = sm.invScale;
-    for (let i = 0; i < n; i++) {{
-      const off = i * 18;
-      for (let v = 0; v < 3; v++) {{
-        const vo = off + v * 6;
-        const po = i * 9 + v * 3;
-        pos[po]     = mx + dv.getInt16(vo,     true) * s;
-        pos[po + 1] = my + dv.getInt16(vo + 2, true) * s;
-        pos[po + 2] = mz + dv.getInt16(vo + 4, true) * s;
-      }}
+    for (let i = 0; i < n * 9; i += 3) {{
+      const cx = ox + q[i] * s;
+      const cy = oy + q[i + 1] * s;
+      const cz = oz + q[i + 2] * s;
+      glPos[i]     =  cx;
+      glPos[i + 1] =  cz;
+      glPos[i + 2] = -cy;
     }}
     const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute("position", new THREE.BufferAttribute(glPos, 3));
     geo.computeVertexNormals();
     return geo;
   }}
 
-  async function buildIndexedAnimalMesh(animal, targetScale, offset) {{
-    const posBytes = await inflateB64(animal.pos_b64);
-    const idxBytes = await inflateB64(animal.idx_b64);
-    const posF32 = new Float32Array(posBytes.buffer, posBytes.byteOffset, posBytes.byteLength / 4);
-    const idxArr = animal.idx_type === "uint32"
-      ? new Uint32Array(idxBytes.buffer, idxBytes.byteOffset, idxBytes.byteLength / 4)
-      : new Uint16Array(idxBytes.buffer, idxBytes.byteOffset, idxBytes.byteLength / 2);
+  function decodeAnimalMesh(aRec) {{
+    const binP = atob(aRec.pos_b64);
+    const bytesP = new Uint8Array(binP.length);
+    for (let i = 0; i < binP.length; i++) bytesP[i] = binP.charCodeAt(i);
+    const posCAD = new Float32Array(bytesP.buffer);
+    const glPos = new Float32Array(posCAD.length);
+    for (let i = 0; i < posCAD.length; i += 3) {{
+      // Rotate rat body -90 deg around Z so nose faces +X (matching skull), then CAD Z-up -> GL Y-up
+      const rx = -posCAD[i + 1];
+      const ry =  posCAD[i];
+      const rz =  posCAD[i + 2];
+      glPos[i]     =  rx;
+      glPos[i + 1] =  rz;
+      glPos[i + 2] = -ry;
+    }}
+    const binI = atob(aRec.idx_b64);
+    const bytesI = new Uint8Array(binI.length);
+    for (let i = 0; i < binI.length; i++) bytesI[i] = binI.charCodeAt(i);
+    const idxArr = aRec.idx_type === "u32" ? new Uint32Array(bytesI.buffer) : new Uint16Array(bytesI.buffer);
     const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(posF32, 3));
+    geo.setAttribute("position", new THREE.BufferAttribute(glPos, 3));
     geo.setIndex(new THREE.BufferAttribute(idxArr, 1));
     geo.computeVertexNormals();
-    geo.computeBoundingBox();
-    const bb = geo.boundingBox;
-    const cx = (bb.min.x + bb.max.x) * 0.5;
-    const cy = (bb.min.y + bb.max.y) * 0.5;
-    const maxZ = bb.max.z;
-    geo.translate(-cx, -cy, -maxZ);
-    if (targetScale) geo.scale(targetScale, targetScale, targetScale);
-    if (offset) geo.translate(offset[0], offset[1], offset[2]);
+    // Place rat head close to RatDesignSkull (nose at X=+30.6, dorsal top at Z=0.4)
+    geo.translate(-42, -62, 0);
     const mat = new THREE.MeshStandardMaterial({{
-      color: new THREE.Color(animal.color || "#c9bfb0"),
-      roughness: 0.72, metalness: 0.04, transparent: true, opacity: 0.85,
+      color: new THREE.Color(aRec.color || "#bfb5a6"),
+      roughness: 0.72, metalness: 0.02, transparent: true, opacity: 0.88,
     }});
     return new THREE.Mesh(geo, mat);
   }}
 
   function makeViewport(canvas) {{
-    const renderer = new THREE.WebGLRenderer({{ canvas, antialias: true, alpha: true }});
+    const renderer = new THREE.WebGLRenderer({{ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true }});
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
     const scene = new THREE.Scene();
     const pmrem = new THREE.PMREMGenerator(renderer);
-    if (THREE.RoomEnvironment) {{
-      scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+    if (RoomEnvironment) {{
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     }}
-    const camera = new THREE.PerspectiveCamera(36, 1, 0.2, 2000);
-    camera.up.set(0, 0, 1);
-    const controls = new THREE.OrbitControls(camera, canvas);
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.2, 3000);
+    const controls = new OrbitControls(camera, canvas);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
     scene.add(new THREE.AmbientLight(0xffffff, 0.55));
     const key = new THREE.DirectionalLight(0xffffff, 1.15);
-    key.position.set(120, -140, 180);
+    key.position.set(120, 180, 140);
     scene.add(key);
     const fill = new THREE.DirectionalLight(0xdce8f8, 0.55);
-    fill.position.set(-140, 120, 90);
+    fill.position.set(-140, 90, -120);
     scene.add(fill);
     const root = new THREE.Group();
     scene.add(root);
@@ -966,7 +967,9 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
     function resize() {{
       const w = canvas.clientWidth || 640;
       const h = canvas.clientHeight || 420;
-      if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) {{
+      const pw = Math.round(w * renderer.getPixelRatio());
+      const ph = Math.round(h * renderer.getPixelRatio());
+      if (canvas.width !== pw || canvas.height !== ph) {{
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
@@ -974,13 +977,18 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
     }}
 
     function frameObject(obj, viewDir) {{
-      const box = new THREE.Box3().setFromObject(obj);
+      const box = new THREE.Box3();
+      obj.updateMatrixWorld(true);
+      obj.traverse(ch => {{
+        if (ch.isMesh && ch.visible) box.expandByObject(ch);
+      }});
+      if (box.isEmpty()) box.setFromObject(obj);
       if (box.isEmpty()) return;
       const center = box.getCenter(new THREE.Vector3());
       const size = box.getSize(new THREE.Vector3());
       const radius = Math.max(size.length() * 0.5, 5);
-      const dir = (viewDir || new THREE.Vector3(1.15, -1.25, 0.85)).clone().normalize();
-      const dist = radius / Math.sin(THREE.MathUtils.degToRad(camera.fov * 0.5)) * 1.15;
+      const dir = (viewDir || new THREE.Vector3(1.15, 0.85, 1.25)).clone().normalize();
+      const dist = radius / Math.sin(THREE.MathUtils.degToRad(camera.fov * 0.5)) * 1.12;
       controls.target.copy(center);
       camera.position.copy(center).addScaledVector(dir, dist);
       controls.update();
@@ -994,9 +1002,9 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
     const isAxis = sm.role === "optical_axis" || sm.id === "optical_axis";
     const isAnatomy = sm.role === "anatomy" || (sm.id && (sm.id.includes("skull") || sm.id.includes("body") || sm.id.includes("sclera") || sm.id.includes("cornea") || sm.id.includes("pupil")));
     return new THREE.MeshStandardMaterial({{
-      color: new THREE.Color(c[0], c[1], c[2]),
-      roughness: isAxis ? 0.25 : (isAnatomy ? 0.68 : 0.42),
-      metalness: isAxis ? 0.1 : (isAnatomy ? 0.04 : 0.14),
+      color: new THREE.Color().setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace),
+      roughness: isAxis ? 0.25 : (isAnatomy ? 0.68 : 0.40),
+      metalness: isAxis ? 0.10 : (isAnatomy ? 0.04 : 0.16),
       emissive: isAxis ? new THREE.Color(c[0] * 0.35, c[1] * 0.35, c[2] * 0.35) : new THREE.Color(0x000000),
       transparent: (sm.alpha !== undefined && sm.alpha < 1.0),
       opacity: sm.alpha !== undefined ? sm.alpha : 1.0,
@@ -1005,31 +1013,31 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
 
   const RIG_META = {{
     monocular_mouse_r19: {{
-      title: "Monocular (Mouse R19)",
-      badge: "Selected Assembly",
+      title: "Mouse · Single Eye",
+      badge: "Selected",
       badgeClass: "selected",
-      species: "Mouse (C57BL/6J)",
-      cams: "1× Pupil Core Eye",
+      species: "Mouse",
+      cams: "1 Eye Camera",
       env: "28.7 × 49.6 × 24.7",
-      gap: "0.333 mm PIP",
+      rev: "Mouse R19",
     }},
     binocular_rat_r43: {{
-      title: "Binocular Dual-Eye (Rat R43)",
-      badge: "Review Candidate",
+      title: "Rat · Dual Eye (Binocular)",
+      badge: "Review",
       badgeClass: "review",
-      species: "Rat (Adult)",
-      cams: "2× Pupil Core Eye (L+R)",
+      species: "Rat",
+      cams: "2 Eye Cameras",
       env: "37.9 × 81.7 × 26.4",
-      gap: "0.333 mm PIP",
+      rev: "Rat R43",
     }},
     eye_world_rat_w06: {{
-      title: "Eye + World (Rat W06)",
-      badge: "Review Candidate",
+      title: "Rat · Eye + World",
+      badge: "Review",
       badgeClass: "review",
-      species: "Rat (Adult)",
-      cams: "1× Eye + 1× World",
+      species: "Rat",
+      cams: "1 Eye + 1 World",
       env: "33.3 × 60.9 × 30.5",
-      gap: "0.333 mm PIP",
+      rev: "Rat W06",
     }},
   }};
 
@@ -1053,7 +1061,6 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
     const grp = new THREE.Group();
     const entries = [];
     for (const sm of rigData.parts) {{
-      // Skip orient-only duplicate helper meshes in hero workbench
       if (sm.scenes && sm.scenes.length === 1 && sm.scenes[0] === "orient") continue;
       const geo = await buildSubmeshGeometry(sm);
       const mat = makeMaterial(sm);
@@ -1067,18 +1074,17 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
         ["pcb", "jst", "lens", "ir_leds", "ribbon"].includes(id) ? "camera" :
         "hardware"
       );
-      mesh.userData = {{ id, role, explode: sm.explode || [0, 0, 0], scenes: sm.scenes || null }};
+      const e = sm.explode || [0, 0, 0];
+      // Convert explode vector from CAD Z-up to GL Y-up
+      mesh.userData = {{ id, role, explodeGL: [e[0], e[2], -e[1]] }};
       grp.add(mesh);
       entries.push(mesh);
     }}
-    // For rat rigs, also attach a toggleable full-body rat silhouette beneath the skull
     if (rigId !== "monocular_mouse_r19" && SCENE_DATA.animals && SCENE_DATA.animals.rat) {{
-      try {{
-        const ratMesh = await buildIndexedAnimalMesh(SCENE_DATA.animals.rat, 1.0, [-52, 0, -4]);
-        ratMesh.userData = {{ id: "rat_body_ref", role: "body_anatomy", explode: [0, 0, 0] }};
-        grp.add(ratMesh);
-        entries.push(ratMesh);
-      }} catch (e) {{}}
+      const ratMesh = decodeAnimalMesh(SCENE_DATA.animals.rat);
+      ratMesh.userData = {{ id: "rat_body_ref", role: "body_anatomy", explodeGL: [0, 0, 0] }};
+      grp.add(ratMesh);
+      entries.push(ratMesh);
     }}
     heroCache[rigId] = {{ group: grp, entries }};
     return heroCache[rigId];
@@ -1092,13 +1098,13 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
       const r = mesh.userData.role;
       let vis = true;
       if (r === "body_anatomy") vis = (subjectMode === "body");
-      else if (r === "skull_anatomy" || r === "anatomy") vis = (subjectMode === "skull" || (subjectMode === "body" && activeRig !== "monocular_mouse_r19"));
+      else if (r === "skull_anatomy" || r === "anatomy") vis = (subjectMode === "skull");
       else if (r === "camera") vis = showCameras;
       else if (r === "optical_axis") vis = showAxes;
       else if (r === "tether") vis = showTether && (subjectMode === "body");
       mesh.visible = vis;
       mesh.material.wireframe = showWire;
-      const e = mesh.userData.explode || [0, 0, 0];
+      const e = mesh.userData.explodeGL || [0, 0, 0];
       mesh.position.set(e[0] * t, e[1] * t, e[2] * t);
     }}
   }}
@@ -1110,17 +1116,18 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
     heroVP.root.add(cached.group);
     applyHeroState();
     const m = RIG_META[rigId];
-    document.getElementById("hero-stage-title").textContent = `${{m.title}} · ${{subjectMode === "body" ? "Full Animal" : (subjectMode === "skull" ? "Skull Reference" : "Hardware Only")}}`;
+    const subjLabel = subjectMode === "body" ? "Full Animal" : (subjectMode === "skull" ? "Skull View" : "Hardware Only");
+    document.getElementById("hero-stage-title").textContent = `${{m.title}} — ${{subjLabel}}`;
     const pill = document.getElementById("hero-status-pill");
     pill.textContent = m.badge;
     pill.className = `status-pill ${{m.badgeClass}}`;
     document.getElementById("hud-species").textContent = m.species;
     document.getElementById("hud-cams").textContent = m.cams;
     document.getElementById("hud-env").textContent = m.env;
-    document.getElementById("hud-gap").textContent = m.gap;
+    document.getElementById("hud-rev").textContent = m.rev;
     document.querySelectorAll("#rig-picker .rig-btn").forEach(b => b.classList.toggle("active", b.dataset.rig === rigId));
     document.querySelectorAll("tr.cfg-row").forEach(tr => tr.classList.toggle("selected", tr.dataset.rig === rigId));
-    if (refit) heroVP.frameObject(cached.group);
+    if (refit) heroVP.frameObject(cached.group, new THREE.Vector3(1.15, 0.85, 1.25));
   }}
 
   document.querySelectorAll("#rig-picker .rig-btn").forEach(btn => {{
@@ -1148,22 +1155,24 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
     document.getElementById("hero-explode-val").textContent = `${{heroExplode}}%`;
     applyHeroState();
   }});
+
   const VIEW_DIRS = {{
-    iso: new THREE.Vector3(1.15, -1.25, 0.85),
-    front: new THREE.Vector3(1, 0, 0.12),
-    side: new THREE.Vector3(0, -1, 0.12),
-    top: new THREE.Vector3(0.05, -0.05, 1),
-    rear: new THREE.Vector3(-1, 0, 0.25),
-    reset: new THREE.Vector3(1.15, -1.25, 0.85),
+    iso: new THREE.Vector3(1.15, 0.85, 1.25),
+    front: new THREE.Vector3(1, 0.12, 0),
+    side: new THREE.Vector3(0, 0.12, 1),
+    top: new THREE.Vector3(0.05, 1, 0.05),
+    rear: new THREE.Vector3(-1, 0.25, 0),
+    reset: new THREE.Vector3(1.15, 0.85, 1.25),
   }};
   document.querySelectorAll("[data-hero-v]").forEach(btn => {{
     btn.addEventListener("click", () => {{
+      document.querySelectorAll("[data-hero-v]").forEach(b => b.classList.toggle("on", b === btn));
       const cached = heroCache[activeRig];
       if (cached) heroVP.frameObject(cached.group, VIEW_DIRS[btn.dataset.heroV]);
     }});
   }});
 
-  // Swappable Camera Module Explorer (Pupil Core R08 vs OV9281 R11)
+  // Swappable Camera Module Explorer
   const camCache = {{}};
   let activeCamMod = "pupil_core_r08";
   let camModExplode = 0;
@@ -1178,7 +1187,8 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
       for (const sm of cd.parts) {{
         const geo = await buildSubmeshGeometry(sm);
         const mesh = new THREE.Mesh(geo, makeMaterial(sm));
-        mesh.userData = {{ explode: sm.explode || [0, 0, 0] }};
+        const e = sm.explode || [0, 0, 0];
+        mesh.userData = {{ explodeGL: [e[0], e[2], -e[1]] }};
         grp.add(mesh);
         entries.push(mesh);
       }}
@@ -1187,10 +1197,10 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
     const c = camCache[cid];
     camVP.root.add(c.group);
     applyCamExplode();
-    camVP.frameObject(c.group, new THREE.Vector3(1.1, -1.2, 0.8));
-    document.getElementById("cam-mod-title").textContent = c.meta.name;
+    camVP.frameObject(c.group, new THREE.Vector3(1.1, 0.8, 1.2));
+    document.getElementById("cam-mod-title").textContent = cid === "pupil_core_r08" ? "Pupil Core Eye Camera" : "OV9281 Slim-Flex Prototype";
     const pill = document.getElementById("cam-mod-pill");
-    pill.textContent = cid === "pupil_core_r08" ? "Selected COTS" : "Draft Open-HW";
+    pill.textContent = cid === "pupil_core_r08" ? "Standard COTS" : "Open-HW Draft";
     pill.className = `status-pill ${{cid === "pupil_core_r08" ? "selected" : "draft"}}`;
     document.querySelectorAll("#cam-mod-picker .seg-btn").forEach(b => b.classList.toggle("on-teal", b.dataset.camMod === cid));
     document.querySelectorAll("tr.cam-row").forEach(tr => tr.classList.toggle("selected", tr.dataset.cam === cid));
@@ -1201,7 +1211,7 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
     if (!c) return;
     const t = camModExplode / 100.0;
     for (const m of c.entries) {{
-      const e = m.userData.explode || [0, 0, 0];
+      const e = m.userData.explodeGL || [0, 0, 0];
       m.position.set(e[0] * t, e[1] * t, e[2] * t);
     }}
   }}
@@ -1209,7 +1219,7 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
   document.querySelectorAll("tr.cam-row").forEach(tr => tr.addEventListener("click", () => selectCamModule(tr.dataset.cam)));
   document.getElementById("cam-mod-explode").addEventListener("input", e => {{ camModExplode = Number(e.target.value); applyCamExplode(); }});
 
-  // Session Attach & Detach PBR Animation (Mouse R19 kinematics)
+  // Session Attach & Detach PBR Animation (Mouse R19 kinematics in GL Y-up space)
   let attachPlaying = true;
   let attachPct = 45;
   let attachDir = 1;
@@ -1230,7 +1240,7 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
     }}
     attachVP.root.add(grp);
     applyAttachPose(attachPct);
-    attachVP.frameObject(grp, new THREE.Vector3(-0.9, -1.25, 0.75));
+    attachVP.frameObject(grp, new THREE.Vector3(-0.9, 0.75, 1.25));
   }}
 
   function applyAttachPose(pct) {{
@@ -1253,11 +1263,15 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
       const f = (u - s2) / (1 - s2);
       screwBack = attachKin.screw_retract_mm * (1 - f);
     }}
-    const piv = new THREE.Vector3(...attachKin.pivot_cad);
-    const axis = new THREE.Vector3(...attachKin.bore_axis_cad).normalize();
-    const rad = THREE.MathUtils.degToRad(deg);
-    const rotM = new THREE.Matrix4().makeTranslation(piv.x + dx, piv.y, piv.z + dz)
-      .multiply(new THREE.Matrix4().makeRotationY(rad))
+    // CAD [x,y,z] -> GL [x, z, -y]; CAD rotation around +Y maps to GL rotation around -Z
+    const pCAD = attachKin.pivot_cad;
+    const piv = new THREE.Vector3(pCAD[0], pCAD[2], -pCAD[1]);
+    const aCAD = attachKin.bore_axis_cad;
+    const axis = new THREE.Vector3(aCAD[0], aCAD[2], -aCAD[1]).normalize();
+    const rad = -THREE.MathUtils.degToRad(deg);
+    const rotM = new THREE.Matrix4()
+      .makeTranslation(piv.x + dx, piv.y + dz, piv.z)
+      .multiply(new THREE.Matrix4().makeRotationZ(rad))
       .multiply(new THREE.Matrix4().makeTranslation(-piv.x, -piv.y, -piv.z));
     const movable = new Set(attachKin.movable_ids || []);
     for (const m of attachEntries) {{
@@ -1288,7 +1302,7 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
     e.target.textContent = attachPlaying ? "Pause" : "Play";
   }});
   document.getElementById("attach-reset").addEventListener("click", () => {{
-    attachVP.frameObject(attachVP.root, new THREE.Vector3(-0.9, -1.25, 0.75));
+    attachVP.frameObject(attachVP.root, new THREE.Vector3(-0.9, 0.75, 1.25));
   }});
   document.querySelectorAll("#attach-step-cards .step-card").forEach(card => {{
     card.addEventListener("click", () => {{
@@ -1338,7 +1352,7 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
     const grp = stlCache[m.id];
     grp.traverse(o => {{ if (o.isMesh) o.material.wireframe = stlWire; }});
     stlVP.root.add(grp);
-    stlVP.frameObject(grp, new THREE.Vector3(1.1, -1.2, 0.85));
+    stlVP.frameObject(grp, new THREE.Vector3(1.1, 0.85, 1.2));
     document.getElementById("vm-desc").textContent = `${{m.desc}} (${{m.file}})`;
     document.getElementById("vm-stats").textContent = `${{m.size}} · ${{m.volume}} · ${{m.triangles.toLocaleString()}} tris`;
   }}
@@ -1358,9 +1372,8 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
     e.target.classList.toggle("on", stlWire);
     stlVP.root.traverse(o => {{ if (o.isMesh) o.material.wireframe = stlWire; }});
   }});
-  document.getElementById("stl-reset").addEventListener("click", () => stlVP.frameObject(stlVP.root, new THREE.Vector3(1.1, -1.2, 0.85)));
+  document.getElementById("stl-reset").addEventListener("click", () => stlVP.frameObject(stlVP.root, new THREE.Vector3(1.1, 0.85, 1.2)));
 
-  // Animation loop
   let lastTs = performance.now();
   function animate(now) {{
     requestAnimationFrame(animate);
@@ -1385,6 +1398,7 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
     await selectCamModule("pupil_core_r08");
     await initAttachScene();
     populateStlSelect();
+    window.__GUIDE_READY = true;
     requestAnimationFrame(animate);
   }})();
 }})();
