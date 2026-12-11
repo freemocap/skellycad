@@ -91,4 +91,5 @@ Modular 5-camera capture enclosure built from 17 segments 2020 aluminum extrusio
 
 - **Recommended settings:** PETG or PLA+, `0.4 mm` nozzle, `0.2 mm` layer height, `4` perimeters, `25%` gyroid infill. Print `R061` arms flat on the saddle back; jaw prints flat with no supports.
 - **Clip pairing & nut traps:** Print **`3× r053-open-rail-clip.stl`** (open hook) for the snap-on cold shoes and **`8× r054-cable-clip.stl`** (tight `4.84 mm` throat) for cable retention — the tight cable clip will not accept the `R053` cold shoe. Test-fit M2.5 hex nuts into `R061` and `R053` pockets before mounting.
+- **Optional accessories (`designs/enclosure/exports/`):** Alternative `R066` 3 mm wall corner cap (`r066-enclosure-corner-cap.stl`), `R001` 95A TPU slip-on 2020 rail end stopper + fit ring (`r001-enclosure-tpu-end-stopper.stl`), and compact-drop `R061` saddle variant are maintained in `designs/enclosure/exports/`.
 - **Verification status:** Complete 17-rail assembly verified at `0.000 mm³` CAD interference across all 14 structural, saddle, camera, and LED checks; confirm physical print fit on one corner and saddle before batch-printing.
