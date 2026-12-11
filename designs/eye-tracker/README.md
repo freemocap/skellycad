@@ -18,7 +18,9 @@ shared FreeCAD targeting/mounting modules.
 
 - **Shared assembly, mount & targeting library:** [shared/README.md](shared/README.md)
 - **Camera catalog (Pupil Core R08 & OV9281):** [designs/cameras/README.md](../cameras/README.md)
-- **Mouse Monocular Product Guide & STLs:** [freemocap-monocular-rodent-eye-tracker](../../releases/eye-tracker/mouse/monocular/freemocap-monocular-rodent-eye-tracker/freemocap-monocular-rodent-eye-tracker.md)
+- **Mouse Monocular Product Guide & STLs:** [freemocap-monocular-rodent-eye-tracker](../../releases/eye-tracker/freemocap-monocular-rodent-eye-tracker/freemocap-monocular-rodent-eye-tracker.md)
+- **Rat Binocular (Dual-Eye R43) Print Pack:** [freemocap-binocular-rodent-eye-tracker](../../releases/eye-tracker/freemocap-binocular-rodent-eye-tracker/freemocap-binocular-rodent-eye-tracker.md)
+- **Rat Eye + World (W06) Print Pack:** [freemocap-eye-world-rodent-eye-tracker](../../releases/eye-tracker/freemocap-eye-world-rodent-eye-tracker/freemocap-eye-world-rodent-eye-tracker.md)
 - **Bill of Materials (mouse monocular reference):** [BOM.csv](BOM.csv)
 - **Assembly & selection guide:** [docs/assembly.md](docs/assembly.md)
 - **Cross-species studies (`r001`–`r020`):** [studies/README.md](studies/README.md)

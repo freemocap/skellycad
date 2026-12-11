@@ -6,7 +6,7 @@
 > **Page 2 Title:** Components & Baseplate Interface
 > **Page 3 Title:** Mounting, Alignment & Printing
 
-Tethered head-mounted monocular pupil tracker for freely behaving mice. Cement the baseplate to the skull; attach the camera carrier for recording sessions.
+Tethered head-mounted monocular pupil tracker for freely behaving mice. Cement the baseplate to the intact skull; attach the camera carrier for recording sessions.
 
 > **Files:** Open **[freemocap-monocular-rodent-eye-tracker.html](freemocap-monocular-rodent-eye-tracker.html)** for interactive 3D views, or **[freemocap-monocular-rodent-eye-tracker.pdf](freemocap-monocular-rodent-eye-tracker.pdf)** to print. Edit `freemocap-monocular-rodent-eye-tracker.md` and run `python build-freemocap-monocular-rodent-eye-tracker.py` to rebuild.
 
@@ -30,6 +30,11 @@ Tethered head-mounted monocular pupil tracker for freely behaving mice. Cement t
 | Retention hardware | 2× M2 × 3 mm brass heat-set insert, 2× M2 × 4 mm set screw (0.9 mm hex) |
 | Fixation | Dental cement on dorsal skull (no craniotomy) |
 | Fabrication | SLS PA12 Nylon (production); FDM PLA ~0.2 mm w/ supports (test print) |
+
+## Sample Data
+
+- **Eye camera view:** [animal-mouse-eye.mp4](https://shop.freemocap.org/sfn/animal-mouse-eye.mp4)
+- **External view (freely moving mouse):** [animal-mouse-external.mp4](https://shop.freemocap.org/sfn/animal-mouse-external.mp4)
 
 ## Technical Figures
 
@@ -79,11 +84,6 @@ Tethered head-mounted monocular pupil tracker for freely behaving mice. Cement t
 | B | B. Skull-Contoured | `stls/baseplate-contoured.stl` | 10.2 × 11.8 × 9.2 mm · Hardware installed |
 | C | C. Contoured Underside | `stls/baseplate-contoured.stl` | ~21.9 mm² contact area |
 
-## Sample Data
-
-- **Eye camera view:** [animal-mouse-eye.mp4](https://shop.freemocap.org/sfn/animal-mouse-eye.mp4)
-- **External view (freely moving mouse):** [animal-mouse-external.mp4](https://shop.freemocap.org/sfn/animal-mouse-external.mp4)
-
 ## Attach & Detach Steps
 
 | Step | Title | Action |
@@ -119,10 +119,10 @@ Tethered head-mounted monocular pupil tracker for freely behaving mice. Cement t
 
 - **Install inserts first:** Press M2 × 3 mm brass inserts flush into both Ø 2.9 × 3.25 mm bores (baseplate rear lug and carrier ball joint) before assembly.
 - **Cement baseplate:** Position `baseplate-contoured.stl` as in `skull-and-baseplate-reference.stl` (or trim `baseplate-uncut.stl`).
-- **Reference protocol:** UCLA Miniscope baseplating guide — https://miniscope.org/wiki/Guide/Surgery_and_baseplating
+- **Reference protocol:** Adapt surgery instructions from UCLA Miniscope baseplating guide — https://miniscope.org/wiki/Guide/Surgery_and_baseplating#Baseplating_procedure_(V4)
 
 ## 3D Printing Notes
 
-- **Print-in-place carrier:** `camera-carrier-and-holder.stl` contains two bodies (carrier + ball-joint holder); keep together and unmerged.
-- **Test prints (FDM):** PLA at ~0.2 mm layers with supports; keep supports clear of the ball joint and M2 bores.
+- **Print-in-place carrier:** `camera-carrier-and-holder.stl` contains two bodies (carrier + ball-joint holder) separated with a small internal gap.
+- **Test prints (FDM):** PLA at ~0.2 mm layers with supports; take care around the ball joint and M2 bores.
 - **Production:** SLS PA12 Nylon for joint clearance and insert retention.

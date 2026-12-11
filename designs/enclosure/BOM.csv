@@ -1,9 +1,19 @@
 item,qty,part_name,category,material_or_spec,mpn,supplier,notes
-1,1,Rail saddle arm — standard drop (R061),printed,PETG (0.2 mm layers; 4 perimeters),N/A,Self-printed,exports/r061-enclosure-rail-saddle-standard-arm.stl
-2,1,Rail saddle swing jaw — standard (R061),printed,PETG (0.2 mm layers; 4 perimeters),N/A,Self-printed,exports/r061-enclosure-rail-saddle-standard-jaw.stl
-3,1,Rail saddle arm — compact drop (R061 optional),printed,PETG (0.2 mm layers; 4 perimeters),N/A,Self-printed,exports/r061-enclosure-rail-saddle-compact-arm.stl
-4,1,Rail saddle swing jaw — compact (R061 optional),printed,PETG (0.2 mm layers; 4 perimeters),N/A,Self-printed,exports/r061-enclosure-rail-saddle-compact-jaw.stl
-5,1,Corner cap — 3 mm wall (R066),printed,PETG (0.2 mm layers; 4 perimeters),N/A,Self-printed,exports/r066-enclosure-corner-cap.stl; print 8 per cube frame
-6,12,2020 T-slotted aluminum extrusion (500 mm),stock,20 x 20 mm metric 4-slot extrusion cut to 500 mm,20-2020,80/20 Inc. or equivalent,Primary 500 mm clear starter frame rails
-7,1,M2.5 / M3 / M5 stainless fasteners and 2020 T-nuts,fastener,Assorted socket head cap screws and 20-series T-nuts,N/A,Standard fastener supplier,Exact fastener lengths depend on chosen corner/saddle family revision
-8,5,AR0234 camera module with 2.8 mm lens and cold-shoe foot,cots,USB machine-vision camera,N/A,COTS camera supplier,Mating cameras studied in optics/studies/r007 and r008
+1,17,2020 T-slotted aluminum extrusion (500 mm),stock,20 x 20 mm metric 4-slot extrusion cut to 500 mm (uncut),20-2020,80/20 Inc. or equivalent,12 outer cube + 4 midrails + 1 offset top crossbar
+2,8,3-Way 6-Screw Corner Bracket,printed,PETG or PLA+ (0.2 mm layers; 4 perimeters; 25% gyroid),N/A,Self-printed,releases/enclosure/freemocap-camera-cube-enclosure/stls/corner-3way-6screw.stl
+3,8,Outer Corner Bumper Cap (Concept),printed,PETG or PLA+ (0.2 mm layers; 4 perimeters),N/A,Self-printed,releases/enclosure/freemocap-camera-cube-enclosure/stls/corner-outer-cap-concept.stl (alternative: exports/r066-enclosure-corner-cap.stl)
+4,4,R057 Sliding Midrail Corner,printed,PETG or PLA+ (0.2 mm layers; 4 perimeters; 25% gyroid),N/A,Self-printed,releases/enclosure/freemocap-camera-cube-enclosure/stls/r057-midrail-corner.stl
+5,2,R060 Crossbar Double-T Wrap,printed,PETG or PLA+ (0.2 mm layers; 4 perimeters; 25% gyroid),N/A,Self-printed,releases/enclosure/freemocap-camera-cube-enclosure/stls/r060-crossbar-wrap.stl
+6,5,R061 Rail Saddle Arm — standard drop (51 mm),printed,PETG or PLA+ (0.2 mm layers; 4 perimeters; 25% gyroid),N/A,Self-printed,exports/r061-enclosure-rail-saddle-standard-arm.stl (4x midrails + 1x upright top crossbar)
+7,5,R061 Hinged Saddle Jaw — standard,printed,PETG or PLA+ (0.2 mm layers; 4 perimeters; 25% gyroid),N/A,Self-printed,exports/r061-enclosure-rail-saddle-standard-jaw.stl
+8,3,R053 Snap-On Cold Shoe,printed,PETG or PLA+ (0.2 mm layers; 4 perimeters),N/A,Self-printed,releases/enclosure/freemocap-camera-cube-enclosure/stls/r053-snap-shoe.stl (for LED packs)
+9,3,R053 Open-Loop Rail Clip (for Cold Shoe),printed,PETG or PLA+ (0.2 mm layers; 4 perimeters),N/A,Self-printed,releases/enclosure/freemocap-camera-cube-enclosure/stls/r053-open-rail-clip.stl (pairs with R053 snap shoe)
+10,8,R054 Tight Cable Clip (4.84 mm Throat),printed,PETG or PLA+ (0.2 mm layers; 4 perimeters),N/A,Self-printed,releases/enclosure/freemocap-camera-cube-enclosure/stls/r054-cable-clip.stl (USB3 harness routing)
+11,78,M5 x 8 mm socket head cap screw + 2020 T-nut,fastener,Stainless steel M5x8 + 20-series drop-in/slide-in T-nuts,N/A,Standard fastener supplier,48x corners + 24x R057 midrails + 6x R060 top crossbar (no end-tapping required)
+12,28,M2.5 x 25 mm socket head cap screw,fastener,Stainless steel M2.5x25 SHCS,N/A,Standard fastener supplier,5x R061 saddles + 3x R053 snap shoes
+13,38,M2.5 hex nut,fastener,Stainless steel M2.5 hex nut (DIN 934),N/A,Standard fastener supplier,Captive pockets in R061 jaws/arms and R053 cold shoes
+14,5,AR0234 USB3.0 camera + 2.8-12 mm CS varifocal lens + mini cold-shoe ball head,cots,USB3.0 global-shutter AR0234 camera + 1/4-20 cold-shoe ball head,N/A,COTS camera supplier,Representative model; final camera/lens selected per order
+15,3,Compact LED light pack (cold-shoe mount),cots,Cold-shoe LED light panel,N/A,COTS lighting supplier,Mounted on top perimeter rails via R053 snap shoes angled 42 deg inward
+16,1,R061 Rail Saddle Arm & Jaw — compact drop (optional),printed,PETG (0.2 mm layers; 4 perimeters),N/A,Self-printed,Optional low-profile variant: exports/r061-enclosure-rail-saddle-compact-arm.stl & jaw
+17,1,R066 Corner Cap — 3 mm wall (optional candidate),printed,PETG (0.2 mm layers; 4 perimeters),N/A,Self-printed,Optional study candidate: exports/r066-enclosure-corner-cap.stl
+18,2,R001 TPU Cane-Tip 2020 End Stopper (optional accessory),printed,95A TPU (0.2 mm layers; 4 walls; 15-20% gyroid; no supports),N/A,Self-printed,Optional rail bumper boot: exports/r001-enclosure-tpu-end-stopper.stl (test with fit ring first)

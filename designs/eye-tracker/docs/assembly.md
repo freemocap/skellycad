@@ -10,12 +10,16 @@ parts together — especially captive print-in-place holders and matched PCB cap
 
 - **Mouse monocular (selected R19 + Product Guide):** See the complete
   illustrated build, attach/detach, and focus guide at
-  [releases/eye-tracker/mouse/monocular/freemocap-monocular-rodent-eye-tracker/freemocap-monocular-rodent-eye-tracker.md](../../../releases/eye-tracker/mouse/monocular/freemocap-monocular-rodent-eye-tracker/freemocap-monocular-rodent-eye-tracker.md)
-  and its [PDF packet](../../../releases/eye-tracker/mouse/monocular/freemocap-monocular-rodent-eye-tracker/freemocap-monocular-rodent-eye-tracker.pdf).
-- **Rat binocular (R43 review) and eye + world (W06 review):** See
-  [rat/README.md](../rat/README.md) and the corrected captive print-in-place
-  trial package at
-  [releases/eye-tracker/rat/eye-world/w006/print-in-place-v2/](../../../releases/eye-tracker/rat/eye-world/w006/print-in-place-v2/).
+  [releases/eye-tracker/freemocap-monocular-rodent-eye-tracker/freemocap-monocular-rodent-eye-tracker.md](../../../releases/eye-tracker/freemocap-monocular-rodent-eye-tracker/freemocap-monocular-rodent-eye-tracker.md)
+  and its [PDF packet](../../../releases/eye-tracker/freemocap-monocular-rodent-eye-tracker/freemocap-monocular-rodent-eye-tracker.pdf).
+- **Rat binocular dual-eye (R43 review):** See
+  [rat/variants/binocular/README.md](../rat/variants/binocular/README.md) and the
+  validated captive print-in-place pack at
+  [releases/eye-tracker/freemocap-binocular-rodent-eye-tracker/freemocap-binocular-rodent-eye-tracker.md](../../../releases/eye-tracker/freemocap-binocular-rodent-eye-tracker/freemocap-binocular-rodent-eye-tracker.md).
+- **Rat eye + world (W06 review):** See
+  [rat/variants/eye-world/README.md](../rat/variants/eye-world/README.md) and the
+  corrected captive print-in-place pack at
+  [releases/eye-tracker/freemocap-eye-world-rodent-eye-tracker/freemocap-eye-world-rodent-eye-tracker.md](../../../releases/eye-tracker/freemocap-eye-world-rodent-eye-tracker/freemocap-eye-world-rodent-eye-tracker.md).
 - **Marmoset and human:** Reference anatomy and placeholders only; no complete
   assembly selected.
 

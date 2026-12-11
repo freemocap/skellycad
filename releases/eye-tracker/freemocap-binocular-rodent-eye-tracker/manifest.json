@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "slug": "freemocap-binocular-rodent-eye-tracker",
+  "name": "FreeMoCap Binocular Rodent Eye Tracker (Dual-Eye, Rat R43)",
+  "category": "eye-tracking",
+  "variant": "binocular-dual-eye",
+  "species": ["rat"],
+  "release_status": "review-candidate",
+  "guide_status": "print-pack-only",
+  "source_project": "designs/eye-tracker",
+  "source_revision": "ET-RAT-LOWERED-CAMERAS-R43",
+  "source_checkpoint": "designs/eye-tracker/rat/variants/binocular/checkpoints/r043-lowered-cameras/ET-RAT-LOWERED-CAMERAS-R43.FCStd",
+  "source_sha256": "25a7167c54f47cdbb681aa3eefd4388bed8fd0cb812d4e657177873d73a17447",
+  "validation": {
+    "geometry": "passed",
+    "physical_fit": "untested"
+  },
+  "entry_markdown": "freemocap-binocular-rodent-eye-tracker.md",
+  "interactive_html": null,
+  "printable_pdf": null,
+  "stls_dir": "stls/"
+}

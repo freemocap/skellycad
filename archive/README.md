@@ -15,6 +15,11 @@ attachments so nothing useful is lost while active `designs/`, `docs/`, and
 | [migrations/](migrations/README.md) | Original playground import archive (`playground-artifacts.zip`) and 2026-10-31 cleanup retention volumes (`repo-cleanup-2026-10-31/`) | ~10 GB of frozen Git LFS replay archives; separated from living `docs/`. |
 | [docs/](docs/) | Historical organization proposals (`repository-organization.md`, `2026-11-10-model-organization-proposal.md`) | Superseded by [docs/oshwa-standard.md](../docs/oshwa-standard.md). |
 | [tools/camera-packaging/](tools/camera-packaging/) | One-off OV9281/Pupil board chip, interlock, and thickness packaging scripts | Historical camera study scripts; kept out of core `tools/cad/`. |
+| [tools/clear-writing-v1/](tools/clear-writing-v1/) | Preserved technical-writing skill bundle (`clear-writing-v1.zip`) | Tooling bundle; skills live under `.agents/skills/`, kept out of hardware `releases/`. |
+| [releases/anatomy-prints/](releases/anatomy-prints/) | Multi-color Snapmaker U1 animal/skull print iterations (`four-model-project/`, `full-body/`, `mouse-r023/`) | Internal anatomical print models and reference atlas derivatives; separated from external hardware `releases/`. |
+| [releases/skull-stands/](releases/skull-stands/) | Historical skull display stand print packets (`r001`–`r008`) | Active `r008` exports live in `designs/skull-stands/exports/`; kept out of product `releases/`. |
+| [releases/charuco-frame/](releases/charuco-frame/) | Historical ChArUco board frame fit-test kits (`r002`–`r004`) | Active `r004` exports live in `designs/charuco-frame/exports/`; kept out of product `releases/`. |
+| [releases/rat-w06-print-in-place-v2-raw/](releases/rat-w06-print-in-place-v2-raw/) | Raw pre-standardization Rat W06 print-in-place staging files (`.FCStd`, legacy `.zip`) | Superseded by the clean release package at `releases/eye-tracker/freemocap-eye-world-rodent-eye-tracker/`. |
 | [attachments/](attachments/) | Five supplied `.jpg` images originally stored in root `.codex-attachments/` and `.codex-remote-attachments/` | Preserved out of hidden tool-specific root folders. |
 
 ## Replaying archived builders

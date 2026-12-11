@@ -59,10 +59,12 @@ def extract_md_links(text: str) -> list[str]:
 
 
 def check_root_and_docs_hygiene(root: Path, errors: list[str], warnings: list[str]) -> None:
-    # 1. No committed agent drop folders at root
+    # 1. No committed agent drop or scratch folders at root
     for bad in ('.codex-attachments', '.codex-remote-attachments'):
         if (root / bad).exists():
             errors.append(f'Root hygiene: move tool-specific folder `{bad}` into `archive/attachments/`')
+    if (root / '.scratch').exists():
+        errors.append('Root hygiene: move scratch outputs from `.scratch/` into `generated/`')
 
     # 2. Multi-layer OSHWA licenses present
     for req in (
@@ -323,17 +325,101 @@ def check_maintained_markdown(root: Path, errors: list[str]) -> int:
     return checked_links
 
 
-def check_releases_index(root: Path, errors: list[str]) -> None:
+ALLOWED_RELEASE_STATUS = {'selected', 'review-candidate', 'prototype', 'verified'}
+
+
+def check_releases_index(root: Path, errors: list[str]) -> int:
     rel_dir = root / 'releases'
     readme = rel_dir / 'README.md'
     if not readme.is_file():
         errors.append('Missing `releases/README.md`')
-        return
+        return 0
     text = readme.read_text(encoding='utf-8')
-    for child in sorted(rel_dir.iterdir(), key=lambda p: p.name):
-        if child.is_dir() and not child.name.startswith('.'):
-            if child.name not in text:
-                errors.append(f'Unindexed release directory: `releases/{child.name}` is not mentioned in `releases/README.md`')
+    verified_products = 0
+
+    # Release-wide hygiene: no __pycache__, no .pyc, no duplicate -share copies, no empty dirs
+    for p in sorted(rel_dir.rglob('*')):
+        rel_p = p.relative_to(root).as_posix()
+        if p.is_dir():
+            if p.name == '__pycache__':
+                errors.append(f'Release hygiene: remove bytecode folder `{rel_p}`')
+                continue
+            if p.name.endswith('-share'):
+                errors.append(f'Release hygiene: remove duplicate share folder `{rel_p}`')
+            if not any(p.iterdir()):
+                errors.append(f'Release hygiene: remove empty directory `{rel_p}`')
+        elif p.is_file():
+            if p.suffix.lower() == '.pyc':
+                errors.append(f'Release hygiene: remove compiled file `{rel_p}`')
+            if p.name.endswith('-share.zip'):
+                errors.append(f'Release hygiene: use a single canonical `<slug>.zip` instead of `{rel_p}`')
+
+    for category_dir in sorted(rel_dir.iterdir(), key=lambda p: p.name):
+        if not category_dir.is_dir() or category_dir.name.startswith('.'):
+            continue
+        if category_dir.name not in text:
+            errors.append(
+                f'Unindexed release directory: `releases/{category_dir.name}` is not mentioned in `releases/README.md`'
+            )
+
+        for product_dir in sorted(category_dir.iterdir(), key=lambda p: p.name):
+            if not product_dir.is_dir() or product_dir.name.startswith('.') or product_dir.name == '__pycache__':
+                continue
+            rel_prod = product_dir.relative_to(root).as_posix()
+            if product_dir.name not in text:
+                errors.append(f'Unindexed release product: `{rel_prod}` is not mentioned in `releases/README.md`')
+
+            mpath = product_dir / 'manifest.json'
+            if not mpath.is_file():
+                errors.append(f'{rel_prod}: missing required release manifest `manifest.json`')
+                continue
+            try:
+                m = json.loads(mpath.read_text(encoding='utf-8'))
+            except Exception as exc:
+                errors.append(f'{rel_prod}/manifest.json: invalid JSON ({exc})')
+                continue
+
+            for req in ('schema_version', 'slug', 'name', 'category', 'release_status', 'source_project', 'entry_markdown', 'stls_dir'):
+                if req not in m:
+                    errors.append(f'{rel_prod}/manifest.json: missing required field `{req}`')
+
+            if m.get('slug') != product_dir.name:
+                errors.append(
+                    f"{rel_prod}/manifest.json: `slug` ({m.get('slug')!r}) must match folder name `{product_dir.name}`"
+                )
+            if m.get('release_status') not in ALLOWED_RELEASE_STATUS:
+                errors.append(
+                    f"{rel_prod}/manifest.json: invalid release_status `{m.get('release_status')}`"
+                )
+            src_proj = m.get('source_project')
+            if src_proj and not (root / src_proj).is_dir():
+                errors.append(f'{rel_prod}/manifest.json: missing source_project `{src_proj}`')
+
+            for fkey in ('entry_markdown', 'interactive_html', 'printable_pdf'):
+                fval = m.get(fkey)
+                if fval:
+                    if not (product_dir / fval).is_file():
+                        errors.append(f'{rel_prod}/manifest.json: missing {fkey} `{fval}`')
+            stls_dir = m.get('stls_dir')
+            if stls_dir and not (product_dir / stls_dir).is_dir():
+                errors.append(f'{rel_prod}/manifest.json: missing stls_dir `{stls_dir}`')
+
+            ckpt = m.get('source_checkpoint')
+            ckpt_sha = m.get('source_sha256')
+            if ckpt:
+                ckpt_path = (root / ckpt).resolve()
+                if not ckpt_path.is_file():
+                    errors.append(f'{rel_prod}/manifest.json: missing source_checkpoint `{ckpt}`')
+                elif ckpt_sha:
+                    actual = sha256_file(ckpt_path)
+                    if actual != ckpt_sha:
+                        errors.append(
+                            f'{rel_prod}/manifest.json: source_checkpoint SHA-256 mismatch for `{ckpt}`'
+                        )
+
+            verified_products += 1
+
+    return verified_products
 
 
 def check_manifests(root: Path, errors: list[str]) -> int:
@@ -438,7 +524,7 @@ def run_audit(root: Path = ROOT, check_bib: bool = True) -> dict:
     scorecards = check_projects(root, errors, warnings)
     studies_checked = check_studies(root, errors, warnings)
     links_checked = check_maintained_markdown(root, errors)
-    check_releases_index(root, errors)
+    releases_checked = check_releases_index(root, errors)
     manifests_checked = check_manifests(root, errors)
     check_catalog_freshness(root, errors)
     bib_count = check_citations(root, errors) if check_bib else 0
@@ -449,6 +535,7 @@ def run_audit(root: Path = ROOT, check_bib: bool = True) -> dict:
         'warnings': warnings,
         'summary': {
             'projects': len(scorecards),
+            'releases': releases_checked,
             'studies_checked': studies_checked,
             'links_checked': links_checked,
             'checkpoint_assets_verified': manifests_checked,
@@ -476,7 +563,7 @@ def main(argv: list[str] | None = None) -> int:
     s = result['summary']
     print('=== SkellyCAD OSHWA & Repository Audit ===')
     print(
-        f"Projects: {s['projects']} | Studies: {s['studies_checked']} | "
+        f"Projects: {s['projects']} | Releases: {s['releases']} | Studies: {s['studies_checked']} | "
         f"Links: {s['links_checked']} | Checkpoints: {s['checkpoint_assets_verified']} | "
         f"References: {s['references_verified']}"
     )

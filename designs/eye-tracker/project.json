@@ -27,7 +27,7 @@
   },
   "paths": {
     "source": "shared/",
-    "exports": "../../releases/eye-tracker/mouse/monocular/freemocap-monocular-rodent-eye-tracker/stls/",
+    "exports": "../../releases/eye-tracker/freemocap-monocular-rodent-eye-tracker/stls/",
     "bom": "BOM.csv",
     "assembly_guide": "docs/assembly.md",
     "hero_image": "docs/images/hero.png"

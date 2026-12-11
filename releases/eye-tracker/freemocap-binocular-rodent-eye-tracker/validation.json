@@ -1,0 +1,65 @@
+{
+  "revision": "RAT R43",
+  "units": "mm",
+  "source_checkpoint": "designs/eye-tracker/rat/variants/binocular/checkpoints/r043-lowered-cameras/ET-RAT-LOWERED-CAMERAS-R43.FCStd",
+  "source_sha256": "25a7167c54f47cdbb681aa3eefd4388bed8fd0cb812d4e657177873d73a17447",
+  "geometry_changes": "Rigid print placement only",
+  "clips_flat": true,
+  "physical_strength_verified": false,
+  "files": {
+    "RAT-R43-carrier-holders-and-clips.stl": {
+      "sha256": "81393216e6237f4dafdfe653a5b76428e49d5896fb849b72e15aab9f27cb759b",
+      "closed": true,
+      "self_intersections": false,
+      "shells": 5
+    },
+    "RAT-R43-carrier-and-two-holders.stl": {
+      "sha256": "e66ce3269f21ac6f44e9aedeb0a784fa3170732b5c6be7d2db105d278117f8b4",
+      "closed": true,
+      "self_intersections": false,
+      "shells": 3
+    },
+    "RAT-R43-separate-baseplate.stl": {
+      "sha256": "322cd6b9c64e62612fed71bbca39c1ee4615f8b7e15cc5e6cedb71b1a8d951e8",
+      "closed": true,
+      "self_intersections": false,
+      "shells": 1
+    },
+    "RAT-R43-carrier.stl": {
+      "sha256": "adafd4070130e9b6be07bc9737c9f5a6c0a7866d984201e1abad34861e1f6cfc",
+      "closed": true,
+      "self_intersections": false,
+      "shells": 1
+    },
+    "RAT-R43-rightholder.stl": {
+      "sha256": "d6038b83e3303f5add34454c7a63a7b6e6331acac194344bf7f35bbeb577e54f",
+      "closed": true,
+      "self_intersections": false,
+      "shells": 1
+    },
+    "RAT-R43-leftholder.stl": {
+      "sha256": "3922e950b572db6b8419784400f8efc919b27f2a130d0bf7a2b899dacb7a5888",
+      "closed": true,
+      "self_intersections": false,
+      "shells": 1
+    },
+    "RAT-R43-rightclip.stl": {
+      "sha256": "d125af0c07408ef5a24238c4e2c8d469a8d2565968d25e7ffa2791406e58a005",
+      "closed": true,
+      "self_intersections": false,
+      "shells": 1
+    },
+    "RAT-R43-leftclip.stl": {
+      "sha256": "dcca305b609ce77d00459da040207139012715ab94b91e72127c9d9f72380928",
+      "closed": true,
+      "self_intersections": false,
+      "shells": 1
+    }
+  },
+  "layout_dimensions_mm": [
+    101.06072462688016,
+    37.926944020997084,
+    20.895218178440636
+  ],
+  "native_sha256": "d0978ba5774c26032dc44106437999a9b041cf80205fd39b921ceaa79d95dbee"
+}

@@ -1,5 +1,5 @@
 item,qty,part_name,category,material_or_spec,mpn,supplier,notes
-1,1,Contoured mouse skull baseplate (or uncut variant),printed,Resin or high-resolution FDM (0.1 mm layers),N/A,Self-printed,releases/eye-tracker/mouse/monocular/freemocap-monocular-rodent-eye-tracker/stls/baseplate-contoured.stl
+1,1,Contoured mouse skull baseplate (or uncut variant),printed,Resin or high-resolution FDM (0.1 mm layers),N/A,Self-printed,releases/eye-tracker/freemocap-monocular-rodent-eye-tracker/stls/baseplate-contoured.stl
 2,1,Camera carrier and captive holder,printed,Resin or fine FDM (matched parts — keep together),N/A,Self-printed,stls/camera-carrier-and-holder.stl
 3,1,PCB matching cap,printed,Resin or fine FDM,N/A,Self-printed,stls/pcb-cap.stl
 4,1,Sensor clip,printed,Resin or fine FDM,N/A,Self-printed,stls/sensor-clip.stl

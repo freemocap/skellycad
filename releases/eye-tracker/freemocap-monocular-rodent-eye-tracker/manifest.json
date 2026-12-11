@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "slug": "freemocap-monocular-rodent-eye-tracker",
+  "name": "FreeMoCap Monocular Rodent Eye Tracker",
+  "category": "eye-tracking",
+  "variant": "monocular",
+  "species": ["mouse"],
+  "release_status": "selected",
+  "guide_status": "full-interactive-v1",
+  "source_project": "designs/eye-tracker",
+  "source_revision": "ET-MOUSE-RAISED-TARGET-R19",
+  "source_checkpoint": "designs/eye-tracker/mouse/variants/monocular/checkpoints/r019-raised-target/ET-MOUSE-RAISED-TARGET-R19.FCStd",
+  "source_sha256": "05a11e2a9a0f8900cf22ad114194bc200bb6950e501fa8e4d8d163543ab0ea9c",
+  "validation": {
+    "geometry": "passed",
+    "physical_fit": "partial"
+  },
+  "entry_markdown": "freemocap-monocular-rodent-eye-tracker.md",
+  "interactive_html": "freemocap-monocular-rodent-eye-tracker.html",
+  "printable_pdf": "freemocap-monocular-rodent-eye-tracker.pdf",
+  "stls_dir": "stls/"
+}

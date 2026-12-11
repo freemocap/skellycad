@@ -122,6 +122,43 @@ class TestAuditAndScaffolding(unittest.TestCase):
             self.assertEqual(s1.name, 'r001-first-trial')
             self.assertEqual(s2.name, 'r002-second-trial')
 
+    def test_release_manifest_and_hygiene_checks(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = _make_minimal_repo(Path(td))
+            prod = root / 'releases' / 'demo' / 'demo-release'
+            (prod / 'stls').mkdir(parents=True)
+            (prod / 'stls' / 'part.stl').write_bytes(b'stl')
+            (prod / 'demo-release.md').write_text('# Demo Release\n', encoding='utf-8')
+            (prod / 'manifest.json').write_text(json.dumps({
+                'schema_version': '1.0',
+                'slug': 'demo-release',
+                'name': 'Demo Release',
+                'category': 'demo',
+                'release_status': 'prototype',
+                'source_project': 'designs/demo-part',
+                'entry_markdown': 'demo-release.md',
+                'interactive_html': None,
+                'printable_pdf': None,
+                'stls_dir': 'stls/',
+            }, indent=2), encoding='utf-8')
+            (root / 'releases' / 'README.md').write_text(
+                '# Releases\n- [Demo](demo/demo-release/demo-release.md)\n', encoding='utf-8'
+            )
+            res = audit.run_audit(root, check_bib=False)
+            self.assertTrue(res['passed'], res['errors'])
+            self.assertEqual(res['summary']['releases'], 1)
+
+            # Inject forbidden release clutter and verify auditor catches it
+            (prod / '__pycache__').mkdir()
+            (prod / '__pycache__' / 'x.pyc').write_bytes(b'x')
+            (root / 'releases' / 'demo' / 'demo-release-share.zip').write_bytes(b'zip')
+            (root / '.scratch').mkdir()
+            res2 = audit.run_audit(root, check_bib=False)
+            self.assertFalse(res2['passed'])
+            self.assertTrue(any('__pycache__' in e for e in res2['errors']))
+            self.assertTrue(any('-share.zip' in e for e in res2['errors']))
+            self.assertTrue(any('.scratch/' in e for e in res2['errors']))
+
 
 if __name__ == '__main__':
     unittest.main()

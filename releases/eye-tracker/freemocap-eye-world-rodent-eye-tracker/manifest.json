@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "slug": "freemocap-eye-world-rodent-eye-tracker",
+  "name": "FreeMoCap Eye + World Rodent Eye Tracker (Rat W06)",
+  "category": "eye-tracking",
+  "variant": "binocular-eye-world",
+  "species": ["rat"],
+  "release_status": "review-candidate",
+  "guide_status": "print-pack-only",
+  "source_project": "designs/eye-tracker",
+  "source_revision": "ET-RAT-EYE-WORLD-PRINT-W06",
+  "source_checkpoint": "designs/eye-tracker/rat/variants/eye-world/checkpoints/w006-eye-world-print/RAT-eye-world-W06.FCStd",
+  "source_sha256": "9399f230558d20e3428f8529b61012c8c0f68f68749f43084593f68a9f06435f",
+  "validation": {
+    "geometry": "passed",
+    "physical_fit": "untested"
+  },
+  "entry_markdown": "freemocap-eye-world-rodent-eye-tracker.md",
+  "interactive_html": null,
+  "printable_pdf": null,
+  "stls_dir": "stls/"
+}

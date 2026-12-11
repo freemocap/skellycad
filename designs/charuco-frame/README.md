@@ -15,7 +15,7 @@ push-through side tacks for 4 mm Coroplast ChArUco calibration boards.
 
 - **Editable parametric source:** [src/build_r004.py](src/build_r004.py) · [src/preview_r004.py](src/preview_r004.py) · [open_r004.FCMacro](open_r004.FCMacro)
 - **Manufacturing & native exports (R004):** [exports/](exports/) (`charuco-frame-r004-test-kit.FCStd` + 5 test-kit STLs)
-- **Portable test-print packet:** [releases/charuco-frame/r004-test-kit/README.md](../../releases/charuco-frame/r004-test-kit/README.md)
+- **Archived fit-test packets (R002–R004):** [archive/releases/charuco-frame/r004-test-kit/README.md](../../archive/releases/charuco-frame/r004-test-kit/README.md)
 - **Bill of Materials:** [BOM.csv](BOM.csv)
 - **Build & assembly guide:** [docs/assembly.md](docs/assembly.md)
 - **Revision history (R001–R003):** [history/README.md](history/README.md)

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "slug": "freemocap-camera-cube-enclosure",
+  "name": "FreeMoCap Camera Cube Enclosure",
+  "category": "body-tracking",
+  "species": ["mouse", "rat"],
+  "release_status": "prototype",
+  "guide_status": "full-interactive-v2",
+  "source_project": "designs/enclosure",
+  "source_revision": "cube-17rail (R061 / R057 / R060 / R053 / R054)",
+  "source_checkpoint": null,
+  "source_sha256": null,
+  "validation": {
+    "geometry": "passed",
+    "cad_interference_mm3": 0.0,
+    "physical_fit": "untested"
+  },
+  "entry_markdown": "freemocap-camera-cube-enclosure.md",
+  "interactive_html": "freemocap-camera-cube-enclosure.html",
+  "printable_pdf": "freemocap-camera-cube-enclosure.pdf",
+  "stls_dir": "stls/"
+}

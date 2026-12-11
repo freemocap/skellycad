@@ -3,6 +3,7 @@
 No accepted complete assembly selected. **R43** is the current review candidate; physical fit is unverified.
 
 - [Source](src) contains the retained implementation for this configuration.
+- [Validated captive print-in-place release pack (R43)](../../../../../releases/eye-tracker/freemocap-binocular-rodent-eye-tracker/freemocap-binocular-rodent-eye-tracker.md).
 - [Historical R38 print study; not a matched R43 package](history/print-layouts/r038-print/README.md).
 - [Native complete assembly](checkpoints/r043-lowered-cameras/ET-RAT-LOWERED-CAMERAS-R43.FCStd) · [Selection/review record](review-model.json).
 

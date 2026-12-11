@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "id": "enclosure",
   "name": "Capture Enclosure Hardware",
-  "summary": "Modular 2020 aluminum extrusion capture frame, printed corner joints, hinged camera rail saddles, cold-shoe hangers, and optical layout studies.",
+  "summary": "Modular 17-rail 5-camera 2020 aluminum extrusion capture cube, printed corner joints, hinged camera rail saddles, cold-shoe LED mounts, cable clips, and optical layout studies.",
   "status": "prototype",
   "oshwa": {
     "tier": "ready",
@@ -13,13 +13,14 @@
       "documentation": "CC-BY-SA-4.0"
     },
     "non_open_or_mating_components": [
-      "2020 T-slotted metric aluminum extrusion stock, 500 mm lengths (COTS framing)",
-      "M2.5 / M3 / M5 fasteners and T-nuts (COTS hardware)",
-      "AR0234 USB cameras and cold-shoe adapters (COTS mating cameras)"
+      "17x 2020 T-slotted metric aluminum extrusion stock, 500 mm uncut lengths (COTS framing)",
+      "M5x8 screws with 2020 T-nuts and M2.5x25 screws with M2.5 hex nuts (COTS fasteners)",
+      "5x AR0234 USB3.0 cameras with 2.8-12 mm CS varifocal lenses and mini cold-shoe ball heads (COTS mating cameras)",
+      "3x cold-shoe LED lighting packs (COTS mating lighting)"
     ]
   },
   "selected_revision": null,
-  "review_candidate": "r061-rail-saddle / r066-corner-cap",
+  "review_candidate": "cube-17rail (R061 / R057 / R060 / R053 / R054) + optional R066 / R001",
   "validation": {
     "geometry": "passed",
     "electrical": "not-applicable",

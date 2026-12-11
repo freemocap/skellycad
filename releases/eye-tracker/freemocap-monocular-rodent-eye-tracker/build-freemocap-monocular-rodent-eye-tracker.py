@@ -13,21 +13,34 @@ Optional flags:
 from __future__ import annotations
 
 import argparse
-import base64
 import html
 import json
-import os
-import re
-import shutil
-import struct
-import subprocess
-import tempfile
-import zipfile
-import zlib
-from collections import defaultdict
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+REPO_ROOT = ROOT.parents[2]
+TOOLS_DIR = REPO_ROOT / "tools"
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+
+from guides.markdown_parser import (
+    extract_bom_note,
+    inline_md,
+    parse_bullets,
+    parse_figures,
+    parse_sections_and_meta,
+    parse_table,
+)
+from guides.mesh_packer import (
+    embed_image as _embed_image_from,
+    pack_submesh,
+    read_binary_stl,
+    rotate_tris,
+    split_loose_components,
+)
+from guides.packaging import build_pdf as _build_pdf, build_zip as _build_zip
+
 SLUG = "freemocap-monocular-rodent-eye-tracker"
 README_PATH = ROOT / f"{SLUG}.md"
 HTML_PATH = ROOT / f"{SLUG}.html"
@@ -36,116 +49,13 @@ ZIP_PATH = ROOT.parent / f"{SLUG}.zip"
 HERO_SCENE_PATH = ROOT / "viewer" / "hero-scene.json"
 
 
-# ---------------------------------------------------------------------------
-# Lightweight Markdown parser tailored to README.md (stdlib only)
-# ---------------------------------------------------------------------------
-
-def inline_md(text: str) -> str:
-    """Convert inline **bold**, *italic*, `code`, [label](url), and bare URLs to safe HTML."""
-    s = html.escape(text.strip())
-    code_slots: list[str] = []
-
-    def _stash_code(m: re.Match[str]) -> str:
-        code_slots.append(f'<span class="mono">{m.group(1)}</span>')
-        return f"\x00CODE{len(code_slots) - 1}\x00"
-
-    s = re.sub(r"`([^`]+)`", _stash_code, s)
-    s = re.sub(
-        r"\[([^\]]+)\]\((https?://[^)]+)\)",
-        r'<a href="\2" target="_blank" rel="noopener">\1</a>',
-        s,
-    )
-    s = re.sub(
-        r'(?<!href=")(https?://[^\s<]+)',
-        r'<a href="\1" class="mono" target="_blank" rel="noopener">\1</a>',
-        s,
-    )
-    s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
-    s = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", s)
-
-    for idx, snippet in enumerate(code_slots):
-        s = s.replace(f"\x00CODE{idx}\x00", snippet)
-    return s
-
-
-def parse_table(lines: list[str]) -> list[list[str]]:
-    rows: list[list[str]] = []
-    for line in lines:
-        s = line.strip()
-        if not s.startswith("|"):
-            continue
-        cells = [c.strip() for c in s.strip("|").split("|")]
-        if all(re.fullmatch(r":?-{2,}:?", c) for c in cells):
-            continue
-        rows.append(cells)
-    return rows[1:] if len(rows) > 1 else []
-
-
-def parse_bullets(lines: list[str]) -> list[str]:
-    return [line.strip()[2:].strip() for line in lines if line.strip().startswith("- ")]
-
-
-def parse_kv_bullets(lines: list[str]) -> dict[str, str]:
-    out: dict[str, str] = {}
-    for item in parse_bullets(lines):
-        m = re.match(r"^\*\*([^*]+):\*\*\s*(.+)$", item)
-        if m:
-            out[m.group(1).strip()] = m.group(2).strip().strip("`")
-    return out
-
-
 def parse_readme(md_text: str) -> dict:
-    lines = md_text.splitlines()
-    title = "Monocular Mouse Eye Tracker"
-    meta: dict[str, str] = {}
-    lead_lines: list[str] = []
-    sections: dict[str, list[str]] = {}
-    current_h2: str | None = None
-
-    for line in lines:
-        if line.startswith("# ") and current_h2 is None:
-            title = line[2:].strip()
-            continue
-        if line.startswith("## "):
-            current_h2 = line[3:].strip()
-            sections[current_h2] = []
-            continue
-        if current_h2 is None:
-            s = line.strip()
-            m_meta = re.match(r"^>\s*\*\*([^*]+):\*\*\s*(.+)$", s)
-            if m_meta:
-                k, v = m_meta.group(1).strip(), m_meta.group(2).strip()
-                if k in ("Eyebrow", "Doc Type", "Units", "Page 2 Title", "Page 3 Title"):
-                    meta[k] = v
-                continue
-            if s.startswith(">") or not s:
-                continue
-            lead_lines.append(s)
-        else:
-            sections[current_h2].append(line)
-
-    figs: dict[str, dict[str, str]] = {}
-    fig_lines = sections.get("Technical Figures", [])
-    cur_fig: str | None = None
-    fig_buf: dict[str, list[str]] = {}
-    for line in fig_lines:
-        if line.startswith("### "):
-            heading = line[4:].strip()
-            m = re.match(r"^(Fig\.\s*\d+)\s*[—–-]\s*(.+)$", heading)
-            cur_fig = m.group(1).replace(" ", "") if m else heading
-            fig_buf[cur_fig] = []
-            figs[cur_fig] = {"heading": m.group(2).strip() if m else heading}
-        elif cur_fig is not None:
-            fig_buf[cur_fig].append(line)
-    for k, buf in fig_buf.items():
-        figs[k].update(parse_kv_bullets(buf))
-
+    title, meta, lead, sections = parse_sections_and_meta(
+        md_text, default_title="Monocular Mouse Eye Tracker"
+    )
+    figs = parse_figures(sections.get("Technical Figures", []))
     bom_lines = sections.get("Included STL Files", [])
-    bom_note = ""
-    for line in bom_lines:
-        s = line.strip()
-        if s.startswith("*Note:*"):
-            bom_note = s[len("*Note:*"):].strip()
+    bom_note = extract_bom_note(bom_lines)
 
     opt_rows = parse_table(sections.get("Optics, Hardware & Fabrication", []))
     if not opt_rows:
@@ -164,7 +74,7 @@ def parse_readme(md_text: str) -> dict:
         "units": meta.get("Units", "Millimeters (mm)"),
         "page2_title": meta.get("Page 2 Title", "Components & Baseplate Interface"),
         "page3_title": meta.get("Page 3 Title", "Session Mounting, Baseplating & Printing"),
-        "lead": " ".join(lead_lines),
+        "lead": lead,
         "mech_specs": parse_table(sections.get("Mechanical & Mass Specifications", [])),
         "opt_specs": opt_rows,
         "figs": figs,
@@ -176,123 +86,6 @@ def parse_readme(md_text: str) -> dict:
         "bom_note": bom_note,
         "surgical_bullets": parse_bullets(sections.get("Skull Attachment & Baseplating", [])),
         "printing_bullets": print_bullets,
-    }
-
-
-# ---------------------------------------------------------------------------
-# STL reader + loose-component splitter (for bottom 6-STL inspector)
-# ---------------------------------------------------------------------------
-
-def read_binary_stl(path: Path) -> tuple[list[tuple[float, ...]], dict]:
-    with open(path, "rb") as fh:
-        fh.read(80)
-        count = struct.unpack("<I", fh.read(4))[0]
-        tris: list[tuple[float, ...]] = []
-        xs: list[float] = []
-        ys: list[float] = []
-        zs: list[float] = []
-        vol = 0.0
-        for _ in range(count):
-            d = struct.unpack("<12fH", fh.read(50))
-            t = (d[3], d[4], d[5], d[6], d[7], d[8], d[9], d[10], d[11])
-            tris.append(t)
-            xs.extend((t[0], t[3], t[6]))
-            ys.extend((t[1], t[4], t[7]))
-            zs.extend((t[2], t[5], t[8]))
-            vol += (
-                t[0] * (t[4] * t[8] - t[5] * t[7])
-                - t[1] * (t[3] * t[8] - t[5] * t[6])
-                + t[2] * (t[3] * t[7] - t[4] * t[6])
-            ) / 6.0
-    metrics = {
-        "triangles": count,
-        "dx": round(max(xs) - min(xs), 1),
-        "dy": round(max(ys) - min(ys), 1),
-        "dz": round(max(zs) - min(zs), 1),
-        "volume_mm3": round(abs(vol), 0),
-    }
-    return tris, metrics
-
-
-def split_loose_components(tris: list[tuple[float, ...]]) -> list[list[tuple[float, ...]]]:
-    vert_to_tris: dict[tuple[int, int, int], list[int]] = defaultdict(list)
-    tri_keys: list[list[tuple[int, int, int]]] = []
-    for idx, t in enumerate(tris):
-        ks = [
-            (round(t[0] * 100), round(t[1] * 100), round(t[2] * 100)),
-            (round(t[3] * 100), round(t[4] * 100), round(t[5] * 100)),
-            (round(t[6] * 100), round(t[7] * 100), round(t[8] * 100)),
-        ]
-        tri_keys.append(ks)
-        for k in ks:
-            vert_to_tris[k].append(idx)
-
-    visited = [False] * len(tris)
-    islands: list[list[tuple[float, ...]]] = []
-    for start in range(len(tris)):
-        if visited[start]:
-            continue
-        stack = [start]
-        visited[start] = True
-        comp: list[tuple[float, ...]] = []
-        while stack:
-            cur = stack.pop()
-            comp.append(tris[cur])
-            for k in tri_keys[cur]:
-                for nb in vert_to_tris[k]:
-                    if not visited[nb]:
-                        visited[nb] = True
-                        stack.append(nb)
-        islands.append(comp)
-    return islands
-
-
-def rotate_tris(tris: list[tuple[float, ...]], mode: str | None) -> list[tuple[float, ...]]:
-    if mode is None:
-        return tris
-    out: list[tuple[float, ...]] = []
-    for t in tris:
-        pts = []
-        for i in (0, 3, 6):
-            x, y, z = t[i], t[i + 1], t[i + 2]
-            if mode == "rx90":
-                pts.extend((x, -z, y))
-            elif mode == "rz180":
-                pts.extend((-x, -y, z))
-            else:
-                pts.extend((x, y, z))
-        out.append(tuple(pts))
-    return out
-
-
-def pack_submesh(tris: list[tuple[float, ...]], color_rgb: list[float], smooth: bool = False) -> dict:
-    xs = [t[i] for t in tris for i in (0, 3, 6)]
-    ys = [t[i] for t in tris for i in (1, 4, 7)]
-    zs = [t[i] for t in tris for i in (2, 5, 8)]
-    bmin = (min(xs), min(ys), min(zs))
-    bmax = (max(xs), max(ys), max(zs))
-    span = max(bmax[0] - bmin[0], bmax[1] - bmin[1], bmax[2] - bmin[2], 1e-4)
-    scale = 32760.0 / span
-
-    raw = bytearray(len(tris) * 18)
-    off = 0
-    for t in tris:
-        vals = (
-            int(round((t[0] - bmin[0]) * scale)), int(round((t[1] - bmin[1]) * scale)), int(round((t[2] - bmin[2]) * scale)),
-            int(round((t[3] - bmin[0]) * scale)), int(round((t[4] - bmin[1]) * scale)), int(round((t[5] - bmin[2]) * scale)),
-            int(round((t[6] - bmin[0]) * scale)), int(round((t[7] - bmin[1]) * scale)), int(round((t[8] - bmin[2]) * scale)),
-        )
-        struct.pack_into("<9h", raw, off, *vals)
-        off += 18
-    compressed = zlib.compress(bytes(raw), level=9)
-    return {
-        "n": len(tris),
-        "min": [round(bmin[0], 3), round(bmin[1], 3), round(bmin[2], 3)],
-        "invScale": round(1.0 / scale, 8),
-        "color": color_rgb,
-        "smooth": smooth,
-        "explode": [0, 0, 0],
-        "b64": base64.b64encode(compressed).decode("ascii"),
     }
 
 
@@ -420,20 +213,8 @@ BADGE_CLASS = {"1": "b1", "2": "b2", "3": "b3", "4": "b4", "5": "b5", "5b": "b5"
 
 
 def embed_image(rel_path: str) -> str:
-    """Inline a local image file as a base64 data URI so Product-Guide.html is 100% standalone."""
-    p = ROOT / rel_path
-    if not p.exists():
-        return html.escape(rel_path)
-    ext = p.suffix.lower()
-    mime = {
-        ".png": "image/png",
-        ".jpg": "image/jpeg",
-        ".jpeg": "image/jpeg",
-        ".webp": "image/webp",
-        ".svg": "image/svg+xml",
-    }.get(ext, "application/octet-stream")
-    b64 = base64.b64encode(p.read_bytes()).decode("ascii")
-    return f"data:{mime};base64,{b64}"
+    """Inline a local image file as a base64 data URI so the HTML is 100% standalone."""
+    return _embed_image_from(ROOT, rel_path)
 
 
 def render_html(data: dict, models: list[dict], hero_scene_json: str) -> str:
@@ -709,7 +490,7 @@ def render_html(data: dict, models: list[dict], hero_scene_json: str) -> str:
   }}
   .sample-print-card img {{
     display: block;
-    height: 114px;
+    height: 94px;
     width: auto;
     border: 1px solid #d8dee6;
     background: #0d1117;
@@ -765,9 +546,10 @@ def render_html(data: dict, models: list[dict], hero_scene_json: str) -> str:
 
   figure {{ margin: 0; padding: 0; }}
   figure img {{ display: block; width: 100%; height: auto; background: #ffffff; }}
-  .fig1-img {{ max-height: 204px; object-fit: contain; }}
-  .fig3-img {{ max-height: 332px; object-fit: contain; border: 1px solid #e2e7ee; }}
-  .fig4-img {{ max-height: 142px; object-fit: contain; }}
+  .fig1-img {{ max-height: 154px; object-fit: contain; }}
+  .fig2-img {{ max-height: 142px; object-fit: contain; border: 1px solid #e2e7ee; }}
+  .fig3-img {{ max-height: 360px; object-fit: contain; border: 1px solid #e2e7ee; }}
+  .fig4-img {{ max-height: 185px; object-fit: contain; }}
   .fig5-img, .fig6-img {{ max-height: 184px; object-fit: contain; }}
   figcaption {{ font-size: 7.8pt; color: #4f5b69; margin-top: 4px; line-height: 1.35; }}
 
@@ -1053,57 +835,8 @@ def render_html(data: dict, models: list[dict], hero_scene_json: str) -> str:
 
   <h2>{html.escape(f2.get('heading', 'Dimensions & Multiview Envelope'))}</h2>
   <figure>
-    <img style="border:1px solid #e2e7ee;" src="{embed_image(f2.get('Image', 'images/fig2-orthographic.png'))}" alt="Front, side profile, and top views with overall millimeter dimensions">
+    <img class="fig2-img" src="{embed_image(f2.get('Image', 'images/fig2-orthographic.png'))}" alt="Front, side profile, and top views with overall millimeter dimensions">
     <figcaption><strong>Fig. 2</strong> — {inline_md(f2.get('Caption', ''))}</figcaption>
-  </figure>
-
-  <div class="page-footer">
-    <span>{html.escape(footer_brand)}</span>
-    <span>ALL DIMENSIONS IN {html.escape(data['units'].upper())}</span>
-  </div>
-
-  <!-- PAGE 2 -->
-  <div class="page-break"></div>
-
-  <div class="masthead">
-    <div>
-      <div class="eyebrow">{html.escape(data['eyebrow'])}</div>
-      <h1>{html.escape(data['page2_title'])}</h1>
-    </div>
-    <div class="doc-meta">
-      {html.escape(data['doc_type'].upper())}<br>
-      UNITS: {html.escape(data['units'].upper())} · PAGE 2 / 3
-    </div>
-  </div>
-
-  <h2>Exploded Assembly &amp; Included STL Parts</h2>
-  <div class="grid-exploded">
-    <figure>
-      <img class="fig3-img" src="{embed_image(f3.get('Image', 'images/fig3-exploded.png'))}" alt="Exploded assembly along dorsal mounting axis numbered 1 to 7">
-      <figcaption><strong>Fig. 3</strong> — {inline_md(f3.get('Caption', ''))}</figcaption>
-    </figure>
-    <div>
-      <table class="compact-table">
-        <thead>
-          <tr><th>#</th><th>Component &amp; STL File</th><th>Size (mm)</th><th>Vol (mm³)</th></tr>
-        </thead>
-        <tbody>
-{chr(10).join(bom_rows_html)}
-        </tbody>
-      </table>
-      <p style="font-size:7.6pt;color:#5f6a78;margin:6px 0 0 0;">{inline_md(data['bom_note'])}</p>
-    </div>
-  </div>
-
-  <h2 style="margin-top:10px;">{html.escape(f4.get('heading', 'Baseplate Surgical Interface & Installed M2 Hardware'))}</h2>
-  <figure style="margin-bottom:6px;">
-    <div class="figure-box">
-      <img class="fig4-img" src="{embed_image(f4.get('Image', 'images/fig4-baseplate.png'))}" alt="Uncut tapered baseplate, skull-contoured baseplate with M2 brass heat-set insert and set screw installed, and inverted contoured underside">
-      <div class="panel-headers-3">
-{bp_cols_html}
-      </div>
-    </div>
-    <figcaption><strong>Fig. 4</strong> — {inline_md(f4.get('Caption', ''))}</figcaption>
   </figure>
 
   <h2 id="sample-data" style="margin-top:8px;">Sample Data</h2>
@@ -1158,6 +891,55 @@ def render_html(data: dict, models: list[dict], hero_scene_json: str) -> str:
       </div>
     </div>
   </div>
+
+  <div class="page-footer">
+    <span>{html.escape(footer_brand)}</span>
+    <span>ALL DIMENSIONS IN {html.escape(data['units'].upper())}</span>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page-break"></div>
+
+  <div class="masthead">
+    <div>
+      <div class="eyebrow">{html.escape(data['eyebrow'])}</div>
+      <h1>{html.escape(data['page2_title'])}</h1>
+    </div>
+    <div class="doc-meta">
+      {html.escape(data['doc_type'].upper())}<br>
+      UNITS: {html.escape(data['units'].upper())} · PAGE 2 / 3
+    </div>
+  </div>
+
+  <h2>Exploded Assembly &amp; Included STL Parts</h2>
+  <div class="grid-exploded">
+    <figure>
+      <img class="fig3-img" src="{embed_image(f3.get('Image', 'images/fig3-exploded.png'))}" alt="Exploded assembly along dorsal mounting axis numbered 1 to 7">
+      <figcaption><strong>Fig. 3</strong> — {inline_md(f3.get('Caption', ''))}</figcaption>
+    </figure>
+    <div>
+      <table class="compact-table">
+        <thead>
+          <tr><th>#</th><th>Component &amp; STL File</th><th>Size (mm)</th><th>Vol (mm³)</th></tr>
+        </thead>
+        <tbody>
+{chr(10).join(bom_rows_html)}
+        </tbody>
+      </table>
+      <p style="font-size:7.6pt;color:#5f6a78;margin:6px 0 0 0;">{inline_md(data['bom_note'])}</p>
+    </div>
+  </div>
+
+  <h2 style="margin-top:10px;">{html.escape(f4.get('heading', 'Baseplate Surgical Interface & Installed M2 Hardware'))}</h2>
+  <figure style="margin-bottom:6px;">
+    <div class="figure-box">
+      <img class="fig4-img" src="{embed_image(f4.get('Image', 'images/fig4-baseplate.png'))}" alt="Uncut tapered baseplate, skull-contoured baseplate with M2 brass heat-set insert and set screw installed, and inverted contoured underside">
+      <div class="panel-headers-3">
+{bp_cols_html}
+      </div>
+    </div>
+    <figcaption><strong>Fig. 4</strong> — {inline_md(f4.get('Caption', ''))}</figcaption>
+  </figure>
 
   <div class="page-footer">
     <span>{html.escape(footer_brand)}</span>
@@ -2097,61 +1879,12 @@ def render_html(data: dict, models: list[dict], hero_scene_json: str) -> str:
 """
 
 
-def find_browser() -> Path | None:
-    for p in (
-        Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
-        Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"),
-        Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
-        Path(r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"),
-    ):
-        if p.exists():
-            return p
-    for name in ("msedge", "google-chrome", "chromium", "chromium-browser"):
-        found = shutil.which(name)
-        if found:
-            return Path(found)
-    return None
-
-
 def build_pdf() -> bool:
-    browser = find_browser()
-    if browser is None:
-        print(f"WARN: No headless Edge/Chrome found; skipping {PDF_PATH.name}.")
-        return False
-    tmp_dir = Path(tempfile.mkdtemp(prefix="fmc_pdf_"))
-    try:
-        cmd = [
-            str(browser),
-            "--headless",
-            "--disable-gpu",
-            "--no-pdf-header-footer",
-            f"--user-data-dir={tmp_dir}",
-            f"--print-to-pdf={PDF_PATH}",
-            HTML_PATH.as_uri(),
-        ]
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
-        if res.returncode != 0 or not PDF_PATH.exists():
-            print("ERROR rendering PDF:", res.stderr or res.stdout)
-            return False
-        print(f"Wrote {PDF_PATH.name} ({PDF_PATH.stat().st_size:,} bytes)")
-        return True
-    finally:
-        shutil.rmtree(tmp_dir, ignore_errors=True)
+    return _build_pdf(HTML_PATH, PDF_PATH, prefix="fmc_pdf_", timeout=60)
 
 
 def build_zip() -> None:
-    exclude_dirs = {"viewer", "__pycache__"}
-    exclude_files = {Path(__file__).name}
-    with zipfile.ZipFile(ZIP_PATH, "w", zipfile.ZIP_DEFLATED) as zf:
-        for root_dir, dirs, files in os.walk(ROOT):
-            dirs[:] = [d for d in sorted(dirs) if d not in exclude_dirs]
-            for fn in sorted(files):
-                if fn in exclude_files or fn.endswith(".pyc"):
-                    continue
-                full = Path(root_dir) / fn
-                arc = Path(SLUG) / full.relative_to(ROOT)
-                zf.write(full, str(arc))
-    print(f"Wrote {ZIP_PATH.name} ({ZIP_PATH.stat().st_size:,} bytes)")
+    _build_zip(ROOT, ZIP_PATH, SLUG, exclude_files={Path(__file__).name})
 
 
 def main() -> int:

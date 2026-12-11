@@ -1,16 +1,33 @@
-# Distribution Packages and Releases
+# Product Releases & Hardware Guides
 
-Curated portable packages intended for printing, review, or distribution outside
-the editable source tree. Package revision and complete-assembly selection are
-distinct; check the owning project README for validation and physical-fit status.
+Curated, external-facing FreeMoCap hardware release packages intended for
+printing, review, and distribution outside the editable engineering tree. Each
+release folder carries a `manifest.json` linking it to its exact source project,
+checkpoint hash, and validation status.
 
-| Package | Project | Status |
-| --- | --- | --- |
-| [FreeMoCap Monocular Rodent Eye Tracker](eye-tracker/mouse/monocular/freemocap-monocular-rodent-eye-tracker/freemocap-monocular-rodent-eye-tracker.md) | Eye tracker (mouse) | Illustrated hardware overview (HTML/PDF/MD), figures, viewer scene, and printable STL pack (`freemocap-monocular-rodent-eye-tracker.zip` alongside it). |
-| [Mouse R23](eye-tracker/mouse/monocular/r023/README.md) | Eye tracker (mouse) | Connected-jaw anatomy and matched R19 hardware; unsliced, physical fit untested. |
-| [Rat W06 corrected print-in-place](eye-tracker/rat/eye-world/w006/print-in-place-v2/) | Eye tracker (rat) | Captive holders remain inside sockets; corrected trial layout superseding earlier detached-holder export. |
-| [Eye-tracker full-body R004](eye-tracker/full-body/r004/) | Eye tracker (cross-species) | Multi-material mouse and rat full-body 3MF print files. |
-| [Skull stands (R001–R008)](skull-stands/r008/README.md) | Skull stands | Printable mouse/rat base, stem, and nickel-cap STLs (`r008` current candidate; `r001`–`r007` preserved alongside). |
-| [ChArUco frame test kits (R002–R004)](charuco-frame/r004-test-kit/README.md) | ChArUco frame | Fit-test STL kits (`r004-test-kit` current candidate; `r002` and `r003` preserved). |
-| [Mouse Hats R02](mouse-hats-r02/) | Archive (`mouse-hats`) | Preserved historical release (`MouseHats_R02-release.zip` retained alongside). |
-| [Clear writing v1](clear-writing-v1/) | Tooling package | Preserved technical-writing skill bundle (`clear-writing-v1.zip`); separate from hardware releases. |
+> **Repository boundary:** Active engineering sources, studies, and utility
+> fixtures live in [`designs/`](../designs/) (see the
+> [Hardware Catalog](../docs/catalog.md)). Historical anatomy display prints,
+> superseded test kits, and legacy releases live in
+> [`archive/`](../archive/README.md).
+
+## Eye Tracking (Head-Mounted Rodent Eye Trackers)
+
+| Product | Species & Variant | Selection / Validation | Guide & Deliverables |
+| --- | --- | --- | --- |
+| **[FreeMoCap Monocular Rodent Eye Tracker](eye-tracker/freemocap-monocular-rodent-eye-tracker/freemocap-monocular-rodent-eye-tracker.md)** | Mouse · Monocular (`R19`) | **Selected** (`ET-MOUSE-RAISED-TARGET-R19`); geometry passed, physical fit partial | Interactive 3D HTML (`v1`), 3-page PDF, MD, 6 studio figures, sample videos, 7 STLs, and [`freemocap-monocular-rodent-eye-tracker.zip`](eye-tracker/freemocap-monocular-rodent-eye-tracker.zip) |
+| **[FreeMoCap Binocular Rodent Eye Tracker (Dual-Eye)](eye-tracker/freemocap-binocular-rodent-eye-tracker/freemocap-binocular-rodent-eye-tracker.md)** | Rat · Dual-Eye (`R43`) | **Review candidate** (`ET-RAT-LOWERED-CAMERAS-R43`); geometry & mesh checks passed, physical fit untested | Hash-verified captive print-in-place STL pack (3-shell carrier + dual holders, clips, baseplate) and `validation.json`; full interactive PBR guide planned |
+| **[FreeMoCap Eye + World Rodent Eye Tracker](eye-tracker/freemocap-eye-world-rodent-eye-tracker/freemocap-eye-world-rodent-eye-tracker.md)** | Rat · Eye + World (`W06`) | **Review candidate** (`ET-RAT-EYE-WORLD-PRINT-W06`); geometry & 0.333 mm clearance checks passed, physical fit untested | Hash-verified corrected captive print-in-place STL pack (3-shell carrier + eye/world holders, clips, baseplate), layout preview, and validation reports; full interactive PBR guide planned |
+
+## Body Tracking (Multi-Camera Capture Enclosure)
+
+| Product | Configuration | Selection / Validation | Guide & Deliverables |
+| --- | --- | --- | --- |
+| **[FreeMoCap Camera Cube Enclosure](enclosure/freemocap-camera-cube-enclosure/freemocap-camera-cube-enclosure.md)** | 5-Camera 17-Rail 2020 Cube (`500 mm` clear interior) | **Prototype** (`0.000 mm³` CAD interference across 14 checks); physical batch print fit pending first test corner/saddle | Standalone Three.js PBR HTML (`v2`) with live capture-volume, focal-length, and camera POV workbench, 3-page PDF, MD, 6 studio figures, 9 STLs, and [`freemocap-camera-cube-enclosure.zip`](enclosure/freemocap-camera-cube-enclosure.zip) |
+
+## Integrated Systems ("Both" — Eye + Body)
+
+Planned next phase after unifying the shared Product Guide engine across the
+four individual releases above: an integrated Eye + Body system explorer showing
+the tethered head-mounted eye trackers inside the 5-camera capture cube,
+including overhead tether routing, optical/IR coexistence, and additive BOMs.

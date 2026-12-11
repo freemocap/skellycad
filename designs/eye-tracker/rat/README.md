@@ -16,7 +16,7 @@ are explicit review candidates, not silent replacements for that selection.
 
 [Street rat raised base plate](../studies/r003-rat-skin-clearance/README.md) shows the complete body and verifies clearance above the fitted skin.
 
-[Four-color adult rat trial print](../../../releases/eye-tracker/full-body/r004/README.md) includes the raised red plate and the complete tail.
+[Four-color adult rat trial print](../../../archive/releases/anatomy-prints/full-body/r004/README.md) includes the raised red plate and the complete tail.
 
 [Curled-tail four-color rat](../studies/r005-curled-rat-tail/README.md) places the tail beside the hindquarters.
 
@@ -26,12 +26,12 @@ are explicit review candidates, not silent replacements for that selection.
 
 [Current full-body visual review R009](../studies/r009-original-rat/README.md) restores the original Street rat proportions with uniform scaling, separate eyes and a curled tail. It supersedes the stretched-body approach; the earlier skull registration does not transfer.
 
-[Corrected four-model project R013](../../../releases/eye-tracker/four-model-project/r013/README.md) restores the exact R14 registered rat skull and eyes. R011/R012 rat skull print reconstructions are withdrawn. The original open anatomical surfaces remain unaltered.
+[Corrected four-model project R013](../../../archive/releases/anatomy-prints/four-model-project/r013/README.md) restores the exact R14 registered rat skull and eyes. R011/R012 rat skull print reconstructions are withdrawn. The original open anatomical surfaces remain unaltered.
 
 
 
-[Four-model U1 project with the complete saved EB02 rat assembly](../../../releases/eye-tracker/four-model-project/r017/README.md) preserves the filled skull, 3.375 mm eye beam, continuous 2.4 mm white eye core and matched plate together.
+[Four-model U1 project with the complete saved EB02 rat assembly](../../../archive/releases/anatomy-prints/four-model-project/r017/README.md) preserves the filled skull, 3.375 mm eye beam, continuous 2.4 mm white eye core and matched plate together.
 
-[Four-model U1 project for loaded red/black/white/yellow slots](../../../releases/eye-tracker/four-model-project/r018/README.md) maps white bodies/skulls, red plates, yellow sclera/core and black pupils while preserving the complete EB02 geometry.
+[Four-model U1 project for loaded red/black/white/yellow slots](../../../archive/releases/anatomy-prints/four-model-project/r018/README.md) maps white bodies/skulls, red plates, yellow sclera/core and black pupils while preserving the complete EB02 geometry.
 
-[Four-model U1 project with forward rat plate and preserved EB02 beam/core](../../../releases/eye-tracker/four-model-project/r020/README.md) retains the red/black/white/yellow filament mapping and updates the plate seat locally.
+[Four-model U1 project with forward rat plate and preserved EB02 beam/core](../../../archive/releases/anatomy-prints/four-model-project/r020/README.md) retains the red/black/white/yellow filament mapping and updates the plate seat locally.

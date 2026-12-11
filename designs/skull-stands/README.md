@@ -16,7 +16,7 @@ and an M2.5 captured-nut base joint).
 
 - **Editable parametric source:** [src/](src/) (`build.py`, `native.py`, `check_contacts.py`, `preview.py`)
 - **Manufacturing & native exports (R008):** [exports/](exports/) (`mouse-base.stl`, `mouse-stem.stl`, `rat-base.stl`, `rat-stem.stl`, `nickel-pocket-cap.stl`, `mouse-skull-stand.FCStd`, `rat-skull-stand.FCStd`)
-- **Portable print packet:** [releases/skull-stands/r008/README.md](../../releases/skull-stands/r008/README.md)
+- **Archived print packets (R001–R008):** [archive/releases/skull-stands/r008/README.md](../../archive/releases/skull-stands/r008/README.md)
 - **Bill of Materials:** [BOM.csv](BOM.csv)
 - **Build & assembly guide:** [docs/assembly.md](docs/assembly.md)
 - **Revision history (R001–R007):** [history/README.md](history/README.md)
