@@ -57,7 +57,7 @@ def cmd_check(root: Path) -> int:
                 print(f"[FAIL] {slug}: missing {key} -> {val}")
                 ok = False
         stls_dir = rel_dir / m.get("stls_dir", "stls/")
-        stls = list(stls_dir.glob("*.stl")) if stls_dir.is_dir() else []
+        stls = list(stls_dir.rglob("*.stl")) if stls_dir.is_dir() else []
         if not stls:
             print(f"[FAIL] {slug}: no .stl files in {stls_dir}")
             ok = False
