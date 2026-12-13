@@ -20,6 +20,7 @@ attachments so nothing useful is lost while active `designs/`, `docs/`, and
 | [releases/skull-stands/](releases/skull-stands/) | Historical skull display stand print packets (`r001`–`r008`) | Active `r008` exports live in `designs/skull-stands/exports/`; kept out of product `releases/`. |
 | [releases/charuco-frame/](releases/charuco-frame/) | Historical ChArUco board frame fit-test kits (`r002`–`r004`) | Active `r004` exports live in `designs/charuco-frame/exports/`; kept out of product `releases/`. |
 | [releases/rat-w06-print-in-place-v2-raw/](releases/rat-w06-print-in-place-v2-raw/) | Raw pre-standardization Rat W06 print-in-place staging files (`.FCStd`, legacy `.zip`) | Superseded by the clean release package at `releases/eye-tracker/freemocap-eye-world-rodent-eye-tracker/`. |
+| [releases/2026-12-draft-unified-guides/](releases/2026-12-draft-unified-guides/) | Draft multi-animal and integrated system guide experiments (`freemocap-rodent-eye-tracker`, `freemocap-integrated-eye-body-system`, `extract_eye_tracker_scenes.py`) | Deferred out of `releases/` while keeping the proven standalone Mouse Monocular and Camera Cube Enclosure guides intact. |
 | [attachments/](attachments/) | Five supplied `.jpg` images originally stored in root `.codex-attachments/` and `.codex-remote-attachments/` | Preserved out of hidden tool-specific root folders. |
 
 ## Replaying archived builders

@@ -313,109 +313,109 @@ def render_html(data: dict, models: list[dict], hero_scene_json: str) -> str:
   html, body {{
     margin: 0;
     padding: 0;
-    background: #f4f6f9;
+    background: #e3e9f0;
     color: #161c24;
     font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-    font-size: 9pt;
-    line-height: 1.38;
+    font-size: 13.5px;
+    line-height: 1.46;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }}
   .sheet {{
-    max-width: 214mm;
-    margin: 18px auto 28px auto;
-    padding: 18px 22px 22px 22px;
+    width: min(96vw, 1560px);
+    max-width: 1560px;
+    margin: 16px auto 36px auto;
+    padding: 22px 30px 34px 30px;
     background: #ffffff;
-    box-shadow: 0 2px 14px rgba(22, 28, 36, 0.08);
-    border-radius: 3px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 3px 20px rgba(15, 23, 42, 0.08);
+    border-radius: 6px;
   }}
   .print-only {{ display: none !important; }}
-  @media print {{
-    html, body {{ background: #ffffff; }}
-    .sheet {{ max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }}
-    .page-break {{ page-break-before: always; break-before: page; }}
-    .no-print {{ display: none !important; }}
-    .print-only {{ display: block !important; }}
+  .page-break {{
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #dce2ea;
   }}
 
   .masthead {{
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    border-bottom: 1.5px solid #161c24;
-    padding-bottom: 6px;
-    margin-bottom: 8px;
+    border-bottom: 2px solid #161c24;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
   }}
   .eyebrow {{
     font-family: Consolas, "SFMono-Regular", Menlo, monospace;
-    font-size: 7.5pt;
+    font-size: 11px;
     letter-spacing: 0.11em;
     text-transform: uppercase;
     color: #c4701a;
-    margin-bottom: 2px;
+    margin-bottom: 3px;
   }}
-  h1 {{ font-size: 16pt; font-weight: 700; letter-spacing: -0.015em; margin: 0; color: #161c24; }}
+  h1 {{ font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0; color: #161c24; }}
   .doc-meta {{
     text-align: right;
     font-family: Consolas, "SFMono-Regular", Menlo, monospace;
-    font-size: 7.5pt;
+    font-size: 11px;
     color: #5f6a78;
-    line-height: 1.4;
+    line-height: 1.45;
   }}
-  .lead {{ margin: 0 0 8px 0; color: #2c3540; font-size: 8.8pt; }}
+  .lead {{ margin: 0 0 12px 0; color: #2c3540; font-size: 13.5px; max-width: 80ch; }}
   h2 {{
     font-family: Consolas, "SFMono-Regular", Menlo, monospace;
-    font-size: 8pt;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #161c24;
     border-bottom: 1px solid #d8dee6;
-    padding-bottom: 2.5px;
-    margin: 9px 0 6px 0;
+    padding-bottom: 4px;
+    margin: 18px 0 10px 0;
   }}
-  .grid-two {{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }}
-  .grid-exploded {{ display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 14px; align-items: start; margin-bottom: 6px; }}
+  .grid-two {{ display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }}
+  .grid-exploded {{ display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 24px; align-items: start; margin-bottom: 10px; }}
 
-  .figure-box {{ border: 1px solid #e2e7ee; background: #ffffff; padding: 6px 8px 7px 8px; }}
+  .figure-box {{ border: 1px solid #dce2ea; border-radius: 5px; background: #ffffff; padding: 10px 12px; }}
   .panel-headers-2 {{
     display: grid;
     grid-template-columns: 1.32fr 1fr;
-    gap: 8px;
-    margin-bottom: 2px;
-    font-size: 8.2pt;
+    gap: 10px;
+    margin-bottom: 4px;
+    font-size: 12.5px;
     font-weight: 700;
     color: #161c24;
   }}
-  .panel-headers-3 {{ display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 4px; text-align: center; }}
-  .panel-headers-3 .col-title {{ font-size: 8.2pt; font-weight: 700; color: #161c24; }}
-  .panel-headers-3 .col-file {{ font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 7.4pt; color: #4a5564; }}
-  .panel-headers-3 .col-sub {{ font-size: 7.5pt; color: #5f6a78; }}
+  .panel-headers-3 {{ display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 8px; text-align: center; }}
+  .panel-headers-3 .col-title {{ font-size: 12.5px; font-weight: 700; color: #161c24; }}
+  .panel-headers-3 .col-file {{ font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 11px; color: #4a5564; }}
+  .panel-headers-3 .col-sub {{ font-size: 11.5px; color: #5f6a78; }}
 
   .legend-strip {{
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 4px 8px;
+    gap: 6px 14px;
     border-top: 1px solid #e6eaf0;
-    padding-top: 5px;
-    margin-top: 5px;
-    font-size: 7pt;
+    padding-top: 8px;
+    margin-top: 8px;
+    font-size: 11.5px;
     color: #3c4654;
   }}
-  .legend-item {{ display: inline-flex; align-items: center; gap: 5px; }}
-  .dot {{ width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }}
+  .legend-item {{ display: inline-flex; align-items: center; gap: 6px; }}
+  .dot {{ width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }}
 
   /* Top interactive 2-panel hero grid (screen-only) */
   .hero-3d-grid {{
     display: grid;
     grid-template-columns: 1.24fr 1fr;
-    gap: 8px;
+    gap: 12px;
   }}
   .hero-panel {{
     position: relative;
-    border: 1px solid #e4e9f0;
-    border-radius: 3px;
+    border: 1px solid #dce2ea;
+    border-radius: 4px;
     background: radial-gradient(circle at 50% 44%, #ffffff 0%, #f1f4f8 100%);
     overflow: hidden;
   }}
@@ -423,22 +423,22 @@ def render_html(data: dict, models: list[dict], hero_scene_json: str) -> str:
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 4px 8px;
-    background: rgba(255, 255, 255, 0.92);
+    padding: 7px 12px;
+    background: rgba(255, 255, 255, 0.94);
     border-bottom: 1px solid #e6eaf0;
-    font-size: 7.9pt;
+    font-size: 12.5px;
     font-weight: 700;
     color: #161c24;
     white-space: nowrap;
   }}
   .hero-panel-bar .hp-hint {{
     font-weight: 400;
-    font-size: 7pt;
+    font-size: 11px;
     color: #5f6a78;
   }}
   .hero-panel-bar a {{
     font-family: Consolas, "SFMono-Regular", Menlo, monospace;
-    font-size: 7pt;
+    font-size: 11px;
     font-weight: 600;
     color: #1c4e80;
     border-bottom: none;
@@ -446,7 +446,7 @@ def render_html(data: dict, models: list[dict], hero_scene_json: str) -> str:
   .hero-canvas {{
     display: block;
     width: 100%;
-    height: 300px;
+    height: 460px;
     cursor: grab;
     touch-action: none;
   }}
@@ -456,12 +456,12 @@ def render_html(data: dict, models: list[dict], hero_scene_json: str) -> str:
   .sample-grid {{
     display: grid;
     grid-template-columns: 1fr 1.778fr;
-    gap: 8px;
+    gap: 12px;
     align-items: stretch;
   }}
   .sample-card {{
-    border: 1px solid #e4e9f0;
-    border-radius: 3px;
+    border: 1px solid #dce2ea;
+    border-radius: 4px;
     background: #ffffff;
     overflow: hidden;
     display: flex;
@@ -478,7 +478,7 @@ def render_html(data: dict, models: list[dict], hero_scene_json: str) -> str:
   .sample-video-wrap video {{
     display: block;
     width: 100%;
-    height: 254px;
+    height: 360px;
     object-fit: contain;
     background: #0d1117;
   }}
@@ -512,86 +512,86 @@ def render_html(data: dict, models: list[dict], hero_scene_json: str) -> str:
   }}
   .hero-toolbar {{
     position: absolute;
-    bottom: 7px;
-    left: 6px;
-    right: 6px;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     pointer-events: none;
   }}
   .hero-toolbar > * {{ pointer-events: auto; }}
-  .hero-toolbar .vbtn {{ padding: 2.5px 5px; font-size: 6.9pt; }}
+  .hero-toolbar .vbtn {{ padding: 4px 9px; font-size: 11px; }}
   .explode-wrap {{
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    background: rgba(255, 255, 255, 0.92);
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.94);
     border: 1px solid #cfd6df;
-    border-radius: 3px;
-    padding: 2.5px 6px;
+    border-radius: 4px;
+    padding: 4px 10px;
     font-family: Consolas, "SFMono-Regular", Menlo, monospace;
-    font-size: 6.9pt;
+    font-size: 11px;
     font-weight: 700;
     color: #161c24;
   }}
   .explode-wrap input[type="range"] {{
-    width: 48px;
+    width: 96px;
     accent-color: #c4701a;
     cursor: pointer;
     margin: 0;
   }}
-  .mini-btns {{ display: inline-flex; gap: 3px; }}
+  .mini-btns {{ display: inline-flex; gap: 4px; }}
 
   figure {{ margin: 0; padding: 0; }}
   figure img {{ display: block; width: 100%; height: auto; background: #ffffff; }}
-  .fig1-img {{ max-height: 154px; object-fit: contain; }}
-  .fig2-img {{ max-height: 142px; object-fit: contain; border: 1px solid #e2e7ee; }}
-  .fig3-img {{ max-height: 360px; object-fit: contain; border: 1px solid #e2e7ee; }}
-  .fig4-img {{ max-height: 185px; object-fit: contain; }}
-  .fig5-img, .fig6-img {{ max-height: 184px; object-fit: contain; }}
-  figcaption {{ font-size: 7.8pt; color: #4f5b69; margin-top: 4px; line-height: 1.35; }}
+  .fig1-img {{ max-height: 260px; object-fit: contain; }}
+  .fig2-img {{ max-height: 260px; object-fit: contain; border: 1px solid #e2e7ee; }}
+  .fig3-img {{ max-height: 520px; object-fit: contain; border: 1px solid #e2e7ee; }}
+  .fig4-img {{ max-height: 300px; object-fit: contain; }}
+  .fig5-img, .fig6-img {{ max-height: 280px; object-fit: contain; }}
+  figcaption {{ font-size: 12px; color: #4f5b69; margin-top: 6px; line-height: 1.4; }}
 
   /* Interactive 3D Attach/Detach & Split Orient/Focus Viewers (Screen-only) */
   .attach-stage {{
     position: relative;
-    border: 1px solid #e4e9f0;
-    border-radius: 3px;
+    border: 1px solid #dce2ea;
+    border-radius: 4px;
     background: radial-gradient(circle at 50% 44%, #ffffff 0%, #f1f4f8 100%);
     overflow: hidden;
   }}
   #attach-canvas {{
     display: block;
     width: 100%;
-    height: 335px;
+    height: 460px;
     cursor: grab;
     touch-action: none;
   }}
   .orient-split-grid {{
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 12px;
   }}
   .orient-canvas {{
     display: block;
     width: 100%;
-    height: 275px;
+    height: 400px;
     cursor: grab;
     touch-action: none;
   }}
   #attach-canvas:active, .orient-canvas:active {{ cursor: grabbing; }}
   .sim-cam-pip {{
     position: absolute;
-    top: 34px;
-    right: 8px;
-    width: 96px;
-    height: 96px;
+    top: 44px;
+    right: 12px;
+    width: 140px;
+    height: 140px;
     border: 1.5px solid #303844;
-    border-radius: 2px;
+    border-radius: 3px;
     background: #080a0d;
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(22, 28, 36, 0.20);
+    box-shadow: 0 2px 10px rgba(22, 28, 36, 0.22);
     pointer-events: none;
   }}
   .sim-cam-pip img {{
@@ -606,24 +606,24 @@ def render_html(data: dict, models: list[dict], hero_scene_json: str) -> str:
   .orient-desc-2 {{
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 6px;
+    gap: 16px;
+    margin-top: 10px;
   }}
   .attach-controls {{
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     background: rgba(255, 255, 255, 0.94);
     border: 1px solid #cfd6df;
-    border-radius: 3px;
-    padding: 4px 9px;
+    border-radius: 4px;
+    padding: 5px 11px;
     font-family: Consolas, "SFMono-Regular", Menlo, monospace;
-    font-size: 7.5pt;
+    font-size: 11px;
     font-weight: 700;
     color: #161c24;
   }}
   .attach-controls input[type="range"] {{
-    width: 150px;
+    width: 210px;
     accent-color: #c4701a;
     cursor: pointer;
     margin: 0;
@@ -631,16 +631,16 @@ def render_html(data: dict, models: list[dict], hero_scene_json: str) -> str:
   .step-cards-3 {{
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    gap: 8px;
-    margin-top: 8px;
+    gap: 12px;
+    margin-top: 10px;
   }}
   .step-card {{
     appearance: none;
     text-align: left;
     border: 1px solid #d8dee6;
-    border-radius: 3px;
+    border-radius: 4px;
     background: #fafbfc;
-    padding: 7px 9px;
+    padding: 10px 14px;
     cursor: pointer;
     font-family: inherit;
     transition: border-color 0.12s ease, background 0.12s ease;
@@ -651,88 +651,138 @@ def render_html(data: dict, models: list[dict], hero_scene_json: str) -> str:
     background: #fff9f2;
     box-shadow: inset 0 0 0 1px #c4701a;
   }}
-  .step-card .sc-title {{ font-size: 8.1pt; font-weight: 700; color: #161c24; margin-bottom: 2px; }}
+  .step-card .sc-title {{ font-size: 12.5px; font-weight: 700; color: #161c24; margin-bottom: 3px; }}
   .step-card.active .sc-title {{ color: #a3590f; }}
-  .step-card .sc-desc {{ font-size: 7.5pt; color: #4a5564; line-height: 1.32; }}
-  .step-print-col {{ text-align: left; padding: 3px 4px 0 4px; }}
-  .step-print-col .col-title {{ font-size: 8.2pt; font-weight: 700; color: #161c24; margin-bottom: 2px; }}
-  .step-print-col .col-sub {{ font-size: 7.5pt; color: #4a5564; line-height: 1.34; }}
+  .step-card .sc-desc {{ font-size: 12px; color: #4a5564; line-height: 1.38; }}
+  .step-print-col {{ text-align: left; padding: 4px 4px 0 4px; }}
+  .step-print-col .col-title {{ font-size: 12.5px; font-weight: 700; color: #161c24; margin-bottom: 3px; }}
+  .step-print-col .col-sub {{ font-size: 12px; color: #4a5564; line-height: 1.4; }}
 
-  table {{ width: 100%; border-collapse: collapse; font-size: 8pt; }}
+  table {{ width: 100%; border-collapse: collapse; font-size: 12.5px; }}
   th {{
     text-align: left;
     font-family: Consolas, "SFMono-Regular", Menlo, monospace;
-    font-size: 7.2pt;
+    font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: #5f6a78;
-    border-bottom: 1.2px solid #161c24;
-    padding: 3px 4px 3px 0;
+    border-bottom: 1.5px solid #161c24;
+    padding: 5px 8px 5px 0;
   }}
-  td {{ border-bottom: 1px solid #e6eaf0; padding: 3.2px 4px 3.2px 0; vertical-align: top; }}
-  td.k {{ font-weight: 600; color: #161c24; width: 47%; }}
+  td {{ border-bottom: 1px solid #e6eaf0; padding: 5.5px 8px 5.5px 0; vertical-align: top; }}
+  td.k {{ font-weight: 600; color: #161c24; width: 42%; }}
   td.v {{ color: #2c3540; }}
   .full-spec-table td.k {{ width: 22%; }}
-  .compact-table td {{ padding: 3.4px 4px 3.4px 0; font-size: 7.9pt; }}
-  .mono {{ font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 7.6pt; }}
+  .compact-table td {{ padding: 6px 8px 6px 0; font-size: 12.5px; }}
+  .mono {{ font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 11.5px; }}
   .num-badge {{
-    display: inline-block; width: 16px; height: 16px; line-height: 16px; text-align: center;
-    border-radius: 50%; font-size: 7.5pt; font-weight: 700; color: #ffffff;
+    display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center;
+    border-radius: 50%; font-size: 11px; font-weight: 700; color: #ffffff;
   }}
   .b1 {{ background: #5c6674; }} .b2 {{ background: #125c2e; }} .b3 {{ background: #262d36; }}
   .b4 {{ background: #336694; }} .b5 {{ background: #c4701a; }} .b6 {{ background: #a67a18; }} .b7 {{ background: #948874; }} .bt {{ background: #2475a8; }}
 
-  .compact-list {{ margin: 3px 0 0 0; padding-left: 14px; font-size: 8pt; line-height: 1.35; color: #2c3540; }}
-  .compact-list li {{ margin-bottom: 3.5px; }}
+  .compact-list {{ margin: 4px 0 0 0; padding-left: 18px; font-size: 13px; line-height: 1.46; color: #2c3540; }}
+  .compact-list li {{ margin-bottom: 6px; }}
   a {{ color: #1c4e80; text-decoration: none; border-bottom: 1px solid #b8cde0; }}
   .page-footer {{
-    margin-top: 8px; padding-top: 4px; border-top: 1px solid #d8dee6;
+    margin-top: 14px; padding-top: 6px; border-top: 1px solid #d8dee6;
     display: flex; justify-content: space-between;
-    font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 7pt; color: #7a8594;
+    font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 10.5px; color: #7a8594;
   }}
 
   /* Bottom 6-STL Inspector */
-  .viewer-section {{ margin-top: 22px; padding-top: 14px; border-top: 2px solid #161c24; }}
-  .viewer-head {{ display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }}
+  .viewer-section {{ margin-top: 28px; padding-top: 18px; border-top: 2px solid #161c24; }}
+  .viewer-head {{ display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }}
   .viewer-head .vh-title {{
-    font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 9pt; font-weight: 700;
+    font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 13px; font-weight: 700;
     letter-spacing: 0.08em; text-transform: uppercase; color: #161c24;
   }}
-  .viewer-head .vh-hint {{ font-size: 7.8pt; color: #5f6a78; }}
-  .viewer-tabs {{ display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }}
+  .viewer-head .vh-hint {{ font-size: 12px; color: #5f6a78; }}
+  .viewer-tabs {{ display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }}
   .vtab {{
     appearance: none; border: 1px solid #cfd6df; background: #f7f9fb; color: #2c3540;
-    font-family: "Segoe UI", Arial, sans-serif; font-size: 8pt; font-weight: 600;
-    padding: 5px 10px; border-radius: 3px; cursor: pointer;
+    font-family: "Segoe UI", Arial, sans-serif; font-size: 12.5px; font-weight: 600;
+    padding: 6px 13px; border-radius: 4px; cursor: pointer;
   }}
   .vtab:hover {{ border-color: #8c98a8; background: #eef2f6; }}
   .vtab.active {{ background: #161c24; border-color: #161c24; color: #ffffff; }}
   .viewer-stage {{
-    position: relative; border: 1px solid #d8dee6; border-radius: 3px;
+    position: relative; border: 1px solid #d8dee6; border-radius: 4px;
     background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f1f4f8 100%); overflow: hidden;
   }}
-  #stl-canvas {{ display: block; width: 100%; height: 400px; cursor: grab; touch-action: none; }}
+  #stl-canvas {{ display: block; width: 100%; height: 500px; cursor: grab; touch-action: none; }}
   #stl-canvas:active {{ cursor: grabbing; }}
-  .viewer-controls {{ position: absolute; top: 10px; right: 10px; display: flex; gap: 4px; flex-wrap: wrap; }}
+  .viewer-controls {{ position: absolute; top: 12px; right: 12px; display: flex; gap: 5px; flex-wrap: wrap; }}
   .vbtn {{
-    appearance: none; border: 1px solid #cfd6df; background: rgba(255, 255, 255, 0.92); color: #161c24;
-    font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 7.4pt; font-weight: 700;
-    padding: 3px 7px; border-radius: 3px; cursor: pointer;
+    appearance: none; border: 1px solid #cfd6df; background: rgba(255, 255, 255, 0.94); color: #161c24;
+    font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 11px; font-weight: 700;
+    padding: 4px 10px; border-radius: 4px; cursor: pointer;
   }}
   .vbtn:hover {{ background: #ffffff; border-color: #161c24; }}
   .vbtn.on {{ background: #c4701a; border-color: #c4701a; color: #ffffff; }}
   .viewer-meta {{
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-    padding: 8px 10px; border-top: 1px solid #e2e7ee; background: #fafbfc; font-size: 8pt;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    padding: 10px 14px; border-top: 1px solid #e2e7ee; background: #fafbfc; font-size: 12.5px;
   }}
   .vm-desc {{ color: #2c3540; }}
-  .vm-stats {{ font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 7.6pt; color: #4a5564; }}
+  .vm-stats {{ font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 11.5px; color: #4a5564; }}
   .viewer-topbar-note {{
-    display: flex; justify-content: space-between; align-items: center;
-    background: #f6f8fa; border: 1px solid #e2e7ee; border-radius: 3px;
-    padding: 5px 10px; margin-bottom: 10px; font-size: 8pt; color: #3c4654;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    background: #f6f8fa; border: 1px solid #e2e7ee; border-radius: 4px;
+    padding: 7px 14px; margin-bottom: 14px; font-size: 12px; color: #3c4654;
   }}
   .viewer-topbar-note a {{ font-weight: 700; color: #c4701a; border-bottom-color: #e6c39c; }}
+
+  @media (max-width: 980px) {{
+    .hero-3d-grid, .sample-grid, .orient-split-grid, .grid-two, .grid-exploded {{ grid-template-columns: 1fr; }}
+    .hero-canvas {{ height: 340px; }}
+  }}
+
+  @media print {{
+    html, body {{ background: #ffffff; font-size: 9pt; line-height: 1.38; }}
+    .sheet {{ width: auto; max-width: none; margin: 0; padding: 0; border: none; box-shadow: none; border-radius: 0; }}
+    .page-break {{ page-break-before: always; break-before: page; margin-top: 0; padding-top: 0; border-top: none; }}
+    .no-print {{ display: none !important; }}
+    .print-only {{ display: block !important; }}
+    .masthead {{ border-bottom: 1.5px solid #161c24; padding-bottom: 6px; margin-bottom: 8px; }}
+    .eyebrow {{ font-size: 7.5pt; margin-bottom: 2px; }}
+    h1 {{ font-size: 16pt; letter-spacing: -0.015em; }}
+    .doc-meta {{ font-size: 7.5pt; line-height: 1.4; }}
+    .lead {{ margin: 0 0 8px 0; font-size: 8.8pt; max-width: none; }}
+    h2 {{ font-size: 8pt; padding-bottom: 2.5px; margin: 9px 0 6px 0; }}
+    .grid-two {{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }}
+    .grid-exploded {{ display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 14px; margin-bottom: 6px; }}
+    .figure-box {{ border: 1px solid #e2e7ee; border-radius: 0; padding: 6px 8px 7px 8px; }}
+    .panel-headers-2 {{ gap: 8px; margin-bottom: 2px; font-size: 8.2pt; }}
+    .panel-headers-3 {{ gap: 10px; margin-top: 4px; }}
+    .panel-headers-3 .col-title {{ font-size: 8.2pt; }}
+    .panel-headers-3 .col-file {{ font-size: 7.4pt; }}
+    .panel-headers-3 .col-sub {{ font-size: 7.5pt; }}
+    .legend-strip {{ flex-wrap: nowrap; gap: 4px 8px; padding-top: 5px; margin-top: 5px; font-size: 7pt; }}
+    .legend-item {{ gap: 5px; }}
+    .dot {{ width: 8px; height: 8px; }}
+    .fig1-img {{ max-height: 154px; }}
+    .fig2-img {{ max-height: 142px; }}
+    .fig3-img {{ max-height: 360px; }}
+    .fig4-img {{ max-height: 185px; }}
+    .fig5-img, .fig6-img {{ max-height: 184px; }}
+    figcaption {{ font-size: 7.8pt; margin-top: 4px; line-height: 1.35; }}
+    .orient-desc-2 {{ gap: 10px; margin-top: 6px; }}
+    .step-print-col {{ padding: 3px 4px 0 4px; }}
+    .step-print-col .col-title {{ font-size: 8.2pt; margin-bottom: 2px; }}
+    .step-print-col .col-sub {{ font-size: 7.5pt; line-height: 1.34; }}
+    table {{ font-size: 8pt; }}
+    th {{ font-size: 7.2pt; border-bottom: 1.2px solid #161c24; padding: 3px 4px 3px 0; }}
+    td {{ padding: 3.2px 4px 3.2px 0; }}
+    td.k {{ width: 47%; }}
+    .compact-table td {{ padding: 3.4px 4px 3.4px 0; font-size: 7.9pt; }}
+    .mono {{ font-size: 7.6pt; }}
+    .num-badge {{ width: 16px; height: 16px; line-height: 16px; font-size: 7.5pt; }}
+    .compact-list {{ margin: 3px 0 0 0; padding-left: 14px; font-size: 8pt; line-height: 1.35; }}
+    .compact-list li {{ margin-bottom: 3.5px; }}
+    .page-footer {{ margin-top: 8px; padding-top: 4px; font-size: 7pt; }}
+  }}
 </style>
 </head>
 <body>
