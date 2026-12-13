@@ -10,18 +10,18 @@ Modular, tethered head-mounted rodent pupil and world-view tracking hardware for
 
 ## Configuration Matrix
 
-| Configuration | Species | Cameras | Envelope (L × W × H) | Selection & Validation Status |
+| Model | Species | Cameras | Envelope (L × W × H) | Notes |
 | --- | --- | --- | --- | --- |
-| **Monocular (`R19`)** | Mouse | 1× Eye Camera | `28.7 × 49.6 × 24.7 mm` (~3.5 g) | **Selected** (`ET-MOUSE-RAISED-TARGET-R19`) · Geometry passed; physical fit partial |
-| **Binocular Dual-Eye (`R43`)** | Rat | 2× Eye Cameras (L + R) | `37.9 × 81.7 × 26.4 mm` | **Review candidate** (`ET-RAT-LOWERED-CAMERAS-R43`) · Geometry & mesh checks passed; physical fit untested |
-| **Eye + World (`W06`)** | Rat | 1× Eye + 1× World Camera | `33.3 × 60.9 × 30.5 mm` | **Review candidate** (`ET-RAT-EYE-WORLD-PRINT-W06`) · Geometry & `0.333 mm` joint checks passed; physical fit untested |
+| **Mouse · Single Eye** | Mouse | 1× Eye Camera | `28.7 × 49.6 × 24.7 mm` (~3.5 g) | Monocular pupil tracker with protective PCB cap & 5° dovetail quick-attach (`R19`) |
+| **Rat · Dual Eye (Binocular)** | Rat | 2× Eye Cameras (L + R) | `37.9 × 81.7 × 26.4 mm` | Symmetric bilateral pupil tracker with dual planar supports & captive holders (`R43`) |
+| **Rat · Eye + World** | Rat | 1× Eye + 1× World Camera | `33.3 × 60.9 × 30.5 mm` | Simultaneous pupil tracking and forward egocentric scene view (`W06`) |
 
-## Swappable Camera Modules
+## Camera Module Options
 
-| Camera Module | Sensor & Optics | Envelope (mm) | Status |
+| Camera Module | Sensor & Optics | Envelope (mm) | Notes |
 | --- | --- | --- | --- |
-| **Pupil Core Eye (`R08`)** | 200 Hz IR eye camera · M4 lens · Dual IR LEDs · JST-SH 4-pin flex | `9.0 × 79.2 × 4.0 mm` (unfolded) | **Selected** COTS mating module (`CAMERA-DUMMY-R08` optical datum) |
-| **OV9281 Slim-Flex (`R11`)** | OV9281 global-shutter mono · Bent rigid-flex · Dual IR LEDs | `40.7 × 14.0 × 35.6 mm` (bent) | **Draft** open-hardware candidate (unfabricated; mechanical fit study) |
+| **Pupil Core Eye Camera** | 200 Hz IR eye camera · M4 lens · Dual IR LEDs · JST-SH 4-pin · Curved flex ribbon | `9.0 × 79.2 × 4.0 mm` (unfolded) | Standard commercial mating camera module (`CAMERA-DUMMY-R08` optical datum) |
+| **Custom OV9281 Slim-Flex** | OV9281 global-shutter monochrome · Bent rigid-flex · 104 modeled SMD parts · Dual IR LEDs | `40.7 × 14.0 × 35.6 mm` (bent) | Custom open-hardware camera assembly in development (`R11` routed electronics & optics) |
 
 ## Mechanical & Fabrication Specifications
 
@@ -51,7 +51,7 @@ Modular, tethered head-mounted rodent pupil and world-view tracking hardware for
 
 ### Fig. 2 — Dimensions & Multiview Envelope
 - **Image:** `images/fig2-orthographic.png`
-- **Caption:** Front (A), left side (B), and top (C) orthographic envelope of the selected Mouse Monocular R19 assembly (`28.7 × 49.6 × 24.7 mm`).
+- **Caption:** Front (A), left side (B), and top (C) orthographic envelope of the Mouse · Single Eye (R19) assembly (`28.7 × 49.6 × 24.7 mm`).
 
 ![Front, side profile, and top views with millimeter dimensions](images/fig2-orthographic.png)
 

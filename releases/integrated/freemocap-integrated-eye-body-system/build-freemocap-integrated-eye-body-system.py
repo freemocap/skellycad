@@ -428,7 +428,7 @@ def render_html(data: dict, combined_scene_json: str, three_js: str) -> str:
 
     <h2 id="presets-section">Integrated System Configurations</h2>
     <table>
-      <thead><tr><th>Configuration</th><th>Subject &amp; Eye Tracker</th><th>Capture Enclosure</th><th>Optical &amp; Tether Profile</th><th>Status</th></tr></thead>
+      <thead><tr><th>Configuration</th><th>Subject &amp; Eye Tracker</th><th>Capture Enclosure</th><th>Optical &amp; Tether Profile</th><th>Cameras</th></tr></thead>
       <tbody>
 {preset_rows}
       </tbody>
@@ -575,7 +575,7 @@ def render_html(data: dict, combined_scene_json: str, three_js: str) -> str:
     geo.setIndex(new THREE.BufferAttribute(idxArr, 1));
     geo.computeVertexNormals();
     const mat = new THREE.MeshStandardMaterial({{
-      color: new THREE.Color(aRec.color || "#9e9487"),
+      color: new THREE.Color("#a89a88"),
       roughness: 0.72, metalness: 0.02,
     }});
     return new THREE.Mesh(geo, mat);
@@ -608,15 +608,15 @@ def render_html(data: dict, combined_scene_json: str, three_js: str) -> str:
   const CUBE_CENTER = [270, 270, 270];
   const FLOOR_Y = -250;
 
-  // Matte arena floor plate + calibration grid at Y = -250 mm
+  // Matte studio slate arena floor plate + calibration grid at Y = -250 mm (high contrast vs mouse/rat)
   const floorPlate = new THREE.Mesh(
     new THREE.PlaneGeometry(500, 500),
-    new THREE.MeshStandardMaterial({{ color: 0xe8edf3, roughness: 0.88, metalness: 0.02 }})
+    new THREE.MeshStandardMaterial({{ color: 0xcbd5e1, roughness: 0.90, metalness: 0.02 }})
   );
   floorPlate.rotation.x = -Math.PI / 2;
   floorPlate.position.set(0, FLOOR_Y - 0.5, 0);
   scene.add(floorPlate);
-  const floorGrid = new THREE.GridHelper(500, 10, 0x94a3b8, 0xcbd5e1);
+  const floorGrid = new THREE.GridHelper(500, 10, 0x64748b, 0x94a3b8);
   floorGrid.position.set(0, FLOOR_Y, 0);
   scene.add(floorGrid);
 
@@ -695,10 +695,13 @@ def render_html(data: dict, combined_scene_json: str, three_js: str) -> str:
           const geo = await buildSubmeshGeometry(sm, [0, 0, 0]);
           const c = sm.color || [0.4, 0.45, 0.5];
           const isAxis = sm.role === "optical_axis" || sm.id === "optical_axis";
+          const isRibbon = (sm.mat === "ribbon") || String(sm.id || "").includes("ribbon");
+          const isBody = sm.id === "mouse_body";
           const mat = new THREE.MeshStandardMaterial({{
-            color: new THREE.Color().setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace),
-            roughness: isAxis ? 0.2 : 0.45, metalness: isAxis ? 0.1 : 0.14,
+            color: isBody ? new THREE.Color("#b5a795") : new THREE.Color().setRGB(isRibbon ? 0.92 : c[0], isRibbon ? 0.52 : c[1], isRibbon ? 0.14 : c[2], THREE.SRGBColorSpace),
+            roughness: isAxis ? 0.2 : (isRibbon ? 0.32 : 0.48), metalness: isAxis ? 0.1 : (isBody ? 0.03 : 0.16),
             emissive: isAxis ? new THREE.Color(c[0] * 0.4, c[1] * 0.4, c[2] * 0.4) : new THREE.Color(0x000000),
+            side: isRibbon ? THREE.DoubleSide : THREE.FrontSide,
           }});
           const mesh = new THREE.Mesh(geo, mat);
           mesh.userData = {{ isAxis }};
@@ -719,10 +722,13 @@ def render_html(data: dict, combined_scene_json: str, three_js: str) -> str:
           const geo = await buildSubmeshGeometry(sm, [0, 0, 0]);
           const c = sm.color || [0.4, 0.45, 0.5];
           const isAxis = sm.role === "optical_axis" || sm.id === "optical_axis";
+          const isRibbon = (sm.mat === "ribbon") || String(sm.id || "").includes("ribbon");
+          const isBody = sm.id === "mouse_body";
           const mat = new THREE.MeshStandardMaterial({{
-            color: new THREE.Color().setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace),
-            roughness: isAxis ? 0.2 : 0.45, metalness: isAxis ? 0.1 : 0.14,
+            color: isBody ? new THREE.Color("#b5a795") : new THREE.Color().setRGB(isRibbon ? 0.92 : c[0], isRibbon ? 0.52 : c[1], isRibbon ? 0.14 : c[2], THREE.SRGBColorSpace),
+            roughness: isAxis ? 0.2 : (isRibbon ? 0.32 : 0.48), metalness: isAxis ? 0.1 : (isBody ? 0.03 : 0.16),
             emissive: isAxis ? new THREE.Color(c[0] * 0.4, c[1] * 0.4, c[2] * 0.4) : new THREE.Color(0x000000),
+            side: isRibbon ? THREE.DoubleSide : THREE.FrontSide,
           }});
           const mesh = new THREE.Mesh(geo, mat);
           mesh.userData = {{ isAxis }};

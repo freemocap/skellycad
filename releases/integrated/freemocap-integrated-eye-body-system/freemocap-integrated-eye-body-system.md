@@ -9,11 +9,11 @@ Simultaneous 3D multi-camera body tracking and head-mounted rodent pupil/world t
 
 ## Integrated System Presets
 
-| Preset | Subject & Eye Rig | Capture Enclosure | Optical & Tether Profile | Status |
+| Preset | Subject & Eye Rig | Capture Enclosure | Optical & Tether Profile | Configuration |
 | --- | --- | --- | --- | --- |
-| **Mouse Eye + Body** | Mouse · Monocular `R19` (`1×` eye cam, ~3.5 g) | `0.50 m` clear cube (`500 mm` rails, `5×` AR0234) | Dorsal JST-SH tether exits roof center (`Z = 540 mm`), clearing `X = 167 mm` crossbar & `Z = 604 mm` top lens | Enclosure: Prototype · Eye `R19`: **Selected** |
-| **Rat Binocular + Body** | Rat · Dual-Eye `R43` (`2×` eye cams) | `0.50–0.75 m` cube (`5×` AR0234, `2.8 mm` CS) | Paired dorsal tether trunk exits open roof center; widen rails to `600–750 mm` for extended rat foraging | Enclosure: Prototype · Eye `R43`: **Review Candidate** |
-| **Rat Eye + World + Body** | Rat · Eye + World `W06` (`1×` eye + `1×` world cam) | `0.50–0.75 m` cube (`5×` AR0234, `2.8 mm` CS) | Captive `0.333 mm` dual-holder rig inside 5-cam volume; aligns egocentric world view with 3D body pose | Enclosure: Prototype · Eye `W06`: **Review Candidate** |
+| **Mouse Eye + Body** | Mouse · Single Eye (`R19`, ~3.5 g) | `0.50 m` clear cube (`500 mm` rails, `5×` AR0234) | Dorsal JST-SH tether exits roof center (`Z = 540 mm`), clearing `X = 167 mm` crossbar & `Z = 604 mm` top lens | `1×` Eye Camera + `5×` Body Cameras |
+| **Rat Binocular + Body** | Rat · Dual Eye (`R43`) | `0.50–0.75 m` cube (`5×` AR0234, `2.8 mm` CS) | Paired dorsal tether trunk exits open roof center; widen rails to `600–750 mm` for extended rat foraging | `2×` Eye Cameras + `5×` Body Cameras |
+| **Rat Eye + World + Body** | Rat · Eye + World (`W06`) | `0.50–0.75 m` cube (`5×` AR0234, `2.8 mm` CS) | Captive `0.333 mm` dual-holder rig inside 5-cam volume; aligns egocentric world view with 3D body pose | `1×` Eye + `1×` World + `5×` Body Cameras |
 
 ## Mechanical, Tether & Optical Integration
 
