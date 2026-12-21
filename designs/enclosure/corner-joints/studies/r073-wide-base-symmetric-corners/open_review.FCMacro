@@ -1,0 +1,68 @@
+"""Open the R073 Wide-Base 3-Fold Symmetric review showcase in FreeCAD with crisp color coding."""
+from pathlib import Path
+import FreeCAD as App
+import FreeCADGui as Gui
+
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / "AGENTS.md").is_file())
+PATH = (ROOT / "generated/enclosure/r073-wide-base-symmetric-corners/r073-review-showcase.FCStd").resolve()
+
+for d in list(App.listDocuments().values()):
+    if d.FileName and Path(d.FileName).name in (
+        "r069-review-showcase.FCStd",
+        "r070-review-showcase.FCStd",
+        "r071-review-showcase.FCStd",
+        "r072-review-showcase.FCStd",
+    ):
+        App.closeDocument(d.Name)
+
+doc = next(
+    (d for d in App.listDocuments().values() if d.FileName and Path(d.FileName).resolve() == PATH),
+    None,
+)
+if doc is None:
+    doc = App.openDocument(str(PATH))
+
+App.setActiveDocument(doc.Name)
+gdoc = Gui.getDocument(doc.Name)
+
+OUTER_PETG = (0.18, 0.62, 0.35)
+INNER_PETG = (0.28, 0.76, 0.46)
+OUTER_TPU  = (0.96, 0.75, 0.20)
+INNER_TPU  = (1.00, 0.85, 0.35)
+RAIL_ALU   = (0.65, 0.70, 0.76)
+FAST_DARK  = (0.18, 0.20, 0.24)
+
+for obj in doc.Objects:
+    vo = getattr(obj, "ViewObject", None)
+    if vo is None or not hasattr(vo, "ShapeColor"):
+        continue
+    name = obj.Name
+    if "Outer_PETG" in name:
+        vo.ShapeColor = OUTER_PETG
+        vo.Transparency = 0
+    elif "Inner_PETG" in name:
+        vo.ShapeColor = INNER_PETG
+        vo.Transparency = 0
+    elif "Outer_TPU" in name:
+        vo.ShapeColor = OUTER_TPU
+        vo.Transparency = 0
+    elif "Inner_TPU" in name:
+        vo.ShapeColor = INNER_TPU
+        vo.Transparency = 0
+    elif name.startswith("Rail_8020"):
+        vo.ShapeColor = RAIL_ALU
+        vo.Transparency = 45
+    elif name.startswith("Screw_") or name.startswith("TNut_"):
+        vo.ShapeColor = FAST_DARK
+        vo.Transparency = 0
+    if hasattr(vo, "DisplayMode"):
+        vo.DisplayMode = "Flat Lines"
+    if hasattr(vo, "LineWidth"):
+        vo.LineWidth = 1.0
+
+doc.recompute()
+doc.save()
+
+view = gdoc.activeView()
+view.viewAxonometric()
+view.fitAll()

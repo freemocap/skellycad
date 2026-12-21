@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "id": "enclosure",
   "name": "Capture Enclosure Hardware",
-  "summary": "Modular 17-rail 5-camera 2020 aluminum extrusion capture cube, printed corner joints, hinged camera rail saddles, cold-shoe LED mounts, cable clips, and optical layout studies.",
+  "summary": "Modular 17-rail 5-camera 80/20 20-2020 aluminum extrusion capture cube with multi-material PETG + 95A TPU structural joints (R074 corners, R075 mid-rails & crossbars), hinged R061 camera rail saddles, cold-shoe LED mounts, cable clips, and optical layout studies.",
   "status": "prototype",
   "oshwa": {
     "tier": "ready",
@@ -13,21 +13,21 @@
       "documentation": "CC-BY-SA-4.0"
     },
     "non_open_or_mating_components": [
-      "17x 2020 T-slotted metric aluminum extrusion stock, 500 mm uncut lengths (COTS framing)",
-      "M5x8 screws with 2020 T-nuts and M2.5x25 screws with M2.5 hex nuts (COTS fasteners)",
+      "17x 80/20 Inc. 20-2020 T-slotted metric aluminum extrusion stock, 500 mm uncut lengths (COTS framing)",
+      "132x 80/20 Inc. 75-3581 M5x8 BHSCS + slide-in economy T-nuts, plus M2.5x25 SHCS and M2.5 hex nuts (COTS fasteners)",
       "5x AR0234 USB3.0 cameras with 2.8-12 mm CS varifocal lenses and mini cold-shoe ball heads (COTS mating cameras)",
       "3x cold-shoe LED lighting packs (COTS mating lighting)"
     ]
   },
   "selected_revision": null,
-  "review_candidate": "cube-17rail (R061 / R057 / R060 / R053 / R054) + optional R066 / R001",
+  "review_candidate": "cube-17rail-multimaterial (R074 / R075 / R061 / R053 / R054) + optional R001",
   "validation": {
     "geometry": "passed",
     "electrical": "not-applicable",
     "physical_fit": "untested"
   },
   "paths": {
-    "source": "rail-saddle/studies/r061-wide-arm-pair/",
+    "source": "corner-joints/studies/r075-multimaterial-midrail-crossbar/",
     "exports": "exports/",
     "bom": "BOM.csv",
     "assembly_guide": "docs/assembly.md",

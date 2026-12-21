@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "id": "notebook-corner-stay",
+  "name": "Notebook Corner Stay",
+  "summary": "Whisper-thin (0.76 mm peak, 0.16 mm feathered desk edges) print-in-place PETG + TPU 95A + 1-layer PLA peel-out corner stays that lay completely flat on a desk for thin Kokuyo Campus notebooks.",
+  "status": "prototype",
+  "oshwa": {
+    "tier": "ready",
+    "uid": null,
+    "licenses": {
+      "hardware": "CERN-OHL-S-2.0",
+      "software": "AGPL-3.0-or-later",
+      "documentation": "CC-BY-SA-4.0"
+    },
+    "non_open_or_mating_components": [
+      "Mating object: Kokuyo Campus 30-sheet thin notebook (Semi-B5 / A5, ~0.4 mm cardstock cover, ~3.5-4.0 mm closed stack)",
+      "Print consumables: PETG HF filament, TPU 95A filament, sacrificial PLA filament"
+    ]
+  },
+  "selected_revision": null,
+  "review_candidate": "r007",
+  "validation": {
+    "geometry": "passed",
+    "electrical": "not-applicable",
+    "physical_fit": "partial"
+  },
+  "paths": {
+    "source": "src/",
+    "exports": "exports/",
+    "bom": "BOM.csv",
+    "assembly_guide": "docs/assembly.md",
+    "hero_image": "docs/images/hero.png"
+  }
+}

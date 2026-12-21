@@ -17,6 +17,7 @@ or jump directly into an active hardware project below:
 | **Skull display stands** | Weighted two-piece 3D-printable mouse and rat skull stands (R008) | `prototype` | [designs/skull-stands/README.md](designs/skull-stands/README.md) |
 | **ChArUco board frame** | Flush printable edge trim, corner caps & flat side tacks for 4 mm Coroplast boards (R004) | `prototype` | [designs/charuco-frame/README.md](designs/charuco-frame/README.md) |
 | **Gearbox Zoo** | 4-in-1 print-in-place robotics gearbox sampler (planetary, Wolfrom, cycloidal, harmonic) | `prototype` | [designs/gearbox-zoo/README.md](designs/gearbox-zoo/README.md) |
+| **Notebook Corner Stay** | Connected 252 mm Semi-B5 double-corner edge bars (PETG ribbon + deeper-arched 4-layer TPU + 0.48 mm PLA spacers w/ baby pins, R007) | `prototype` | [designs/notebook-corner-stay/README.md](designs/notebook-corner-stay/README.md) |
 
 ## Releases, learning, and archive
 
@@ -26,7 +27,7 @@ or jump directly into an active hardware project below:
 
 ## Standards, tooling, and audit
 
-- [OSHWA standard & repo layout](docs/oshwa-standard.md) · [Hardware catalog](docs/catalog.md) · [Development & FreeCAD setup](docs/development.md) · [Version control](docs/version-control.md) · [Citations](CITATIONS.md)
+- [OSHWA standard & repo layout](docs/oshwa-standard.md) · [Hardware catalog](docs/catalog.md) · [Development & FreeCAD setup](docs/development.md) · [CAD DFM & self-audit standard](docs/cad-dfm-standard.md) · [Version control](docs/version-control.md) · [Citations](CITATIONS.md)
 - Run `python -B tools/audit.py` from the repository root to verify OSHWA compliance, links, revision uniqueness, checkpoint hashes, and citations.
 
 ## Licensing

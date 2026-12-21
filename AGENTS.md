@@ -61,8 +61,18 @@ python -B -m unittest discover -s tools -p "test_*.py" -v
 ## 4. FreeCAD and CAD engineering rules
 
 Before CAD setup, builds, exports, or desktop review, read
-[docs/development.md](docs/development.md).
+[docs/development.md](docs/development.md) and
+[docs/cad-dfm-standard.md](docs/cad-dfm-standard.md) (or load
+`.agents/skills/cad-dfm-review/SKILL.md`).
 
+- **DFM, industrial finish, and pre-handoff self-audit:** Follow
+  [docs/cad-dfm-standard.md](docs/cad-dfm-standard.md) on every printable or
+  COTS-mating design: verify against official COTS STEP models; choose print
+  orientation first (exploiting symmetry to avoid TPU overhangs and Z-layer
+  cantilever snap bending); apply proper fillets, chamfers, and tapered ends
+  instead of raw boolean cubes; run automated B-Rep, trajectory, mesh-overhang,
+  and `.3mf` unique-ID audits; and visually inspect rendered multi-angle and
+  cross-section PNGs via `read_file` before presenting work to the user.
 - **Code-based FreeCAD control only:** Control and inspect FreeCAD through its
   Python API, macros, existing-session IPC (`tools/cad/open_in_running.py`), or
   verified RPC bridge. Do not invoke computer-use tools for FreeCAD or ask the

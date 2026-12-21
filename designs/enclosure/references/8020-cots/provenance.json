@@ -1,0 +1,35 @@
+{
+  "source": "80/20 Inc. official product CAD downloads",
+  "license": "Third-party COTS reference geometry (excluded from CERN-OHL-S-2.0 hardware exports; used for mating fit and interference verification only)",
+  "parts": [
+    {
+      "mpn": "20-2020",
+      "description": "20mm x 20mm T-Slotted Profile - Four Open T-Slots, 500 mm length",
+      "url": "https://8020.net/20-2020.html",
+      "file": "8020-20-2020-x-500mm.step",
+      "key_dimensions_mm": {
+        "outer_square": 20.0,
+        "length": 500.0,
+        "center_bore_diameter": 4.19,
+        "slot_mouth_width": 5.26,
+        "slot_lip_thickness": 1.5,
+        "slot_cavity_width": 11.99,
+        "slot_total_depth": 6.34,
+        "center_core_width": 7.32
+      }
+    },
+    {
+      "mpn": "75-3581",
+      "description": "Bolt Assembly: M5 x 8.00mm Black BHSCS with Slide-In Economy T-Nut",
+      "url": "https://8020.net/75-3581.html",
+      "file": "75-3581/8020-75-3581.STEP",
+      "key_dimensions_mm": {
+        "screw_thread": "M5 x 0.8",
+        "screw_length_under_head": 8.0,
+        "button_head_diameter": 9.5,
+        "button_head_height": 2.75,
+        "tnut_thickness": 3.0
+      }
+    }
+  ]
+}

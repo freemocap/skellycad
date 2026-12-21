@@ -82,49 +82,59 @@ def parse_readme(md_text: str) -> dict:
 
 
 def build_viewer_models() -> list[dict]:
+    PETG_COL = [0.176, 0.620, 0.349]   # Green PETG (#2D9E59)
+    TPU_COL = [0.957, 0.753, 0.196]    # Yellow 95A TPU (#F4C032)
     specs = [
         {
-            "id": "corner-3way",
+            "id": "r074-inner",
             "bom": "2",
             "qty": "8×",
-            "label": "3-Way 6-Screw Corner Bracket",
-            "file": "stls/corner-3way-6screw.stl",
-            "desc": "Internal 3-way 90° corner gusset; 6× M5×8 + T-nuts flush inside 540 mm cube (8×).",
-            "color": [0.14, 0.50, 0.62],
-            "defaultAzim": -135,
-            "defaultElev": -24,
+            "label": "R074 Inner 3-Way Corner (PETG + 95A TPU)",
+            "file": "stls/r074-inner-corner-petg.stl",
+            "tpu_file": "stls/r074-inner-corner-tpu.stl",
+            "desc": "C3v symmetric inner 3-way corner with 1.50 mm 95A TPU rail damping, full-sided TPU T-slot keys & T-nut cradles, and 40° snap beads (8×).",
+            "color": PETG_COL,
+            "tpu_color": TPU_COL,
+            "defaultAzim": 42,
+            "defaultElev": 32,
         },
         {
-            "id": "corner-cap-concept",
+            "id": "r074-outer",
             "bom": "2b",
             "qty": "8×",
-            "label": "Outer Corner Bumper Cap (Concept)",
-            "file": "stls/corner-outer-cap-concept.stl",
-            "desc": "Conceptual snap-fit exterior corner bumper with alignment fins & rail bore pins (8×).",
-            "color": [0.22, 0.27, 0.34],
-            "defaultAzim": 44,
-            "defaultElev": 24,
+            "label": "R074 Outer 3-Way Corner (PETG + 95A TPU)",
+            "file": "stls/r074-outer-corner-petg.stl",
+            "tpu_file": "stls/r074-outer-corner-tpu.stl",
+            "desc": "C3v symmetric wide-base outer corner (661 mm² pure PETG base), 4-lug 80/20 end plugs, 40° TPU snap grooves, and 6 TPU T-nut cradles (8×).",
+            "color": PETG_COL,
+            "tpu_color": TPU_COL,
+            "defaultAzim": 42,
+            "defaultElev": 32,
         },
         {
-            "id": "r057-mid",
+            "id": "r075-midrail",
             "bom": "3",
             "qty": "4×",
-            "label": "R057 Sliding Midrail Corner",
-            "file": "stls/r057-midrail-corner.stl",
-            "desc": "Sliding vertical-post corner bracket for adjustable midrail height (4×).",
-            "color": [0.84, 0.46, 0.11],
-            "defaultAzim": 45,
-            "defaultElev": 20,
+            "label": "R075 Sliding Mid-Rail Corner (PETG + 95A TPU)",
+            "file": "stls/r075-midrail-corner-petg.stl",
+            "tpu_file": "stls/r075-midrail-corner-tpu.stl",
+            "desc": "One-piece PETG + 95A TPU sliding mid-rail corner with 45° post cutout, full-thickness solid TPU wing & post keys, and 6 TPU T-nut cradles (4×).",
+            "color": PETG_COL,
+            "tpu_color": TPU_COL,
+            "defaultAzim": 44,
+            "defaultElev": 28,
         },
         {
-            "id": "r060-wrap",
+            "id": "r075-crossbar",
             "bom": "4",
             "qty": "2×",
-            "label": "R060 Crossbar Double-T Wrap",
-            "file": "stls/r060-crossbar-wrap.stl",
-            "desc": "Double-T wraparound bracket joining offset top crossbar (X = 167 mm) to perimeter rails (2×).",
-            "color": [0.14, 0.50, 0.62],
-            "defaultAzim": 36,
+            "label": "R075 Crossbar Double-T Wrap (PETG + 95A TPU)",
+            "file": "stls/r075-crossbar-wrap-petg.stl",
+            "tpu_file": "stls/r075-crossbar-wrap-tpu.stl",
+            "desc": "One-piece PETG + 95A TPU double-T crossbar wrap (20.20 mm TPU-lined throat, 5 full-thickness TPU keys, 6 inside TPU T-nut cradles) (2×).",
+            "color": PETG_COL,
+            "tpu_color": TPU_COL,
+            "defaultAzim": -44,
             "defaultElev": 26,
         },
         {
@@ -191,20 +201,29 @@ def build_viewer_models() -> list[dict]:
             print(f"WARN: Missing STL for inspector: {p}")
             continue
         tris, metrics = read_binary_stl(p)
-        sm = pack_submesh(tris, sp["color"], smooth=False)
+        submeshes = [pack_submesh(tris, sp["color"], smooth=False)]
+        total_vol = metrics["volume_cm3"]
+        file_label = sp["file"]
+        if sp.get("tpu_file"):
+            tp = ROOT / sp["tpu_file"]
+            if tp.exists():
+                t_tris, t_metrics = read_binary_stl(tp)
+                submeshes.append(pack_submesh(t_tris, sp.get("tpu_color", TPU_COL), smooth=False))
+                total_vol = round(total_vol + t_metrics["volume_cm3"], 1)
+                file_label = f"{sp['file']} + {Path(sp['tpu_file']).name}"
         models.append(
             {
                 "id": sp["id"],
                 "bom": sp["bom"],
                 "qty": sp["qty"],
                 "label": sp["label"],
-                "file": sp["file"],
+                "file": file_label,
                 "desc": sp["desc"],
                 "size": f"{metrics['dx']} × {metrics['dy']} × {metrics['dz']} mm",
-                "volume": f"{metrics['volume_cm3']} cm³",
+                "volume": f"{total_vol} cm³",
                 "defaultAzim": sp["defaultAzim"],
                 "defaultElev": sp["defaultElev"],
-                "submeshes": [sm],
+                "submeshes": submeshes,
             }
         )
     return models
@@ -1810,9 +1829,11 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
 
       <div class="legend-strip">
         <span class="legend-item"><span class="dot" style="background:#b8c0c8;"></span>2020 Extrusions</span>
-        <span class="legend-item"><span class="dot" style="background:#24809e;"></span>3-Way Corners · R060 Wraps · R061 Jaw</span>
-        <span class="legend-item"><span class="dot" style="background:#d6761c;"></span>R057 Midrails · R061 Arms · R053 Shoes</span>
-        <span class="legend-item"><span class="dot" style="background:#232830;"></span>AR0234 Cameras · LED Packs · R054 Clips</span>
+        <span class="legend-item"><span class="dot" style="background:#2d9e59;"></span>R074 Corners · R075 Mid-Rails &amp; Wraps (PETG)</span>
+        <span class="legend-item"><span class="dot" style="background:#f4c032;"></span>95A TPU Cushions &amp; T-Nut Cradles</span>
+        <span class="legend-item"><span class="dot" style="background:#d6761c;"></span>R061 Arms · R053 Shoes</span>
+        <span class="legend-item"><span class="dot" style="background:#24809e;"></span>R061 Jaws · R053 Clips</span>
+        <span class="legend-item"><span class="dot" style="background:#232830;"></span>AR0234 Cameras · LEDs · R054 Clips</span>
         <span class="legend-item"><span class="dot" style="background:#0f766e;"></span>Overlap Volume</span>
       </div>
     </div>
@@ -1822,9 +1843,11 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
       <img class="fig1-img" src="{embed_image(f1.get('Image', 'images/fig1-assembled.png'))}" alt="Complete 5-camera cube enclosure and 2.8 mm overlap volume">
       <div class="legend-strip" style="padding:5px 0 0 0;margin-top:5px;">
         <span class="legend-item"><span class="dot" style="background:#b8c0c8;"></span>2020 Extrusions</span>
-        <span class="legend-item"><span class="dot" style="background:#24809e;"></span>3-Way Corners · R060 Wraps · R061 Jaw</span>
-        <span class="legend-item"><span class="dot" style="background:#d6761c;"></span>R057 Midrails · R061 Arms · R053 Shoes</span>
-        <span class="legend-item"><span class="dot" style="background:#232830;"></span>AR0234 Cameras · LED Packs · R054 Clips</span>
+        <span class="legend-item"><span class="dot" style="background:#2d9e59;"></span>R074 Corners · R075 Mid-Rails &amp; Wraps (PETG)</span>
+        <span class="legend-item"><span class="dot" style="background:#f4c032;"></span>95A TPU Cushions &amp; T-Nut Cradles</span>
+        <span class="legend-item"><span class="dot" style="background:#d6761c;"></span>R061 Arms · R053 Shoes</span>
+        <span class="legend-item"><span class="dot" style="background:#24809e;"></span>R061 Jaws · R053 Clips</span>
+        <span class="legend-item"><span class="dot" style="background:#232830;"></span>AR0234 Cameras · LEDs · R054 Clips</span>
         <span class="legend-item"><span class="dot" style="background:#0f766e;"></span>Overlap Volume</span>
       </div>
     </div>
@@ -2363,8 +2386,11 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
     if (partId.startsWith("cable_C")) {{
       return new THREE.MeshStandardMaterial({{ color: 0x222730, metalness: 0.08, roughness: 0.56 }});
     }}
-    if (partId.startsWith("corner_cap_")) {{
-      return new THREE.MeshStandardMaterial({{ color: 0x343f4d, metalness: 0.08, roughness: 0.42 }});
+    if (partId.includes("_tpu_")) {{
+      return new THREE.MeshStandardMaterial({{ color: 0xf4c032, metalness: 0.02, roughness: 0.68 }});
+    }}
+    if (partId.startsWith("r074_") || partId.startsWith("r075_")) {{
+      return new THREE.MeshStandardMaterial({{ color: 0x2d9e59, metalness: 0.06, roughness: 0.36 }});
     }}
     if (partId.includes("vl49")) {{
       return new THREE.MeshStandardMaterial({{ color, metalness: 0.14, roughness: 0.48 }});
@@ -4289,10 +4315,10 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
 
   function partIdToBomNum(id) {{
     if (id.startsWith("rail_")) return "1";
-    if (id.startsWith("corner_3way_") || id.startsWith("corner_screws_")) return "2";
-    if (id.startsWith("corner_cap_")) return "2b";
-    if (id.startsWith("r057_")) return "3";
-    if (id.startsWith("r060_")) return "4";
+    if (id.startsWith("r074_inner_")) return "2";
+    if (id.startsWith("r074_outer_")) return "2b";
+    if (id.startsWith("r075_midrail_")) return "3";
+    if (id.startsWith("r075_crossbar_")) return "4";
     if (id.startsWith("r061_arm_")) return "5";
     if (id.startsWith("r061_jaw_")) return "6";
     if (id.startsWith("r053_shoe_") || id.startsWith("vl49_")) return "7";
@@ -4788,6 +4814,190 @@ def render_html(data: dict, models: list[dict], scene_json: str, three_js: str) 
       applyParametricFrame();
       refreshOpticsNow();
     }}, 260);
+  }}
+
+  // Clean headless figure-export mode (?exportFig=hero_a|hero_b|multiview|exploded)
+  const expFig = new URLSearchParams(window.location.search).get("exportFig");
+  if (expFig) {{
+    document.documentElement.style.background = "#ffffff";
+    document.body.style.background = "#ffffff";
+    document.body.style.margin = "0";
+    document.body.style.padding = "0";
+    document.body.style.overflow = "hidden";
+
+    function mountFigShell(titleText, bodyEl, w, h) {{
+      const shell = document.createElement("div");
+      shell.id = "fig-export-shell";
+      shell.style.cssText = `position:fixed;inset:0;width:${{w}}px;height:${{h}}px;background:#ffffff;z-index:99999;display:flex;flex-direction:column;border:1px solid #d5dde7;box-sizing:border-box;font-family:Inter,-apple-system,Segoe UI,sans-serif;`;
+      if (titleText) {{
+        const bar = document.createElement("div");
+        bar.textContent = titleText;
+        bar.style.cssText = "padding:10px 16px;font-size:16px;font-weight:700;color:#0f172a;border-bottom:1px solid #e2e8f0;background:#ffffff;flex:0 0 auto;";
+        shell.appendChild(bar);
+      }}
+      bodyEl.style.cssText += "flex:1 1 auto;position:relative;width:100%;height:100%;min-height:0;background:#f8fafc;";
+      shell.appendChild(bodyEl);
+      document.body.appendChild(shell);
+      return shell;
+    }}
+
+    if (expFig === "hero_a" || expFig === "hero_b") {{
+      midrailZ = 270.0;
+      showLights = false;
+      showCables = false;
+      showAnimals.clear();
+      showAnimals.add("mouse");
+      optOverlap = expFig === "hero_b" ? "5" : "none";
+      const wrap = document.createElement("div");
+      const cv = document.getElementById("hero-canvas");
+      cv.style.cssText = "width:100%;height:100%;display:block;";
+      wrap.appendChild(cv);
+      const title = expFig === "hero_a"
+        ? "A. Complete 5-Camera Cube (500 mm Clear Interior · R074 & R075 PETG + 95A TPU)"
+        : "B. 5-Camera Overlap Volume @ 2.8 mm (71.2% Lower-200 mm)";
+      mountFigShell(title, wrap, 900, 640);
+      setTimeout(() => {{
+        window.dispatchEvent(new Event("resize"));
+        hero.setOrbitSpherical(hero.st.defAzim, hero.st.defElev, hero.st.defDistMul * 1.04);
+        applyParametricFrame();
+        refreshOpticsNow();
+        hero.markDirty();
+        setTimeout(() => {{
+          const c = hero.st.orbitCam;
+          c.updateMatrixWorld();
+          const p0 = new THREE.Vector3(0, 0, 0).project(c);
+          const p1 = new THREE.Vector3(100, 0, 0).project(c);
+          const pxPer100 = Math.max(48, Math.round(Math.hypot((p1.x - p0.x) * 450, (p1.y - p0.y) * 295)));
+          const sb = document.createElement("div");
+          sb.style.cssText = "position:absolute;right:18px;bottom:16px;background:rgba(255,255,255,0.92);border:1px solid #cbd5e1;border-radius:4px;padding:6px 10px;text-align:center;";
+          sb.innerHTML = `<div style="font-size:11px;font-family:ui-monospace,monospace;color:#0f172a;margin-bottom:3px;">100 mm</div><div style="width:${{pxPer100}}px;height:6px;border-left:2px solid #0f172a;border-right:2px solid #0f172a;border-bottom:2px solid #0f172a;"></div>`;
+          wrap.appendChild(sb);
+        }}, 250);
+      }}, 350);
+    }} else if (expFig === "multiview") {{
+      midrailZ = 270.0;
+      showLights = false;
+      showCables = false;
+      showAnimals.clear();
+      showAnimals.add("mouse");
+      const mv = document.getElementById("mv-live-grid");
+      mv.style.cssText = "position:fixed;inset:0;width:1800px;height:560px;z-index:99999;background:#ffffff;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;padding:8px;box-sizing:border-box;";
+      for (const cid of ["mv-front", "mv-side", "mv-top"]) {{
+        const c = document.getElementById(cid);
+        if (c) {{ c.width = 580; c.height = 496; c.style.width = "100%"; c.style.height = "calc(100% - 34px)"; }}
+      }}
+      setTimeout(() => {{
+        applyParametricFrame();
+        renderLiveMultiviewEnvelope();
+      }}, 450);
+    }} else if (expFig === "exploded") {{
+      exp3dVal = 0.65;
+      exp3dShowLights = true;
+      selectedBomNum = null;
+      const wrap = document.createElement("div");
+      const cv = document.getElementById("explode-canvas");
+      cv.style.cssText = "width:100%;height:100%;display:block;";
+      wrap.appendChild(cv);
+      mountFigShell("Exploded Component Key (Matches Bill of Materials)", wrap, 1280, 800);
+      setTimeout(() => {{
+        window.dispatchEvent(new Event("resize"));
+        explodeStage.setOrbitSpherical(29, 24, 4.35);
+        syncExplode3D();
+        explodeStage.markDirty();
+        setTimeout(() => {{
+          const eCam = explodeStage.st.orbitCam;
+          eCam.updateMatrixWorld();
+          const W = wrap.clientWidth, H = wrap.clientHeight;
+          const byId = new Map();
+          for (const m of exp3dMeshes) byId.set(m.userData.id, m);
+          function projMesh(id, offsetY = 0) {{
+            const m = byId.get(id);
+            if (!m) return [W * 0.5, H * 0.5];
+            m.updateWorldMatrix(true, false);
+            const box = new THREE.Box3().setFromObject(m);
+            const pt = box.getCenter(new THREE.Vector3());
+            pt.y += offsetY;
+            pt.project(eCam);
+            return [(pt.x * 0.5 + 0.5) * W, (-pt.y * 0.5 + 0.5) * H];
+          }}
+          const callouts = [
+            // Left side (top to bottom)
+            {{ side: "L", y: 115, num: "7",  label: "R053 + LED (3×)",        col: "#475569", target: projMesh("vl49_body_L3_Left") }},
+            {{ side: "L", y: 235, num: "6",  label: "R061 Jaw (5×)",          col: "#24809e", target: projMesh("r061_jaw_Top") }},
+            {{ side: "L", y: 360, num: "8",  label: "R054 Cable Clip (8×)",   col: "#475569", target: projMesh("clip_mid_left") }},
+            {{ side: "L", y: 485, num: "2",  label: "R074 Inner Corner (8×)", col: "#2d9e59", target: projMesh("r074_inner_petg_1") }},
+            {{ side: "L", y: 610, num: "2b", label: "R074 Outer Corner (8×)", col: "#2d9e59", ring: "#f4c032", target: projMesh("r074_outer_petg_1") }},
+            // Right side (top to bottom)
+            {{ side: "R", y: 115, num: "4",  label: "R075 Crossbar (2×)",     col: "#2d9e59", ring: "#f4c032", target: projMesh("r075_crossbar_petg_2") }},
+            {{ side: "R", y: 235, num: "1",  label: "2020 Rail (17×)",        col: "#64748b", target: projMesh("rail_top_right") }},
+            {{ side: "R", y: 360, num: "3",  label: "R075 Mid-Rail (4×)",     col: "#2d9e59", ring: "#f4c032", target: projMesh("r075_midrail_petg_3") }},
+            {{ side: "R", y: 485, num: "5",  label: "R061 Arm (5×)",          col: "#d6761c", target: projMesh("r061_arm_C2_Right") }},
+            {{ side: "R", y: 610, num: "9",  label: "AR0234 Camera (5×)",     col: "#1e293b", target: projMesh("cam_housing_C2_Right") }},
+          ];
+          const svgNS = "http://www.w3.org/2000/svg";
+          const svg = document.createElementNS(svgNS, "svg");
+          svg.setAttribute("viewBox", `0 0 ${{W}} ${{H}}`);
+          svg.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;";
+          for (const c of callouts) {{
+            const [tx, ty] = c.target;
+            const isL = c.side === "L";
+            const boxW = 264, boxH = 44;
+            const bx = isL ? 20 : W - boxW - 20;
+            const by = c.y - boxH / 2;
+            const ax = isL ? bx + boxW : bx;
+            const ay = c.y;
+            const elbowX = isL ? Math.min(tx - 16, ax + 55) : Math.max(tx + 16, ax - 55);
+            const path = document.createElementNS(svgNS, "polyline");
+            path.setAttribute("points", `${{ax}},${{ay}} ${{elbowX}},${{ay}} ${{tx}},${{ty}}`);
+            path.setAttribute("fill", "none");
+            path.setAttribute("stroke", "#475569");
+            path.setAttribute("stroke-width", "1.6");
+            svg.appendChild(path);
+
+            const dot = document.createElementNS(svgNS, "circle");
+            dot.setAttribute("cx", tx); dot.setAttribute("cy", ty); dot.setAttribute("r", "4.5");
+            dot.setAttribute("fill", c.col); dot.setAttribute("stroke", "#ffffff"); dot.setAttribute("stroke-width", "2");
+            svg.appendChild(dot);
+
+            const rect = document.createElementNS(svgNS, "rect");
+            rect.setAttribute("x", bx); rect.setAttribute("y", by);
+            rect.setAttribute("width", boxW); rect.setAttribute("height", boxH);
+            rect.setAttribute("rx", "9"); rect.setAttribute("fill", "rgba(255,255,255,0.96)");
+            rect.setAttribute("stroke", "#94a3b8"); rect.setAttribute("stroke-width", "1.3");
+            svg.appendChild(rect);
+
+            const badgeX = isL ? bx + 22 : bx + boxW - 22;
+            const badge = document.createElementNS(svgNS, "circle");
+            badge.setAttribute("cx", badgeX); badge.setAttribute("cy", c.y); badge.setAttribute("r", "14");
+            badge.setAttribute("fill", c.col);
+            if (c.ring) {{ badge.setAttribute("stroke", c.ring); badge.setAttribute("stroke-width", "3"); }}
+            svg.appendChild(badge);
+
+            const btxt = document.createElementNS(svgNS, "text");
+            btxt.setAttribute("x", badgeX); btxt.setAttribute("y", c.y + 5);
+            btxt.setAttribute("text-anchor", "middle");
+            btxt.setAttribute("fill", "#ffffff");
+            btxt.setAttribute("font-size", c.num.length > 1 ? "12" : "14");
+            btxt.setAttribute("font-weight", "700");
+            btxt.setAttribute("font-family", "ui-monospace,monospace");
+            btxt.textContent = c.num;
+            svg.appendChild(btxt);
+
+            const lbl = document.createElementNS(svgNS, "text");
+            lbl.setAttribute("x", isL ? bx + 46 : bx + boxW - 46);
+            lbl.setAttribute("y", c.y + 5);
+            lbl.setAttribute("text-anchor", isL ? "start" : "end");
+            lbl.setAttribute("fill", "#0f172a");
+            lbl.setAttribute("font-size", "15");
+            lbl.setAttribute("font-weight", "700");
+            lbl.setAttribute("font-family", "ui-monospace,SFMono-Regular,Menlo,monospace");
+            lbl.textContent = c.label;
+            svg.appendChild(lbl);
+          }}
+          wrap.appendChild(svg);
+        }}, 450);
+      }}, 350);
+    }}
   }}
 }})();
 </script>

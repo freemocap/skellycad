@@ -1,0 +1,46 @@
+"""Open and color-style R075 Mid-Rail Corner & Crossbar Wrap 4-station review showcase in FreeCAD."""
+from pathlib import Path
+import FreeCAD as App
+import FreeCADGui as Gui
+
+ROOT = Path(r"c:\Users\jonma\code-stuff\github\freemocap\other\skellycad")
+SHOWCASE = ROOT / "generated/enclosure/r075-multimaterial-midrail-crossbar/r075-review-showcase.FCStd"
+
+PETG_COLOR = (0.176, 0.620, 0.349)   # Slot 4 Green PETG (#2D9E59)
+TPU_COLOR = (0.957, 0.753, 0.196)    # Slot 3 Yellow 95A TPU (#F4C032)
+RAIL_COLOR = (0.76, 0.80, 0.84)      # Translucent anodized aluminum 80/20 20-2020
+STEEL_COLOR = (0.20, 0.22, 0.26)     # Dark steel 80/20 75-3581 M5x8 + T-nut
+
+doc = next((d for d in App.listDocuments().values() if d.FileName and Path(d.FileName).resolve() == SHOWCASE.resolve()), None)
+if doc is None:
+    doc = App.openDocument(SHOWCASE.as_posix())
+App.setActiveDocument(doc.Name)
+
+for obj in doc.Objects:
+    vo = getattr(obj, "ViewObject", None)
+    if vo is None or not hasattr(vo, "ShapeColor"):
+        continue
+    n = obj.Name
+    if "PETG" in n:
+        vo.ShapeColor = PETG_COLOR
+        vo.Transparency = 0
+        vo.DisplayMode = "Flat Lines"
+    elif "TPU" in n:
+        vo.ShapeColor = TPU_COLOR
+        vo.Transparency = 0
+        vo.DisplayMode = "Flat Lines"
+    elif "Post" in n or "Rail" in n or "Perimeter" in n or "Crossbar_Y" in n:
+        vo.ShapeColor = RAIL_COLOR
+        vo.Transparency = 55
+        vo.DisplayMode = "Flat Lines"
+    elif "Screw" in n or "TNut" in n:
+        vo.ShapeColor = STEEL_COLOR
+        vo.Transparency = 0
+        vo.DisplayMode = "Flat Lines"
+
+doc.recompute()
+doc.save()
+view = Gui.activeDocument().activeView()
+view.viewAxonometric()
+view.fitAll()
+Gui.updateGui()
